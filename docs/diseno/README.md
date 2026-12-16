@@ -12,7 +12,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
-- Estandar: BD/codigo/API en ingles, snake_case, PK `<entidad>_id`, FK igual a la PK referenciada, prefijos solo en constraints (`pk_`, `fk_`, `uq_`, `ix_`, `ck_`).
+- Estandar: BD/codigo/API/mensajes de commit en ingles, snake_case, PK `<entidad>_id`, FK igual a la PK referenciada, prefijos solo en constraints (`pk_`, `fk_`, `uq_`, `ix_`, `ck_`).
 - PK UUID v7 (no autoincremental).
 - Cambio de talla = nueva orden `Exchange` con `original_order_id`; plazo en `app_settings.exchange_window_days`; diferencia negativa se reembolsa.
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
@@ -37,4 +37,5 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 2. Secuencia: login + refresh token con rotacion; venta con concurrencia optimista.
 3. Mapa de endpoints por rol (+ registro en gateway si aplica).
 4. Wireframes Flutter.
-5. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.
+5. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).
+6. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.
