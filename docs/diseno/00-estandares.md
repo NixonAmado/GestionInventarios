@@ -1,0 +1,88 @@
+# Estandares de nomenclatura
+
+## Idioma
+- Base de datos, codigo y API: **ingles**.
+- UI de la app: **espanol**.
+- Terminos de negocio: ver glosario (lenguaje ubicuo). Un concepto = un termino, igual en BD, codigo y API.
+
+## Base de datos (PostgreSQL)
+| Elemento | Regla | Ejemplo |
+|---|---|---|
+| Tablas | snake_case, plural | `product_variants` |
+| Columnas | snake_case, sin prefijo de tabla | `name`, `created_at` |
+| PK | `<entidad_singular>_id` (nunca solo `id`) | `user_id` |
+| FK | mismo nombre que la PK referenciada; rol si hay ambiguedad | `user_id`, `collected_by_user_id` |
+| Booleanos | `is_` / `has_` | `is_active` |
+| Fechas | sufijo `_at` (timestamptz, UTC) | `created_at`, `revoked_at` |
+| Dinero | `numeric(12,2)` | `agreed_total` |
+| Enums | `smallint` + enum C# | `status` |
+| Constraint PK | `pk_<tabla>` | `pk_orders` |
+| Constraint FK | `fk_<tabla>_<tabla_ref>` | `fk_orders_users` |
+| Unique | `uq_<tabla>_<columnas>` | `uq_users_email` |
+| Indice | `ix_<tabla>_<columnas>` | `ix_inventory_movements_created_at` |
+| Check | `ck_<tabla>_<regla>` | `ck_product_variants_stock_non_negative` |
+
+Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a minusculas.
+
+## C# / EF Core
+- Clases y propiedades PascalCase: `User.UserId`, `Order.AgreedTotal`.
+- Conversion a snake_case automatica con convencion de nombres en el `DbContext` (no mapear columna por columna).
+- Nombres de constraints configurados explicitamente en Fluent API.
+
+## API REST
+- Rutas en ingles, plural, kebab-case: `/api/product-variants/{id}`.
+- JSON en camelCase.
+
+## Glosario de dominio
+| Espanol (negocio/UI) | Ingles (codigo/BD) |
+|---|---|
+| Usuario | User |
+| Producto (diseno/estilo) | Product |
+| Variante (prenda fisica) | ProductVariant |
+| Orden | Order |
+| Detalle de orden | OrderItem |
+| Pago / abono | Payment |
+| Movimiento de inventario (kardex) | InventoryMovement |
+| Separado | Layaway |
+| Contraentrega | CashOnDelivery |
+| Venta directa | DirectSale |
+| Anulada | Voided |
+| Stock disponible / separado / en revision | stock_available / stock_reserved / stock_in_review |
+| Cambio de talla | Exchange |
+| Merma / dano | DamageLoss |
+| Canal de venta | sales_channel |
+| Contacto de la clienta | customer_contact |
+| Vendedora de planta | Seller |
+| Vendedora externa / revendedora | Reseller |
+| Precio mayorista | wholesale_price |
+| Precio para el negocio | business_unit_price |
+| Ganancia de la vendedora | seller_markup |
+| Solicitud de anulacion | VoidRequest |
+| Devolucion de cliente | CustomerReturn |
+
+## Enums
+- `UserRole`: Admin=1, Seller=2, Reseller=3
+- `OrderType`: DirectSale=1, LayawayOrCod=2, Exchange=3, ResellerSale=4
+- `OrderStatus`: InProgress=1, Completed=2, Voided=3
+- `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
+- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3
+- `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
+- `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9
+
+## Parametros (app_settings)
+| setting_key | Ejemplo | Uso |
+|---|---|---|
+| `exchange_window_days` | 8 | Dias desde la venta para aceptar un cambio de talla |
+
+## Visibilidad por rol
+| Dato | Admin | Seller | Reseller |
+|---|---|---|---|
+| unit_cost, margen | Si | No | No |
+| Ingresos totales del negocio | Si | No | No |
+| base_sale_price | Si | Si | No |
+| wholesale_price | Si | Si | Si |
+| Disponibilidad (stock_available) | Si | Si | Si |
+| seller_markup | Si | Solo el propio | No |
+| Ordenes y saldo | Todas | Todas | Solo las propias (buyer_user_id) |
+
+Regla de reportes: ingreso del negocio = SUM(business_unit_price * quantity); `seller_markup` nunca suma a ingresos.
