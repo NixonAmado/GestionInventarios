@@ -1,0 +1,21 @@
+# Normaliza finales de linea en el repo (LF) sin depender de la config de cada maquina
+* text=auto eol=lf
+
+# Scripts y soluciones que Windows exige con CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.sln  text eol=crlf
+
+# Binarios: sin conversion ni diff de texto
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.ttf  binary
+*.otf  binary
+*.woff binary
+*.woff2 binary
+*.jar  binary
+*.keystore binary
