@@ -6,9 +6,9 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (10 tablas) + nota de decisiones 1-11 |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (10 tablas) + nota de decisiones 1-12 |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
-| [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante (pendiente: void_request) |
+| [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -33,12 +33,15 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 - Stock: `inventory_movements` es la fuente de verdad (ledger); contadores = cache actualizada en la misma transaccion.
 - `ManualAdjustment` solo sobre `stock_available` (Admin, motivo): lo reservado solo cambia por el flujo de la orden.
 - `DamageLoss` desde available o in_review (Admin, motivo): distinto de ajuste para separar merma real de descuadre.
+- Visibilidad: Admin ve todas las ordenes; Seller solo las propias (`user_id`); Reseller solo las propias (`buyer_user_id`).
+- `void_requests`: estado `Cancelled` (la retira quien la creo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
+- Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 
 ## Pendientes por decidir
 (ninguno)
 
 ## Siguientes entregables
-1. Diagramas de estado: orden y stock de variante (hechos), void_request.
+1. ~~Diagramas de estado~~ (hecho).
 2. Secuencia: login + refresh token con rotacion; venta con concurrencia optimista.
 3. Mapa de endpoints por rol (+ registro en gateway si aplica).
 4. Wireframes Flutter.

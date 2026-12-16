@@ -65,7 +65,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `OrderType`: DirectSale=1, LayawayOrCod=2, Exchange=3, ResellerSale=4
 - `OrderStatus`: InProgress=1, Completed=2, Voided=3
 - `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
-- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3
+- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
 - `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9
 
@@ -83,6 +83,6 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | wholesale_price | Si | Si | Si |
 | Disponibilidad (stock_available) | Si | Si | Si |
 | seller_markup | Si | Solo el propio | No |
-| Ordenes y saldo | Todas | Todas | Solo las propias (buyer_user_id) |
+| Ordenes y saldo | Todas | Solo las propias (user_id) | Solo las propias (buyer_user_id) |
 
 Regla de reportes: ingreso del negocio = SUM(business_unit_price * quantity); `seller_markup` nunca suma a ingresos.
