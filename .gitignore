@@ -1,0 +1,74 @@
+# ===== Secretos y configuracion local =====
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.Development.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# ===== .NET =====
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+TestResults/
+coverage*.xml
+*.coverage
+.vs/
+*.DotSettings.user
+
+# ===== Flutter / Dart =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Runner/GeneratedPluginRegistrant.*
+*.iml
+
+# ===== Python (scripts de docs) =====
+__pycache__/
+*.py[cod]
+.venv/
+
+# ===== draw.io =====
+*.drawio.bkp
+*.drawio.dtmp
+
+# ===== IDE / SO =====
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# ===== Claude Code (config local) =====
+.claude/settings.local.json
