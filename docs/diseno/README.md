@@ -2,6 +2,8 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 
+**Proxima sesion:** entregable 2, diagramas de secuencia (login + refresh token con rotacion; venta con concurrencia optimista). Repo git local sin remoto en GitHub aun.
+
 ## Entregables
 | Archivo | Estado |
 |---|---|

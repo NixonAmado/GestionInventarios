@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" pages="2">
+<mxfile host="app.diagrams.net" pages="3">
   <diagram id="orden" name="1. Orden">
     <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700">
       <root>
@@ -44,7 +44,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="stock" name="2. Stock de variante">
-    <mxGraphModel dx="2635" dy="683" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="760" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -108,4 +108,67 @@
       </root>
     </mxGraphModel>
   </diagram>
-<diagram id="voidreq" name="3. Void request"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="ini" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="60" y="245" width="30" height="30" as="geometry"/></mxCell><mxCell id="pe" value="Pending (1)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="300" y="230" width="180" height="60" as="geometry"/></mxCell><mxCell id="ap" value="Approved (2)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="720" y="60" width="180" height="60" as="geometry"/></mxCell><mxCell id="re" value="Rejected (3)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="720" y="230" width="180" height="60" as="geometry"/></mxCell><mxCell id="ca" value="Cancelled (4)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="720" y="400" width="180" height="60" as="geometry"/></mxCell><mxCell id="fin" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="1000" y="245" width="30" height="30" as="geometry"/></mxCell><mxCell id="v1" value="Seller crea&lt;br&gt;(reembolso de separado o devolucion)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ini" target="pe"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v2" value="Admin crea: auto-aprobada&lt;br&gt;(requested_by = reviewed_by)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="ini" target="ap"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v3" value="Admin aprueba&lt;br&gt;[payment negativo + stock + order Voided]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.7;" edge="1" parent="1" source="pe" target="ap"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v4" value="Admin rechaza&lt;br&gt;[review_notes obligatorio]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pe" target="re"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v5" value="quien la creo la retira&lt;br&gt;[cancelled_at]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="pe" target="ca"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" edge="1" parent="1" source="ap" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" edge="1" parent="1" source="re" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="v8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" edge="1" parent="1" source="ca" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="nota" value="&lt;b&gt;Reglas&lt;/b&gt;&lt;br&gt;1. Max 1 Pending por orden (indice unico parcial sobre order_id WHERE status = Pending).&lt;br&gt;2. refund_amount &lt;= total pagado de la orden.&lt;br&gt;3. Approved, Rejected y Cancelled son finales. Tras Rejected o Cancelled se permite una solicitud nueva (queda historial).&lt;br&gt;4. Aprobacion: una sola transaccion (payment negativo, movimiento de stock segun estado de la orden, order Voided).&lt;br&gt;5. Rechazo y retiro no cambian la orden.&lt;br&gt;6. Admin que solicita se auto-aprueba con traza; si algun dia hay varios Admin, exigir aprobador distinto." style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="40" y="500" width="990" height="140" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+  <diagram id="voidreq" name="3. Void request">
+    <mxGraphModel dx="1388" dy="618" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ini" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="60" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="pe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Pending (1)" vertex="1">
+          <mxGeometry height="60" width="180" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ap" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Approved (2)" vertex="1">
+          <mxGeometry height="60" width="180" x="720" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="re" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Rejected (3)" vertex="1">
+          <mxGeometry height="60" width="180" x="720" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ca" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Cancelled (4)" vertex="1">
+          <mxGeometry height="60" width="180" x="720" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="fin" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1000" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" edge="1" parent="1" source="ini" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="pe" value="Seller crea&lt;br&gt;(reembolso de separado o devolucion)">
+          <mxGeometry relative="1" x="-0.0476" y="-30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v2" edge="1" parent="1" source="ini" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="ap" value="Admin crea: auto-aprobada&lt;br&gt;(requested_by = reviewed_by)">
+          <mxGeometry relative="1" x="-0.25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v3" edge="1" parent="1" source="pe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.7;" target="ap" value="Admin aprueba&lt;br&gt;[payment negativo + stock + order Voided]">
+          <mxGeometry relative="1" x="0.083" y="-18" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v4" edge="1" parent="1" source="pe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" target="re" value="Admin rechaza&lt;br&gt;[review_notes obligatorio]">
+          <mxGeometry relative="1" y="-30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v5" edge="1" parent="1" source="pe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="ca" value="quien la creo la retira&lt;br&gt;[cancelled_at]">
+          <mxGeometry relative="1" x="-0.0213" y="30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v6" edge="1" parent="1" source="ap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" edge="1" parent="1" source="re" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" edge="1" parent="1" source="ca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nota" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;b&gt;Reglas&lt;/b&gt;&lt;br&gt;1. Max 1 Pending por orden (indice unico parcial sobre order_id WHERE status = Pending).&lt;br&gt;2. refund_amount &lt;= total pagado de la orden.&lt;br&gt;3. Approved, Rejected y Cancelled son finales. Tras Rejected o Cancelled se permite una solicitud nueva (queda historial).&lt;br&gt;4. Aprobacion: una sola transaccion (payment negativo, movimiento de stock segun estado de la orden, order Voided).&lt;br&gt;5. Rechazo y retiro no cambian la orden.&lt;br&gt;6. Admin que solicita se auto-aprueba con traza; si algun dia hay varios Admin, exigir aprobador distinto." vertex="1">
+          <mxGeometry height="140" width="990" x="40" y="500" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
