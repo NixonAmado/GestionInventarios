@@ -1,8 +1,11 @@
 # Diseno - Gestion de Inventarios (vestidos de bano)
 
-Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
+Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-23.
 
-**Proxima sesion:** entregable 4, wireframes Flutter. Repo git local sin remoto en GitHub aun.
+**Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
+1. Continuar con US-11 (separados). US-11 a 13, 19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
+2. Responder las preguntas abiertas P-01, P-02, P-03 y P-05, que afectan pantallas.
+3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
 ## Entregables
 | Archivo | Estado |
@@ -13,6 +16,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
+| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 30 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -22,6 +26,15 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).
+- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; diagramas y endpoints aun por actualizar (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
+- Listas parametrizables (2026-12-23): tallas, colores y categorias en una tabla por concepto (`sizes`, `colors`, `categories`), con FK desde producto o variante; el Admin agrega valores como filas. Se descarta una tabla unica de referencias porque la FK no garantizaria el tipo (una talla podria apuntar a un color). (Pendiente en ERD.)
+- Ingreso errado (2026-12-23): se anula completo con movimientos contrarios, solo si todas sus prendas siguen disponibles; el kardex nunca se edita ni se borra.
+- Etiquetas (2026-12-23): PDF en hojas adhesivas; dos partes con el mismo QR (una fija, una desprendible); el QR lleva solo el codigo y no se imprime precio. Termica: evolucion futura.
+- Inventario inicial (2026-12-23): lo que ya existe se carga por la pantalla de ingreso con movimiento `InitialStock`, separado de las compras, con costo aproximado (nunca 0, inflaria el margen).
+- Prenda de orden ajena al escanear (2026-12-23): la vendedora ve situacion y nombre de la otra vendedora, nada mas (minimo privilegio, filtrado en la API).
+- Cobro (2026-12-23): el pago se puede dividir entre metodos y su suma iguala el total; el reintento es idempotente (identificador unico generado por la app, con indice unico en BD).
+- Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
+- Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
 - Costo: `unit_cost` en cada movimiento StockIn; solo Admin.
 - Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito.
 - Ingreso del negocio = `business_unit_price`; `seller_markup` opcional es ganancia de la vendedora y nunca suma a ingresos.
@@ -34,10 +47,13 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 - Transiciones de estado solo via metodos de dominio; Voided es final.
 - Errores de codigo: logging estructurado (Serilog) a destino separado de la BD, con correlation id; no tabla de errores en BD.
 - `integration_logs` (auditoria de llamadas a APIs externas): solo cuando exista la primera integracion (YAGNI). Generico (`provider`, `external_reference`, `http_status smallint`), payload enmascarado/truncado, retencion definida.
-- Stock: `inventory_movements` es la fuente de verdad (ledger); contadores = cache actualizada en la misma transaccion.
-- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia; ya en ERD) en `product_variants` y `orders`. Conflicto → releer y revalidar, o 409.
-- Defensa en profundidad: `ck_product_variants_stock_non_negative` (available, reserved, in_review >= 0) como ultima red ante bugs o SQL manual.
+- (Por revisar: seguimiento por prenda) Stock: `inventory_movements` es la fuente de verdad (ledger); contadores = cache actualizada en la misma transaccion.
+- (Por revisar: pasa a la prenda) Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia; ya en ERD) en `product_variants` y `orders`. Conflicto → releer y revalidar, o 409.
+- (Por revisar: depende de si se conservan contadores) Defensa en profundidad: `ck_product_variants_stock_non_negative` (available, reserved, in_review >= 0) como ultima red ante bugs o SQL manual.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
+- Desactivar usuario: efecto inmediato. La API valida `is_active` en cada peticion autenticada (no espera a que venza el access token) y al desactivar se revocan sus refresh tokens. Costo: una lectura por PK por peticion.
+- Clave temporal: aleatoria, generada con un generador criptografico, visible una sola vez y guardada solo como hash. Al crear un usuario o cuando el Admin restablece su clave, queda `users.is_password_change_required = true`; la API bloquea lo demas hasta que la cambie (no basta el panel en la app).
+- Admin root: `users.is_root`, creado con datos semilla; no se puede desactivar ni cambiar de rol. Es una marca, no un rol nuevo: tiene los mismos permisos que Admin.
 - ReviewApproval (in_review → available): Admin y Seller.
 - Entrega de separado/contraentrega: comando explicito (`POST /orders/{id}/deliveries`); pagado y entregado son hechos distintos.
 - Recurso ajeno → 404 (no 403) para no revelar que existe.
@@ -48,13 +64,14 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-16.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 
 ## Pendientes por decidir
-(ninguno)
+Ver "Preguntas abiertas" (tabla P-xx) y "Diagramas por alinear" en [06-historias-usuario.md](06-historias-usuario.md).
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).
 2. ~~Secuencias: venta y login + refresh~~ (hecho).
 3. ~~Mapa de endpoints por rol~~ (hecho; API unica, sin gateway).
-4. Wireframes Flutter.
-5. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
-6. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).
-7. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.
+4. Historias de usuario (en revision con el usuario).
+5. Wireframes Flutter, a partir de las pantallas del backlog.
+6. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
+7. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).
+8. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.

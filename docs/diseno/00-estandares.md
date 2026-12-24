@@ -39,6 +39,9 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Usuario | User |
 | Producto (diseno/estilo) | Product |
 | Variante (prenda fisica) | ProductVariant |
+| Talla | Size |
+| Color / estampado | Color |
+| Categoria | Category |
 | Orden | Order |
 | Detalle de orden | OrderItem |
 | Pago / abono | Payment |
@@ -67,6 +70,8 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
 - `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
+- `SizeGroup`: Adult=1, Kids=2
+- `ProductGender`: Women=1, Men=2, Girls=3, Boys=4
 - `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9
 
 ## Parametros (app_settings)
