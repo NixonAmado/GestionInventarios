@@ -3,8 +3,8 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-23.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Continuar con US-11 (separados). US-11 a 13, 19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
-2. Responder las preguntas abiertas P-01, P-02, P-03 y P-05, que afectan pantallas.
+1. Continuar con US-12 (abonos). US-12, 13, 19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
+2. Responder las preguntas abiertas P-01, P-02 y P-05, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
 ## Entregables
@@ -33,6 +33,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-23.
 - Inventario inicial (2026-12-23): lo que ya existe se carga por la pantalla de ingreso con movimiento `InitialStock`, separado de las compras, con costo aproximado (nunca 0, inflaria el margen).
 - Prenda de orden ajena al escanear (2026-12-23): la vendedora ve situacion y nombre de la otra vendedora, nada mas (minimo privilegio, filtrado en la API).
 - Cobro (2026-12-23): el pago se puede dividir entre metodos y su suma iguala el total; el reintento es idempotente (identificador unico generado por la app, con indice unico en BD).
+- Separado abandonado (2026-12-23): se anula a mano, con aviso de dias sin abono; no vence solo porque afecta dinero de la clienta y exigiria un proceso programado.
 - Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
 - Costo: `unit_cost` en cada movimiento StockIn; solo Admin.

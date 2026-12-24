@@ -24,7 +24,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-09 | Identificar prenda por QR | Admin, Vendedora | Must | 1 | Escaner | Aceptada |
 | US-10 | Registrar venta directa | Admin, Vendedora | Must | 1 | Carrito, Cobro | Aceptada |
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
-| US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Propuesta |
+| US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Propuesta |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden | Propuesta |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Propuesta |
@@ -211,9 +211,13 @@ Traza: variante del flujo 1; sin endpoint definido.
 
 ### US-11 Crear separado o contraentrega
 Como vendedora quiero reservar prendas para una clienta para que nadie mas las venda mientras paga.
-- Cuando confirma, entonces las unidades pasan de disponible a separado y la orden queda InProgress.
+- Agrega prendas igual que en US-10; se reserva la prenda exacta que se escanea, no una unidad cualquiera de la variante.
+- Cuando confirma, entonces las prendas pasan de disponible a separada y la orden queda InProgress.
+- Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
 - Exige nombre y al menos un medio de contacto (telefono o perfil).
-- El abono inicial es opcional, no supera el total y es 0 en contraentrega.
+- El abono inicial es opcional, no supera el total y es 0 en contraentrega; se puede dividir entre metodos de pago.
+- Dado un registro que se reintenta, entonces no se crea otra orden: se muestra la ya registrada.
+- Un separado no vence solo: se anula a mano (US-15) y la lista de ordenes avisa los que llevan mas tiempo sin abonos (US-14).
 
 Traza: flujo 2; `POST /orders` (LayawayOrCod).
 
@@ -238,6 +242,7 @@ Traza: `POST /orders/{id}/deliveries`.
 Como usuario quiero ver mis ordenes y lo que falta por cobrar para hacer seguimiento.
 - Filtra por estado, tipo y fechas; Admin y vendedora buscan por numero corto.
 - El detalle muestra prendas, pagos y saldo.
+- En separados con saldo ve los dias desde el ultimo abono (o desde la creacion si no hay) y puede ordenar por los mas antiguos.
 - El Admin ve todas; la vendedora, las que registro; la revendedora, las que compro.
 - Dada una orden ajena, entonces responde 404.
 
@@ -378,13 +383,12 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01, P-02, P-03 y P-05 van antes de los wireframes; P-04, P-06, P-08, P-09 y P-11 pueden esperar.
+Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, P-09 y P-11 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 20, 21 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
-| P-03 | ¿Que pasa con un separado que la clienta abandona: vence solo o se anula a mano? Recomendado para v1: a mano. | US-11, 15 |
 | P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? `orders` no guarda fecha de entrega. | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
@@ -415,4 +419,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-10 a 13, 19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-12, 13, 19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
