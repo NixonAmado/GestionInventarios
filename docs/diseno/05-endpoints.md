@@ -15,7 +15,8 @@ Base: `/api`. API unica, sin gateway.
 | POST | /auth/login | anon | anon | anon | 401 generico |
 | POST | /auth/refresh | anon | anon | anon | Rotacion (secuencia 2) |
 | POST | /auth/logout | Si | Si | Si | Revoca el refresh token actual |
-| GET | /users/me | Si | Si | Si | Perfil y rol |
+| GET | /users/me | Si | Si | Si | Perfil, rol y si debe cambiar la clave |
+| PUT | /users/me/password | Si | Si | Si | Cambia la clave propia y quita la marca de cambio pendiente |
 
 ## Usuarios
 | Metodo | Ruta | A | S | R | Nota |
@@ -23,11 +24,12 @@ Base: `/api`. API unica, sin gateway.
 | GET | /users | Si | - | - | Filtro `?role=` |
 | POST | /users | Si | - | - | Crea Seller o Reseller |
 | PATCH | /users/{id} | Si | - | - | Datos, rol, `is_active` |
+| POST | /users/{id}/password-resets | Si | - | - | Genera clave temporal aleatoria (se devuelve una sola vez), marca cambio obligatorio y revoca sesiones |
 
 ## Catalogo
 | Metodo | Ruta | A | S | R | Nota |
 |---|---|---|---|---|---|
-| GET | /products | Si | Si | Si | DTO por rol: R sin `base_sale_price` |
+| GET | /products | Si | Si | Si | DTO por rol: R sin `base_sale_price`. Filtros `?search=&gender=&category=&size=&color=&inStock=` |
 | GET | /products/{id} | Si | Si | Si | Incluye variantes y `stock_available` |
 | POST | /products | Si | - | - | |
 | PATCH | /products/{id} | Si | - | - | Precios base y mayorista |
@@ -37,7 +39,7 @@ Base: `/api`. API unica, sin gateway.
 ## Inventario (cada comando = un movimiento en el ledger)
 | Metodo | Ruta | A | S | R | Movimiento |
 |---|---|---|---|---|---|
-| POST | /inventory/stock-ins | Si | - | - | StockIn (con `unit_cost`) |
+| POST | /inventory/stock-ins | Si | - | - | StockIn (con `unit_cost`). Recibe varias lineas: un movimiento por variante, todo o nada |
 | POST | /inventory/adjustments | Si | - | - | ManualAdjustment (motivo) |
 | POST | /inventory/damage-losses | Si | - | - | DamageLoss (motivo) |
 | POST | /inventory/review-approvals | Si | Si | - | ReviewApproval (in_review → available) |
