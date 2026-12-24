@@ -1,1 +1,422 @@
-<mxfile host="app.diagrams.net"><diagram id="seq1" name="1. Venta directa"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="1400"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="app" value="Seller&lt;br&gt;(app Flutter)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="150" height="1300" as="geometry"/></mxCell><mxCell id="api" value="OrdersController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="250" y="60" width="150" height="1300" as="geometry"/></mxCell><mxCell id="uc" value="RegisterSaleUseCase" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="460" y="60" width="150" height="1300" as="geometry"/></mxCell><mxCell id="dom" value="ProductVariant&lt;br&gt;(dominio)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="670" y="60" width="150" height="1300" as="geometry"/></mxCell><mxCell id="db" value="PostgreSQL" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="880" y="60" width="150" height="1300" as="geometry"/></mxCell><mxCell id="t" value="&lt;b&gt;Secuencia 1: Venta directa con concurrencia optimista&lt;/b&gt;" style="text;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="15" width="700" height="30" as="geometry"/></mxCell><mxCell id="c2" value="POST /api/orders (JWT) {items, sales_channel, payment}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115.0" y="140" as="sourcePoint"/><mxPoint x="325.0" y="140" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c3" value="ExecuteAsync(dto, userId, ct)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="186" as="sourcePoint"/><mxPoint x="535.0" y="186" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c4" value="BEGIN; SELECT product_variants WHERE id IN (...) → stock + xmin" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="262" as="sourcePoint"/><mxPoint x="955.0" y="262" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c5" value="variants (xmin = 7)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="308" as="sourcePoint"/><mxPoint x="535.0" y="308" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c6" value="DecreaseAvailable(n)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="354" as="sourcePoint"/><mxPoint x="745.0" y="354" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c7" value="DomainException: stock insuficiente" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="745.0" y="430" as="sourcePoint"/><mxPoint x="535.0" y="430" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c8" value="ROLLBACK" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="476" as="sourcePoint"/><mxPoint x="955.0" y="476" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c9" value="SinStock" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="522" as="sourcePoint"/><mxPoint x="325.0" y="522" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c10" value="409 Conflict &quot;sin stock&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="568" as="sourcePoint"/><mxPoint x="115.0" y="568" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c11" value="alt  [stock_available &amp;lt; n]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=190;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" vertex="1" parent="1"><mxGeometry x="55.0" y="378" width="1000" height="219" as="geometry"/></mxCell><mxCell id="c12" value="INSERT order (DirectSale), order_items, inventory_movements (Sale), payments" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="629" as="sourcePoint"/><mxPoint x="955.0" y="629" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c13" value="UPDATE product_variants SET stock_available = :nuevo WHERE id = :id AND xmin = 7" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="675" as="sourcePoint"/><mxPoint x="955.0" y="675" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c14" value="1 fila afectada" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="751" as="sourcePoint"/><mxPoint x="535.0" y="751" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c15" value="COMMIT" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="797" as="sourcePoint"/><mxPoint x="955.0" y="797" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c16" value="OrderCreatedDto (order_number)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="843" as="sourcePoint"/><mxPoint x="325.0" y="843" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c17" value="201 Created #1045" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="889" as="sourcePoint"/><mxPoint x="115.0" y="889" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c18" value="0 filas (otra venta cambio xmin) → DbUpdateConcurrencyException" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="945" as="sourcePoint"/><mxPoint x="535.0" y="945" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c19" value="ROLLBACK; reintentar desde SELECT (max 3)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="991" as="sourcePoint"/><mxPoint x="955.0" y="991" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c20" value="Conflicto" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1037" as="sourcePoint"/><mxPoint x="325.0" y="1037" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c21" value="409 Conflict si se agotan reintentos o ya no hay stock" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="1083" as="sourcePoint"/><mxPoint x="115.0" y="1083" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c22" value="violacion ck_product_variants_stock_non_negative" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="1139" as="sourcePoint"/><mxPoint x="535.0" y="1139" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c23" value="ROLLBACK" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1185" as="sourcePoint"/><mxPoint x="955.0" y="1185" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c24" value="Error de integridad" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1231" as="sourcePoint"/><mxPoint x="325.0" y="1231" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c25" value="409 Conflict (ultima red; se loguea como bug)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="1277" as="sourcePoint"/><mxPoint x="115.0" y="1277" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c26" value="alt  [resultado del UPDATE]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=190;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" vertex="1" parent="1"><mxGeometry x="55.0" y="699" width="1000" height="607" as="geometry"/></mxCell><mxCell id="c27" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="55.0" y="927" as="sourcePoint"/><mxPoint x="1055.0" y="927" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c28" value="[0 filas]" style="text;html=1;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="65.0" y="929" width="120" height="20" as="geometry"/></mxCell><mxCell id="c29" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="55.0" y="1121" as="sourcePoint"/><mxPoint x="1055.0" y="1121" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c30" value="[CHECK falla]" style="text;html=1;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="65.0" y="1123" width="120" height="20" as="geometry"/></mxCell><mxCell id="c31" value="Por que: no se bloquea al leer (pocos choques en tienda pequena). xmin detecta si otra venta toco la fila entre SELECT y UPDATE; el CHECK es defensa en profundidad. Reintento revalida la regla de stock con datos frescos." style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="55.0" y="1353" width="1000" height="56" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="seq2" name="2. Login + refresh"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="1700"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="app" value="Usuario&lt;br&gt;(app Flutter)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="150" height="1620" as="geometry"/></mxCell><mxCell id="api" value="AuthController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="250" y="60" width="150" height="1620" as="geometry"/></mxCell><mxCell id="uc" value="Login / RefreshToken&lt;br&gt;UseCase" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="460" y="60" width="150" height="1620" as="geometry"/></mxCell><mxCell id="dom" value="TokenService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="670" y="60" width="150" height="1620" as="geometry"/></mxCell><mxCell id="db" value="PostgreSQL" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" vertex="1" parent="1"><mxGeometry x="880" y="60" width="150" height="1620" as="geometry"/></mxCell><mxCell id="t" value="&lt;b&gt;Secuencia 2: Login + refresh token con rotacion&lt;/b&gt;" style="text;html=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="15" width="700" height="30" as="geometry"/></mxCell><mxCell id="c2" value="&lt;b&gt;A. Login&lt;/b&gt;" style="text;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="55.0" y="140" width="1000" height="24" as="geometry"/></mxCell><mxCell id="c3" value="POST /api/auth/login {email, password}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115.0" y="180" as="sourcePoint"/><mxPoint x="325.0" y="180" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c4" value="LoginAsync(dto, ct)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="226" as="sourcePoint"/><mxPoint x="535.0" y="226" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c5" value="SELECT users WHERE email = :email" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="272" as="sourcePoint"/><mxPoint x="955.0" y="272" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c6" value="user (password_hash, role, is_active)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="318" as="sourcePoint"/><mxPoint x="535.0" y="318" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c7" value="CredencialesInvalidas (mismo error en los 3 casos)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="394" as="sourcePoint"/><mxPoint x="325.0" y="394" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c8" value="401 &quot;credenciales invalidas&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="440" as="sourcePoint"/><mxPoint x="115.0" y="440" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c9" value="alt  [no existe / inactivo / hash no coincide]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=230;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" vertex="1" parent="1"><mxGeometry x="55.0" y="342" width="1000" height="127" as="geometry"/></mxCell><mxCell id="c10" value="CreateAccessToken(user) → JWT 15 min (sub, role)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="506" as="sourcePoint"/><mxPoint x="745.0" y="506" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c11" value="CreateRefreshToken() → valor aleatorio + hash" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="552" as="sourcePoint"/><mxPoint x="745.0" y="552" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c12" value="INSERT refresh_tokens (token_hash, expires_at +30d, device)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="598" as="sourcePoint"/><mxPoint x="955.0" y="598" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c13" value="TokensDto" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="644" as="sourcePoint"/><mxPoint x="325.0" y="644" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c14" value="200 {accessToken, refreshToken}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="690" as="sourcePoint"/><mxPoint x="115.0" y="690" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c15" value="guarda refresh en almacenamiento seguro del dispositivo" style="html=1;align=left;spacingLeft=4;endArrow=block;rounded=0;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115.0" y="736" as="sourcePoint"/><mxPoint x="115.0" y="760" as="targetPoint"/><Array as="points"><mxPoint x="155.0" y="736"/><mxPoint x="155.0" y="760"/></Array></mxGeometry></mxCell><mxCell id="c16" value="&lt;b&gt;B. Refresh (el access token expiro → 401)&lt;/b&gt;" style="text;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="55.0" y="808" width="1000" height="24" as="geometry"/></mxCell><mxCell id="c17" value="POST /api/auth/refresh {refreshToken}" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115.0" y="848" as="sourcePoint"/><mxPoint x="325.0" y="848" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c18" value="RefreshAsync(token, ct)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="894" as="sourcePoint"/><mxPoint x="535.0" y="894" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c19" value="SELECT refresh_tokens WHERE token_hash = hash(token)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="940" as="sourcePoint"/><mxPoint x="955.0" y="940" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c20" value="fila del token" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="986" as="sourcePoint"/><mxPoint x="535.0" y="986" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c21" value="TokenInvalido" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1062" as="sourcePoint"/><mxPoint x="325.0" y="1062" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c22" value="401 → app envia a pantalla de login" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="1108" as="sourcePoint"/><mxPoint x="115.0" y="1108" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c23" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="55.0" y="1154" as="sourcePoint"/><mxPoint x="1055.0" y="1154" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c24" value="[ya revocado: REUSO = posible robo]" style="text;html=1;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="65.0" y="1156" width="260" height="20" as="geometry"/></mxCell><mxCell id="c25" value="UPDATE refresh_tokens SET revoked_at = now() WHERE user_id = :u AND revoked_at IS NULL" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1184" as="sourcePoint"/><mxPoint x="955.0" y="1184" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c26" value="log Warning (correlation id)" style="html=1;align=left;spacingLeft=4;endArrow=block;rounded=0;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1230" as="sourcePoint"/><mxPoint x="535.0" y="1254" as="targetPoint"/><Array as="points"><mxPoint x="575.0" y="1230"/><mxPoint x="575.0" y="1254"/></Array></mxGeometry></mxCell><mxCell id="c27" value="401 → cierra todas las sesiones del usuario" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="1292" as="sourcePoint"/><mxPoint x="115.0" y="1292" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c28" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="55.0" y="1338" as="sourcePoint"/><mxPoint x="1055.0" y="1338" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c29" value="[valido]" style="text;html=1;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="65.0" y="1340" width="260" height="20" as="geometry"/></mxCell><mxCell id="c30" value="BEGIN; INSERT nuevo refresh_token" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1368" as="sourcePoint"/><mxPoint x="955.0" y="1368" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c31" value="UPDATE viejo SET revoked_at, replaced_by_token_id WHERE id = :id AND revoked_at IS NULL" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1414" as="sourcePoint"/><mxPoint x="955.0" y="1414" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c32" value="1 fila (0 filas = otra peticion lo uso primero → ROLLBACK, 401)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="955.0" y="1460" as="sourcePoint"/><mxPoint x="535.0" y="1460" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c33" value="CreateAccessToken(user)" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1506" as="sourcePoint"/><mxPoint x="745.0" y="1506" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c34" value="COMMIT" style="html=1;verticalAlign=bottom;endArrow=block;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535.0" y="1552" as="sourcePoint"/><mxPoint x="955.0" y="1552" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c35" value="200 {accessToken, refreshToken nuevo}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325.0" y="1598" as="sourcePoint"/><mxPoint x="115.0" y="1598" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c36" value="alt  [estado del refresh token]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=200;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" vertex="1" parent="1"><mxGeometry x="55.0" y="1010" width="1000" height="617" as="geometry"/></mxCell><mxCell id="c37" value="No existe / expirado: primera franja. Por que: en BD solo se guarda el hash (si roban la BD no pueden usar los tokens). Rotacion: cada refresh invalida el anterior; si llega uno ya revocado, alguien lo copio, y se revocan todos los del usuario. Mismo 401 para usuario inexistente y clave mala: no revelar que emails existen." style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="55.0" y="1654" width="1000" height="70" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram id="seq1" name="1. Venta directa">
+    <mxGraphModel dx="1089" dy="485" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="app" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="Seller&lt;br&gt;(app Flutter)" vertex="1">
+          <mxGeometry height="1300" width="150" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="OrdersController" vertex="1">
+          <mxGeometry height="1300" width="150" x="250" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="RegisterSaleUseCase" vertex="1">
+          <mxGeometry height="1300" width="150" x="460" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dom" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="ProductVariant&lt;br&gt;(dominio)" vertex="1">
+          <mxGeometry height="1300" width="150" x="670" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="1300" width="150" x="880" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t" parent="1" style="text;html=1;fontSize=16;" value="&lt;b&gt;Secuencia 1: Venta directa con concurrencia optimista&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="POST /api/orders (JWT) {items, sales_channel, payment}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="140" as="sourcePoint" />
+            <mxPoint x="325" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="ExecuteAsync(dto, userId, ct)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="186" as="sourcePoint" />
+            <mxPoint x="535" y="186" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="BEGIN; SELECT product_variants WHERE id IN (...) → stock + xmin">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="262" as="sourcePoint" />
+            <mxPoint x="955" y="262" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="variants (xmin = 7)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="308" as="sourcePoint" />
+            <mxPoint x="535" y="308" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="DecreaseAvailable(n)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="354" as="sourcePoint" />
+            <mxPoint x="745" y="354" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="DomainException: stock insuficiente">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745" y="430" as="sourcePoint" />
+            <mxPoint x="535" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="ROLLBACK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="476" as="sourcePoint" />
+            <mxPoint x="955" y="476" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="SinStock">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="522" as="sourcePoint" />
+            <mxPoint x="325" y="522" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="409 Conflict &quot;sin stock&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="568" as="sourcePoint" />
+            <mxPoint x="115" y="568" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=190;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" value="alt  [stock_available &amp;lt; n]" vertex="1">
+          <mxGeometry height="219" width="1000" x="55" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="INSERT order (DirectSale), order_items, inventory_movements (Sale), payments">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="629" as="sourcePoint" />
+            <mxPoint x="955" y="629" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="UPDATE product_variants SET stock_available = :nuevo WHERE id = :id AND xmin = 7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="675" as="sourcePoint" />
+            <mxPoint x="955" y="675" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="1 fila afectada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="751" as="sourcePoint" />
+            <mxPoint x="535" y="751" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="COMMIT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="797" as="sourcePoint" />
+            <mxPoint x="955" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="OrderCreatedDto (order_number)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="843" as="sourcePoint" />
+            <mxPoint x="325" y="843" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="201 Created #1045">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="889" as="sourcePoint" />
+            <mxPoint x="115" y="889" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="0 filas (otra venta cambio xmin) → DbUpdateConcurrencyException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="945" as="sourcePoint" />
+            <mxPoint x="535" y="945" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="ROLLBACK; reintentar desde SELECT (max 3)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="991" as="sourcePoint" />
+            <mxPoint x="955" y="991" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="Conflicto">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1037" as="sourcePoint" />
+            <mxPoint x="325" y="1037" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="409 Conflict si se agotan reintentos o ya no hay stock">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="1083" as="sourcePoint" />
+            <mxPoint x="115" y="1083" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="violacion ck_product_variants_stock_non_negative">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="1139" as="sourcePoint" />
+            <mxPoint x="535" y="1139" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="ROLLBACK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1185" as="sourcePoint" />
+            <mxPoint x="955" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="Error de integridad">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1231" as="sourcePoint" />
+            <mxPoint x="325" y="1231" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="409 Conflict (ultima red; se loguea como bug)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="1277" as="sourcePoint" />
+            <mxPoint x="115" y="1277" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=190;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" value="alt  [resultado del UPDATE]" vertex="1">
+          <mxGeometry height="607" width="1000" x="55" y="699" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="927" as="sourcePoint" />
+            <mxPoint x="1055" y="927" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="text;html=1;fontStyle=2;" value="[0 filas]" vertex="1">
+          <mxGeometry height="20" width="120" x="65" y="929" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="1121" as="sourcePoint" />
+            <mxPoint x="1055" y="1121" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" parent="1" style="text;html=1;fontStyle=2;" value="[CHECK falla]" vertex="1">
+          <mxGeometry height="20" width="120" x="65" y="1123" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="Por que: no se bloquea al leer (pocos choques en tienda pequena). xmin detecta si otra venta toco la fila entre SELECT y UPDATE; el CHECK es defensa en profundidad. Reintento revalida la regla de stock con datos frescos." vertex="1">
+          <mxGeometry height="56" width="1000" x="55" y="1353" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq2" name="2. Login + refresh">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="app" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="Usuario&lt;br&gt;(app Flutter)" vertex="1">
+          <mxGeometry height="1620" width="150" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="AuthController" vertex="1">
+          <mxGeometry height="1620" width="150" x="250" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="Login / RefreshToken&lt;br&gt;UseCase" vertex="1">
+          <mxGeometry height="1620" width="150" x="460" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dom" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="TokenService" vertex="1">
+          <mxGeometry height="1620" width="150" x="670" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;size=50;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="1620" width="150" x="880" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t" parent="1" style="text;html=1;fontSize=16;" value="&lt;b&gt;Secuencia 2: Login + refresh token con rotacion&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="700" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="text;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;" value="&lt;b&gt;A. Login&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="1000" x="55" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="POST /api/auth/login {email, password}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="180" as="sourcePoint" />
+            <mxPoint x="325" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="LoginAsync(dto, ct)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="226" as="sourcePoint" />
+            <mxPoint x="535" y="226" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="SELECT users WHERE email = :email">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="272" as="sourcePoint" />
+            <mxPoint x="955" y="272" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="user (password_hash, role, is_active)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="318" as="sourcePoint" />
+            <mxPoint x="535" y="318" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="CredencialesInvalidas (mismo error en los 3 casos)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="394" as="sourcePoint" />
+            <mxPoint x="325" y="394" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="401 &quot;credenciales invalidas&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="440" as="sourcePoint" />
+            <mxPoint x="115" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=230;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" value="alt  [no existe / inactivo / hash no coincide]" vertex="1">
+          <mxGeometry height="127" width="1000" x="55" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="CreateAccessToken(user) → JWT 15 min (sub, role)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="506" as="sourcePoint" />
+            <mxPoint x="745" y="506" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="CreateRefreshToken() → valor aleatorio + hash">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="552" as="sourcePoint" />
+            <mxPoint x="745" y="552" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="INSERT refresh_tokens (token_hash, expires_at +30d, device)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="598" as="sourcePoint" />
+            <mxPoint x="955" y="598" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="TokensDto">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="644" as="sourcePoint" />
+            <mxPoint x="325" y="644" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="200 {accessToken, refreshToken}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="690" as="sourcePoint" />
+            <mxPoint x="115" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;rounded=0;" value="guarda refresh en almacenamiento seguro del dispositivo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="736" />
+              <mxPoint x="155" y="760" />
+            </Array>
+            <mxPoint x="115" y="736" as="sourcePoint" />
+            <mxPoint x="115" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" parent="1" style="text;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=6;" value="&lt;b&gt;B. Refresh (el access token expiro → 401)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="1000" x="55" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="POST /api/auth/refresh {refreshToken}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="115" y="848" as="sourcePoint" />
+            <mxPoint x="325" y="848" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="RefreshAsync(token, ct)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="894" as="sourcePoint" />
+            <mxPoint x="535" y="894" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="SELECT refresh_tokens WHERE token_hash = hash(token)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="940" as="sourcePoint" />
+            <mxPoint x="955" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="fila del token">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="986" as="sourcePoint" />
+            <mxPoint x="535" y="986" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="TokenInvalido">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1062" as="sourcePoint" />
+            <mxPoint x="325" y="1062" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="401 → app envia a pantalla de login">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="1108" as="sourcePoint" />
+            <mxPoint x="115" y="1108" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="1154" as="sourcePoint" />
+            <mxPoint x="1055" y="1154" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" parent="1" style="text;html=1;fontStyle=2;" value="[ya revocado: REUSO = posible robo]" vertex="1">
+          <mxGeometry height="20" width="260" x="65" y="1156" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="UPDATE refresh_tokens SET revoked_at = now() WHERE user_id = :u AND revoked_at IS NULL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1184" as="sourcePoint" />
+            <mxPoint x="955" y="1184" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" style="html=1;align=left;spacingLeft=4;endArrow=block;rounded=0;" value="log Warning (correlation id)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="1230" />
+              <mxPoint x="575" y="1254" />
+            </Array>
+            <mxPoint x="535" y="1230" as="sourcePoint" />
+            <mxPoint x="535" y="1254" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="401 → cierra todas las sesiones del usuario">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="1292" as="sourcePoint" />
+            <mxPoint x="115" y="1292" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="55" y="1338" as="sourcePoint" />
+            <mxPoint x="1055" y="1338" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" parent="1" style="text;html=1;fontStyle=2;" value="[valido]" vertex="1">
+          <mxGeometry height="20" width="260" x="65" y="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="BEGIN; INSERT nuevo refresh_token">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1368" as="sourcePoint" />
+            <mxPoint x="955" y="1368" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="UPDATE viejo SET revoked_at, replaced_by_token_id WHERE id = :id AND revoked_at IS NULL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1414" as="sourcePoint" />
+            <mxPoint x="955" y="1414" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="1 fila (0 filas = otra peticion lo uso primero → ROLLBACK, 401)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="955" y="1460" as="sourcePoint" />
+            <mxPoint x="535" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="CreateAccessToken(user)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1506" as="sourcePoint" />
+            <mxPoint x="745" y="1506" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;" value="COMMIT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="535" y="1552" as="sourcePoint" />
+            <mxPoint x="955" y="1552" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" value="200 {accessToken, refreshToken nuevo}">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="325" y="1598" as="sourcePoint" />
+            <mxPoint x="115" y="1598" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=200;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=none;" value="alt  [estado del refresh token]" vertex="1">
+          <mxGeometry height="617" width="1000" x="55" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="No existe / expirado: primera franja. Por que: en BD solo se guarda el hash (si roban la BD no pueden usar los tokens). Rotacion: cada refresh invalida el anterior; si llega uno ya revocado, alguien lo copio, y se revocan todos los del usuario. Mismo 401 para usuario inexistente y clave mala: no revelar que emails existen." vertex="1">
+          <mxGeometry height="70" width="1000" x="55" y="1654" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
