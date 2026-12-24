@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-23.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Continuar con US-12 (abonos). US-12, 13, 19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
+1. Confirmar US-12 (abonos): falta decidir quien corrige un abono mal digitado (recomendado: solo el Admin). Seguir con US-13. US-13, 19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01, P-02 y P-05, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 

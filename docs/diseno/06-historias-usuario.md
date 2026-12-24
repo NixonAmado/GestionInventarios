@@ -25,7 +25,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-10 | Registrar venta directa | Admin, Vendedora | Must | 1 | Carrito, Cobro | Aceptada |
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
-| US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Propuesta |
+| US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Por confirmar |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden | Propuesta |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Propuesta |
 | US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
@@ -227,6 +227,9 @@ Como vendedora quiero registrar pagos parciales para que el saldo este siempre a
 - Dado un monto mayor que el saldo, o menor o igual a 0, entonces se rechaza.
 - Cuando el saldo llega a 0, entonces la orden queda pagada, pero sigue InProgress hasta la entrega.
 - Una vendedora no puede abonar a ordenes ajenas (404); el Admin si.
+- Acepta abonos toda orden con saldo, incluida la compra a credito de una revendedora ya Completed; una orden Voided no.
+- Dado un abono que se reintenta, entonces no se registra dos veces: se muestra el ya registrado.
+- Dado un abono mal digitado, entonces solo el Admin lo corrige (por confirmar): se agrega un pago contrario con motivo, sin editar el original, y se registra el correcto.
 
 Traza: flujo 2; `POST /orders/{id}/payments`.
 
