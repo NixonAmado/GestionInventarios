@@ -32,7 +32,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-15 | Anular separado sin abonos | Admin, Vendedora | Must | 3 | Anulacion | Aceptada |
 | US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Aceptada |
 | US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Aceptada |
-| US-18 | Retirar una solicitud | Admin, Vendedora | Could | 5 | Bandeja de solicitudes | Propuesta |
+| US-18 | Retirar una solicitud | Vendedora | Should | 5 | Bandeja de solicitudes | Aceptada |
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Propuesta |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Propuesta |
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Propuesta |
@@ -315,8 +315,10 @@ Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `.../r
 
 ### US-18 Retirar una solicitud
 Como vendedora quiero retirar una solicitud que ya no aplica para no hacer perder tiempo al Admin.
-- Solo quien la creo puede retirarla y solo si esta Pending.
-- Tras retirarla se puede crear una nueva.
+- La retira quien tiene la orden a cargo y solo si esta Pending; el Admin no la retira, la rechaza (US-17).
+- Cuando la retira, entonces la orden vuelve a aceptar abonos y entrega, y se puede crear otra solicitud.
+- Dada una solicitud ya aprobada, entonces no se puede retirar.
+- Dados un retiro y una aprobacion al mismo tiempo, entonces solo vale el primero y la otra persona recibe el aviso con el estado actual.
 
 Traza: `POST /void-requests/{id}/cancel`.
 
@@ -455,6 +457,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
 | Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar ventas por vendedora a `GET /reports/sales` |
 | Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
+| Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
