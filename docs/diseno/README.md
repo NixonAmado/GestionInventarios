@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-22 (consultar mis compras). US-23 y 24 deben adaptarse al seguimiento por prenda.
+1. Decidir si se guarda el comprobante de cada pago (historia nueva) y seguir con US-23 (ajustar inventario). US-23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 

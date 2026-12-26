@@ -36,7 +36,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Aceptada |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Aceptada |
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Aceptada |
-| US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Propuesta |
+| US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-23 | Ajustar inventario | Admin | Must | 4 | Ajuste de stock | Propuesta |
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Propuesta |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
@@ -361,7 +361,8 @@ Traza: flujo 7; `POST /orders` (ResellerSale); falta consulta de revendedoras, c
 
 ### US-22 Consultar mis compras
 Como revendedora quiero ver mis compras y mi saldo para saber cuanto debo.
-- Solo ve ordenes donde es la compradora, con pagos y saldo.
+- Ve primero su deuda total y luego sus compras, solo donde es la compradora, con prendas, precio pagado y saldo.
+- Cada pago muestra fecha, monto y metodo; una correccion aparece junto al pago que corrige, sin el motivo interno.
 - No puede crear ni modificar ordenes.
 - No ve costos, precio base ni ventas de terceros.
 
