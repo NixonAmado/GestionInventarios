@@ -35,7 +35,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-18 | Retirar una solicitud | Vendedora | Should | 5 | Bandeja de solicitudes | Aceptada |
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Aceptada |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Aceptada |
-| US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Propuesta |
+| US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Aceptada |
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Propuesta |
 | US-23 | Ajustar inventario | Admin | Must | 4 | Ajuste de stock | Propuesta |
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Propuesta |
@@ -351,10 +351,13 @@ Traza: flujo 3; `POST /inventory/review-approvals`; falta consulta de prendas en
 Como vendedora quiero registrar una compra al por mayor, de contado o a credito, para cobrarla con precio mayorista.
 - Se elige una revendedora activa y el precio sugerido es el mayorista, ajustable.
 - El precio de lista que se guarda es el mayorista.
-- El stock sale de inmediato y la orden queda Completed, aunque tenga saldo por credito.
+- Agrega cada prenda escaneandola, igual que en US-10; quedan vendidas de inmediato y la orden queda Completed, aunque tenga saldo por credito.
 - A credito, el saldo se cobra con abonos (US-12).
+- Dada una revendedora con deuda, cuando se le vende a credito, entonces antes de confirmar se ve cuanto debe y cuanto deberia con esta compra; es un aviso y no bloquea la venta.
+- La vendedora ve solo el total de esa deuda, no las ordenes que registraron otras; el Admin ve todo.
+- Dada una revendedora desactivada, entonces no se le puede vender, pero su deuda sigue visible y admite abonos.
 
-Traza: flujo 7; `POST /orders` (ResellerSale); falta consulta de revendedoras para la vendedora (P-01).
+Traza: flujo 7; `POST /orders` (ResellerSale); falta consulta de revendedoras, con su deuda total, para la vendedora (P-01).
 
 ### US-22 Consultar mis compras
 Como revendedora quiero ver mis compras y mi saldo para saber cuanto debo.
@@ -412,6 +415,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 ## Fuera de v1 (Won't)
 - Pedidos creados por la revendedora.
 - Entregas parciales de una orden.
+- Tope de credito por revendedora.
 - Visibilidad y cobro por punto de venta (`store_id`).
 - Integraciones externas con auditoria en `integration_logs`.
 

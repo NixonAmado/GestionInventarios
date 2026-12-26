@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-21 (vender a revendedora). US-23 y 24 deben adaptarse al seguimiento por prenda.
+1. Seguir con US-22 (consultar mis compras). US-23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -38,7 +38,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
 - Costo: `unit_cost` en cada movimiento StockIn; solo Admin.
-- Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito.
+- Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito. Si ya debe, la app avisa el total antes de vender a credito y no bloquea; tope de credito fuera de v1 (2026-12-26).
 - Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (Pendiente en ERD.)
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
