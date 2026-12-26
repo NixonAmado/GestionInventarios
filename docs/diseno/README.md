@@ -39,7 +39,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
 - Costo: `unit_cost` en cada movimiento StockIn; solo Admin.
 - Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito.
-- Ingreso del negocio = `business_unit_price`; `seller_markup` opcional es ganancia de la vendedora y nunca suma a ingresos.
+- Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (Pendiente en ERD.)
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
 - Anulacion de separado (hibrida): retener abono = directa; reembolsar = `void_requests` con aprobacion de Admin (toda salida de dinero pasa por Admin). (En flujos 5 y 6.)
@@ -62,7 +62,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - `ManualAdjustment` solo sobre `stock_available` (Admin, motivo): lo reservado solo cambia por el flujo de la orden.
 - `DamageLoss` desde available o in_review (Admin, motivo): distinto de ajuste para separar merma real de descuadre.
 - Visibilidad: Admin ve todas las ordenes; Seller solo las que tiene a cargo (`assigned_user_id`); Reseller solo las propias (`buyer_user_id`).
-- Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta y su ganancia cuentan para quien la tiene a cargo al completarse. (Pendiente en ERD.)
+- Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse. (Pendiente en ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien la creo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 

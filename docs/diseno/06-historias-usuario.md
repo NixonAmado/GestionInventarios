@@ -41,7 +41,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Propuesta |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
-| US-27 | Consultar mis ganancias | Vendedora | Could | 5 | Mis ganancias | Propuesta |
+| US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
 | US-28 | Cambiar plazo de cambio de talla | Admin | Could | 5 | Parametros | Propuesta |
 
 ### Objetivo de cada sprint
@@ -192,11 +192,11 @@ Como vendedora quiero registrar una venta de contado para descontar el stock y d
 - Dada una prenda que no esta disponible, entonces no se agrega y se indica su situacion.
 - Cuando confirma, entonces la orden queda Completed, las prendas quedan vendidas y se registran pago y movimiento Sale.
 - Dadas dos ventas simultaneas de la misma prenda, entonces solo una se registra y la otra recibe el aviso.
-- Puede aplicar descuento en el precio del negocio y agregar su ganancia; se guardan por separado en cada prenda y la ganancia no cuenta como ingreso del negocio.
+- Puede vender por debajo o por encima del precio de lista; en cada prenda se guardan el precio de lista y el precio de venta, y todo lo cobrado es ingreso del negocio.
 - Puede dividir el pago entre varios metodos; la suma debe ser igual al total. Por defecto es un solo metodo.
 - Dado un cobro que se reintenta (por ejemplo, tras una caida de red), entonces no se crea otra orden: se muestra la ya registrada.
 - El canal de venta y el metodo de pago son obligatorios; los datos de la clienta son opcionales.
-- Venta rapida para el local: tras escanear ve el total y cobra eligiendo solo el metodo de pago; el canal viene en "En persona" y clienta, descuento y ganancia quedan ocultos hasta que los abra.
+- Venta rapida para el local: tras escanear ve el total y cobra eligiendo solo el metodo de pago; el canal viene en "En persona" y clienta y cambio de precio quedan ocultos hasta que los abra.
 - Al terminar se muestra el numero corto de orden.
 
 Traza: flujo 1, secuencia 1; `POST /orders` (DirectSale) con identificador unico por intento de cobro.
@@ -271,7 +271,7 @@ Como Admin quiero pasar ordenes de una vendedora a otra para que las clientas si
 - Cuando desactiva a una vendedora, entonces la app avisa cuantas ordenes abiertas o con saldo tiene a cargo y ofrece reasignarlas.
 - Puede reasignar una o varias ordenes a la vez, solo a una vendedora activa o a un Admin; una orden Voided no se reasigna.
 - Cuando reasigna, entonces la nueva vendedora ve y atiende la orden, y la anterior deja de verla (404).
-- La venta y su ganancia cuentan para quien tiene la orden a cargo al completarse; reasignar una orden ya Completed no las mueve.
+- La venta cuenta para quien tiene la orden a cargo al completarse; reasignar una orden ya Completed no la mueve.
 - Se conserva quien registro la orden, quien cobro cada pago y quien entrego.
 - Queda registrado quien reasigno, cuando, de quien y a quien.
 
@@ -336,7 +336,7 @@ Traza: flujo 3; `POST /inventory/review-approvals`; falta consulta de unidades e
 ### US-21 Vender a revendedora
 Como vendedora quiero registrar una compra al por mayor, de contado o a credito, para cobrarla con precio mayorista.
 - Se elige una revendedora activa y el precio sugerido es el mayorista, ajustable.
-- No admite ganancia de la vendedora.
+- El precio de lista que se guarda es el mayorista.
 - El stock sale de inmediato y la orden queda Completed, aunque tenga saldo por credito.
 - A credito, el saldo se cobra con abonos (US-12).
 
@@ -346,7 +346,7 @@ Traza: flujo 7; `POST /orders` (ResellerSale); falta consulta de revendedoras pa
 Como revendedora quiero ver mis compras y mi saldo para saber cuanto debo.
 - Solo ve ordenes donde es la compradora, con pagos y saldo.
 - No puede crear ni modificar ordenes.
-- No ve costos, precio base ni ganancias de terceros.
+- No ve costos, precio base ni ventas de terceros.
 
 Traza: `GET /orders`, `GET /orders/{id}`.
 
@@ -375,16 +375,18 @@ Traza: `GET /inventory/movements`.
 
 ### US-26 Consultar reporte de ventas y margen
 Como Admin quiero ver ingresos, costo y margen por periodo para tomar decisiones de compra y precio.
-- El ingreso usa el precio del negocio; la ganancia de la vendedora no suma.
+- El ingreso es el precio de venta cobrado; no se descuenta ninguna ganancia de vendedora.
+- Ve las ventas por vendedora: prendas, total vendido, y cuanto vendio por encima y por debajo del precio de lista.
 - Solo el Admin accede.
 
 Traza: `GET /reports/sales`; calculo por definir (P-06).
 
-### US-27 Consultar mis ganancias
-Como vendedora quiero ver cuanto he ganado en un periodo para llevar mis cuentas.
-- Suma solo la ganancia de las ordenes que se completaron a su cargo (US-31).
+### US-27 Consultar mis ventas
+Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte al negocio.
+- Suma solo las ordenes que se completaron a su cargo (US-31).
+- Ve prendas, total vendido y cuanto vendio por encima del precio de lista; es informativo, no dinero que se le deba.
 
-Traza: `GET /reports/my-earnings`.
+Traza: `GET /reports/my-earnings`, por renombrar.
 
 ### US-28 Cambiar plazo de cambio de talla
 Como Admin quiero ajustar los dias permitidos para cambios para adaptarme a la temporada sin tocar codigo.
@@ -413,7 +415,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, P-09 y P-11 pueden esperar.
+Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08 y P-09 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
@@ -422,7 +424,6 @@ Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, 
 | P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? La fecha de entrega se guardara (US-13). | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
-| P-11 | La ganancia de la vendedora entra en el pago de la clienta: ¿ella la toma en el momento o el negocio se la liquida despues? En v1 solo se consulta (US-27), no se registra su entrega. | US-26, 27 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 
@@ -445,6 +446,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Endpoints | La entrega no recibe prendas ni pago | `POST /orders/{id}/deliveries` recibe los codigos verificados y, opcional, el cobro del saldo; definir como se registra la verificacion al despachar |
 | ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
 | Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
+| ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
+| Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar ventas por vendedora a `GET /reports/sales` |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
