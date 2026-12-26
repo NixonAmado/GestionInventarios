@@ -3,8 +3,8 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-19 (cambio de talla; resuelve P-04 y P-05). US-19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
-2. Responder las preguntas abiertas P-01, P-02 y P-05, que afectan pantallas.
+1. Seguir con US-20 (revisar prenda devuelta). US-20, 23 y 24 deben adaptarse al seguimiento por prenda.
+2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
 ## Entregables
@@ -22,7 +22,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 ## Decisiones tomadas
 - Estandar: BD/codigo/API/mensajes de commit en ingles, snake_case, PK `<entidad>_id`, FK igual a la PK referenciada, prefijos solo en constraints (`pk_`, `fk_`, `uq_`, `ix_`, `ck_`).
 - PK UUID v7 (no autoincremental).
-- Cambio de talla = nueva orden `Exchange` con `original_order_id`; plazo en `app_settings.exchange_window_days`; diferencia negativa se reembolsa.
+- Cambio de talla = nueva orden `Exchange` con `original_order_id`; plazo en `app_settings.exchange_window_days`, contado desde que la clienta se lleva la prenda. Mismo producto conserva el precio pagado; la diferencia a favor de la clienta la aprueba el Admin, sin excepcion a la regla de que toda salida de dinero pasa por el (2026-12-26).
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).

@@ -33,7 +33,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Aceptada |
 | US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Aceptada |
 | US-18 | Retirar una solicitud | Vendedora | Should | 5 | Bandeja de solicitudes | Aceptada |
-| US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Propuesta |
+| US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Aceptada |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Propuesta |
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Propuesta |
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Propuesta |
@@ -324,10 +324,14 @@ Traza: `POST /void-requests/{id}/cancel`.
 
 ### US-19 Registrar cambio de talla
 Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta sin anular la venta.
-- Dada una prenda de la orden, dentro del plazo, con etiqueta y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
-- La nueva prenda debe tener disponible.
-- Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva sale del disponible.
-- Si la nueva cuesta mas se cobra la diferencia; si cuesta menos se reembolsa (P-05).
+- Escanea la prenda devuelta, que debe estar vendida, y la prenda nueva, que debe estar disponible.
+- Dada una prenda dentro del plazo, con etiqueta y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
+- El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28).
+- Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva queda vendida.
+- Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
+- Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.
+- Si cuesta menos, la clienta se lleva la prenda de una vez y la diferencia queda como devolucion pendiente: la aprueba el Admin y se cierra al confirmar que el dinero se entrego (US-17).
+- Registra el cambio quien tiene la orden a cargo o el Admin.
 
 Traza: flujo 3; `POST /orders/{id}/exchanges`.
 
@@ -423,14 +427,12 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08 y P-09 pueden esperar.
+Por responder. P-01 y P-02 van antes de los wireframes; P-06, P-08 y P-09 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 31 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
-| P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? La fecha de entrega se guardara (US-13). | US-19 |
-| P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
@@ -458,6 +460,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar ventas por vendedora a `GET /reports/sales` |
 | Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
 | Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
+| Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
@@ -467,4 +470,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-20, 23 y 24 | Se revisan una por una al llegar a cada historia |
