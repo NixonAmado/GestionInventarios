@@ -38,7 +38,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Aceptada |
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Aceptada |
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Aceptada |
-| US-23 | Ajustar inventario | Admin | Must | 4 | Ajuste de stock | Propuesta |
+| US-23 | Ajustar inventario | Admin | Must | 4 | Conteo, Ajuste de stock | Aceptada |
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Propuesta |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
@@ -385,8 +385,13 @@ Traza: `GET /orders`, `GET /orders/{id}`.
 
 ### US-23 Ajustar inventario
 Como Admin quiero corregir descuadres de conteo para que el sistema coincida con lo fisico.
-- Admite suma o resta, solo sobre el disponible y con motivo obligatorio.
-- Dado un ajuste que dejaria el disponible negativo, entonces se rechaza.
+- Cuenta por variante (producto, talla y color): escanea las prendas que tiene a la mano y la app muestra cuales de las disponibles no aparecieron, con su codigo y fecha de ingreso.
+- Contar no cambia nada por si solo: el Admin marca cada faltante como perdida, con motivo obligatorio, y se registra un movimiento ManualAdjustment.
+- Solo se ajustan prendas disponibles; lo separado cambia por el flujo de su orden.
+- Dada una prenda perdida que aparece, cuando el Admin la escanea y confirma, entonces vuelve a disponible con otro movimiento; el anterior se conserva.
+- Dada una prenda que figura vendida o separada, entonces no se ajusta: se muestra su orden para aclararlo.
+- Dada una prenda que cambio de estado durante el conteo, por ejemplo porque se vendio, entonces no se puede marcar como perdida y se indica su situacion.
+- Una prenda que nunca estuvo en el sistema no se crea con un ajuste: se registra como ingreso, con su costo (US-07).
 
 Traza: `POST /inventory/adjustments`.
 
@@ -431,6 +436,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Pedidos creados por la revendedora.
 - Entregas parciales de una orden.
 - Tope de credito por revendedora.
+- Conteo guiado de todo el local.
 - Proceso automatico que depura comprobantes: la regla queda definida y se construye antes de que venza el primero.
 - Visibilidad y cobro por punto de venta (`store_id`).
 - Integraciones externas con auditoria en `integration_logs`.
@@ -491,8 +497,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Documento | Cambio pendiente |
 |---|---|
 | ERD | Tabla nueva `product_units` (una fila por prenda: variante, codigo QR, estado, costo, nota de detalle opcional); quitar `qr_code` de `product_variants`; `order_items` e `inventory_movements` apuntan a la prenda |
-| Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja. El stock es el conteo por estado |
+| Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-24 | Se revisa al llegar a la historia |
