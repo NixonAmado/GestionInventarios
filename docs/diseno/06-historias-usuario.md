@@ -29,9 +29,9 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Aceptada |
-| US-15 | Anular separado sin abonos | Admin, Vendedora | Must | 3 | Anulacion | Por confirmar |
-| US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Por confirmar |
-| US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Por confirmar |
+| US-15 | Anular separado sin abonos | Admin, Vendedora | Must | 3 | Anulacion | Aceptada |
+| US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Aceptada |
+| US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Aceptada |
 | US-18 | Retirar una solicitud | Admin, Vendedora | Could | 5 | Bandeja de solicitudes | Propuesta |
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Propuesta |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Propuesta |
@@ -305,7 +305,7 @@ Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego par
 - Aprobar autoriza la devolucion, pero no la cierra: la orden queda con "devolucion pendiente" y no admite abonos ni entregas.
 - Quien entrega el dinero (la vendedora a cargo o el Admin) lo confirma con metodo y fecha; entonces se registra el pago negativo.
 - La orden queda Voided solo cuando la devolucion del dinero esta confirmada y, si la clienta ya tenia las prendas, tambien su recibo.
-- La prenda que estaba separada vuelve a disponible al aprobar (por confirmar); la despachada o entregada pasa a revision cuando se recibe.
+- La prenda que estaba separada vuelve a disponible al aprobar, aunque el dinero siga pendiente; la despachada o entregada pasa a revision cuando se recibe.
 - Dada una devolucion pendiente, entonces aparece en la bandeja con los dias que lleva esperando.
 - Dada una confirmacion que se reintenta, entonces no se registra otra devolucion.
 - Cuando rechaza, entonces indica el motivo y la orden no cambia.
