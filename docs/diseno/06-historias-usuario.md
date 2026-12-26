@@ -25,7 +25,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-10 | Registrar venta directa | Admin, Vendedora | Must | 1 | Carrito, Cobro | Aceptada |
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
-| US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Por confirmar |
+| US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden | Propuesta |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Propuesta |
 | US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
@@ -229,9 +229,12 @@ Como vendedora quiero registrar pagos parciales para que el saldo este siempre a
 - Una vendedora no puede abonar a ordenes ajenas (404); el Admin si.
 - Acepta abonos toda orden con saldo, incluida la compra a credito de una revendedora ya Completed; una orden Voided no.
 - Dado un abono que se reintenta, entonces no se registra dos veces: se muestra el ya registrado.
-- Dado un abono mal digitado, entonces solo el Admin lo corrige (por confirmar): se agrega un pago contrario con motivo, sin editar el original, y se registra el correcto.
+- Antes de confirmar ve el monto y el saldo que quedaria.
+- Dado un abono mal digitado, entonces solo el Admin lo corrige: se agrega un pago contrario con motivo, sin editar el original, y se registra el correcto.
+- La correccion queda marcada como tal y enlazada al abono original; no cuenta como reembolso, porque no sale dinero de la caja.
+- Dada una orden ya entregada, cuando la correccion le deja saldo, entonces sigue Completed con saldo pendiente y la app lo advierte al Admin antes de confirmar.
 
-Traza: flujo 2; `POST /orders/{id}/payments`.
+Traza: flujo 2; `POST /orders/{id}/payments`; falta ruta para corregir (P-01).
 
 ### US-13 Entregar separado o contraentrega
 Como vendedora quiero confirmar la entrega para cerrar la orden y sacar la prenda del inventario.
@@ -390,7 +393,7 @@ Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, 
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 20, 21 |
+| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 20, 21 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? `orders` no guarda fecha de entrega. | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
@@ -413,6 +416,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD | Los movimientos de un mismo ingreso no quedan agrupados | Identificar el ingreso (cabecera con usuario, fecha y anulacion) para poder anularlo completo |
 | Estandares | `MovementType` sin anulacion de ingreso ni inventario inicial | Agregar `StockInVoid` e `InitialStock` |
 | ERD y secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
+| ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
@@ -422,4 +426,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-12, 13, 19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-13, 19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
