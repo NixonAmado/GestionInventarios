@@ -26,7 +26,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
-| US-32 | Adjuntar comprobante de pago | Admin, Vendedora | Should | 4 | Abono, Detalle de orden | Por confirmar |
+| US-32 | Adjuntar comprobante de pago | Admin, Vendedora | Should | 4 | Abono, Detalle de orden | Aceptada |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Aceptada |
@@ -43,7 +43,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
 | US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
-| US-28 | Cambiar plazo de cambio de talla | Admin | Could | 5 | Parametros | Propuesta |
+| US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Propuesta |
 
 ### Objetivo de cada sprint
 Cada sprint entrega algo utilizable de punta a punta (BD + API + app), no una capa suelta.
@@ -246,7 +246,7 @@ Como vendedora quiero guardar la foto del comprobante junto al pago para aclarar
 - La ven quienes pueden ver el pago: el Admin, la vendedora a cargo y la revendedora compradora; el enlace es temporal y nunca publico.
 - Dada una foto equivocada, entonces solo el Admin la reemplaza y queda quien y cuando.
 - El comprobante es un apoyo: no demuestra que el dinero llego a la cuenta.
-- Depuracion (por confirmar): la foto se puede borrar 2 anos despues de cerrada la orden, sin saldo ni devolucion pendiente. El pago nunca se borra y muestra "comprobante depurado" con la fecha.
+- Depuracion: la foto se borra pasado un plazo desde que la orden queda cerrada, sin saldo ni devolucion pendiente; el plazo inicial es de 24 meses y el Admin lo configura (US-28). El pago nunca se borra y muestra "comprobante depurado" con la fecha.
 
 Traza: sin endpoint definido (P-01).
 
@@ -419,9 +419,10 @@ Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte
 
 Traza: `GET /reports/my-earnings`, por renombrar.
 
-### US-28 Cambiar plazo de cambio de talla
-Como Admin quiero ajustar los dias permitidos para cambios para adaptarme a la temporada sin tocar codigo.
-- Acepta solo enteros mayores o iguales a 0 y rige para los cambios que se registren despues.
+### US-28 Configurar parametros del negocio
+Como Admin quiero ajustar los plazos del negocio para adaptarlos sin tocar codigo.
+- Dias para cambio de talla: solo enteros mayores o iguales a 0; rige para los cambios que se registren despues.
+- Meses que se guarda la foto de un comprobante (US-32): solo enteros mayores o iguales a 12.
 - Queda quien lo cambio y cuando.
 
 Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
@@ -484,6 +485,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
 | ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
 | ERD | `orders` no guarda cuando quedo cerrada | Confirmar si la fecha de cierre (sin saldo ni devolucion pendiente) se calcula o se guarda |
+| Estandares | `app_settings` sin plazo de comprobantes | Agregar `receipt_retention_months` (24) |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
