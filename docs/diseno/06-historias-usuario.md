@@ -26,7 +26,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
-| US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden | Propuesta |
+| US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Propuesta |
 | US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
 | US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Propuesta |
@@ -238,11 +238,17 @@ Traza: flujo 2; `POST /orders/{id}/payments`; falta ruta para corregir (P-01).
 
 ### US-13 Entregar separado o contraentrega
 Como vendedora quiero confirmar la entrega para cerrar la orden y sacar la prenda del inventario.
-- Dado saldo 0, cuando confirma, entonces baja el separado, se registra el movimiento Sale y la orden queda Completed.
+- Escanea cada prenda, o escribe su codigo, antes de entregar; dada una prenda que no es de la orden, entonces se avisa y no se entrega.
+- Dado saldo 0 y todas las prendas verificadas, cuando confirma, entonces las prendas pasan de separadas a vendidas, se registra el movimiento Sale de cada una y la orden queda Completed.
 - Dado saldo mayor que 0, entonces se rechaza y se muestra lo que falta.
-- Una orden ya entregada no se puede entregar otra vez.
+- Puede cobrar el saldo y entregar desde la misma pantalla; pago y entrega se guardan juntos o no se guarda ninguno.
+- En envios a domicilio puede verificar las prendas al despachar; siguen separadas hasta confirmar el pago y la entrega.
+- La orden se entrega completa; no hay entregas parciales.
+- Quedan registrados la fecha y quien entrego.
+- Entregan la vendedora duena de la orden o el Admin; dada una orden ajena, entonces responde 404.
+- Una orden ya entregada no se puede entregar otra vez; dado un reintento, entonces se muestra la entrega ya registrada.
 
-Traza: `POST /orders/{id}/deliveries`.
+Traza: flujo 2; `POST /orders/{id}/deliveries`.
 
 ### US-14 Consultar ordenes y saldos
 Como usuario quiero ver mis ordenes y lo que falta por cobrar para hacer seguimiento.
@@ -372,6 +378,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 
 ## Fuera de v1 (Won't)
 - Pedidos creados por la revendedora.
+- Entregas parciales de una orden.
 - Visibilidad y cobro por punto de venta (`store_id`).
 - Integraciones externas con auditoria en `integration_logs`.
 
@@ -395,7 +402,7 @@ Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, 
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 20, 21 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
-| P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? `orders` no guarda fecha de entrega. | US-19 |
+| P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? La fecha de entrega se guardara (US-13). | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
 | P-11 | La ganancia de la vendedora entra en el pago de la clienta: ¿ella la toma en el momento o el negocio se la liquida despues? En v1 solo se consulta (US-27), no se registra su entrega. | US-26, 27 |
@@ -417,6 +424,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Estandares | `MovementType` sin anulacion de ingreso ni inventario inicial | Agregar `StockInVoid` e `InitialStock` |
 | ERD y secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
 | ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
+| ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
+| Endpoints | La entrega no recibe prendas ni pago | `POST /orders/{id}/deliveries` recibe los codigos verificados y, opcional, el cobro del saldo; definir como se registra la verificacion al despachar |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
@@ -426,4 +435,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-13, 19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-19, 20, 23 y 24 | Se revisan una por una al llegar a cada historia |
