@@ -27,7 +27,8 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
-| US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Propuesta |
+| US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
+| US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Por confirmar |
 | US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
 | US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Propuesta |
 | US-17 | Aprobar o rechazar solicitudes | Admin | Must | 3 | Bandeja de solicitudes | Propuesta |
@@ -252,13 +253,28 @@ Traza: flujo 2; `POST /orders/{id}/deliveries`.
 
 ### US-14 Consultar ordenes y saldos
 Como usuario quiero ver mis ordenes y lo que falta por cobrar para hacer seguimiento.
-- Filtra por estado, tipo y fechas; Admin y vendedora buscan por numero corto.
-- El detalle muestra prendas, pagos y saldo.
+- Filtra por estado, tipo y fechas; Admin y vendedora buscan por numero corto o por nombre, telefono o perfil de la clienta, siempre dentro de las ordenes que pueden ver.
+- Tiene dos filtros rapidos: "Con saldo" (cualquier estado menos Voided) y "Listas para entregar" (InProgress con saldo 0).
+- La lista muestra cuantas ordenes hay y la suma de sus saldos segun los filtros, calculadas por la API.
+- Se carga por paginas, con las mas recientes primero.
+- El Admin puede filtrar por vendedora.
+- El detalle muestra prendas, pagos y saldo; cada correccion aparece junto al abono que corrige y un cambio de talla enlaza la orden original con la nueva.
 - En separados con saldo ve los dias desde el ultimo abono (o desde la creacion si no hay) y puede ordenar por los mas antiguos.
-- El Admin ve todas; la vendedora, las que registro; la revendedora, las que compro.
+- El Admin ve todas; la vendedora, las que tiene a cargo (las que registro, salvo reasignacion, US-31); la revendedora, las que compro.
 - Dada una orden ajena, entonces responde 404.
 
 Traza: `GET /orders`, `GET /orders/{id}`, `GET /orders/by-number/{orderNumber}`.
+
+### US-31 Reasignar ordenes
+Como Admin quiero pasar ordenes de una vendedora a otra para que las clientas sigan atendidas si ella se va o no esta.
+- El Admin decide si reasigna y cuando; no es obligatorio ni automatico. Lo que no reasigne lo atiende el.
+- Cuando desactiva a una vendedora, entonces la app avisa cuantas ordenes abiertas o con saldo tiene a cargo y ofrece reasignarlas.
+- Puede reasignar una o varias ordenes a la vez, solo a una vendedora activa o a un Admin; una orden Voided no se reasigna.
+- Cuando reasigna, entonces la nueva vendedora ve y atiende la orden, y la anterior deja de verla (404).
+- La venta y su ganancia siguen siendo de quien la registro; la nueva vendedora ve el precio total, no la ganancia ajena.
+- Queda registrado quien reasigno, cuando, de quien y a quien.
+
+Traza: sin endpoint definido (P-01).
 
 ## Epica D. Anulaciones, devoluciones y cambios
 
@@ -400,7 +416,7 @@ Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08, 
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 20, 21 |
+| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 20, 21, 31 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? La fecha de entrega se guardara (US-13). | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
@@ -426,6 +442,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
 | ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
 | Endpoints | La entrega no recibe prendas ni pago | `POST /orders/{id}/deliveries` recibe los codigos verificados y, opcional, el cobro del saldo; definir como se registra la verificacion al despachar |
+| ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
+| Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |

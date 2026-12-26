@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-14 (consulta de ordenes). US-19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
+1. Confirmar US-31 (reasignar ordenes) y seguir con US-15 (anular separado). US-19, 20, 23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01, P-02 y P-05, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -16,7 +16,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
-| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 30 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
+| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 31 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -61,7 +61,8 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Recurso ajeno → 404 (no 403) para no revelar que existe.
 - `ManualAdjustment` solo sobre `stock_available` (Admin, motivo): lo reservado solo cambia por el flujo de la orden.
 - `DamageLoss` desde available o in_review (Admin, motivo): distinto de ajuste para separar merma real de descuadre.
-- Visibilidad: Admin ve todas las ordenes; Seller solo las propias (`user_id`); Reseller solo las propias (`buyer_user_id`).
+- Visibilidad: Admin ve todas las ordenes; Seller solo las que tiene a cargo (`assigned_user_id`); Reseller solo las propias (`buyer_user_id`).
+- Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien vendio (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la ganancia sigue siendo de quien vendio. (Pendiente en ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien la creo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 
