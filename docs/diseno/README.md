@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-24 (registrar merma o dano), que debe adaptarse al seguimiento por prenda.
+1. Retomar en US-24 (registrar merma o dano), adaptada a la prenda. Falta decidir que hacer si se dana una prenda ya separada: cambiarla por otra igual dentro del mismo separado (recomendado, conserva los abonos) o anular y devolver el dinero. Despues: US-25, 26, 27 y 28. Avance: 27 de 32 aceptadas.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
