@@ -34,7 +34,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Aceptada |
 | US-18 | Retirar una solicitud | Vendedora | Should | 5 | Bandeja de solicitudes | Aceptada |
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Aceptada |
-| US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Propuesta |
+| US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Aceptada |
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Propuesta |
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Propuesta |
 | US-23 | Ajustar inventario | Admin | Must | 4 | Ajuste de stock | Propuesta |
@@ -337,11 +337,13 @@ Traza: flujo 3; `POST /orders/{id}/exchanges`.
 
 ### US-20 Revisar prenda devuelta
 Como vendedora o Admin quiero revisar las prendas devueltas para volver a vender solo las que estan bien.
-- Ve la lista de variantes con unidades en revision.
-- Cuando aprueba, entonces la unidad pasa a disponible con un movimiento ReviewApproval.
-- Si esta danada, solo el Admin puede darla de baja (US-24).
+- Ve la lista de prendas en revision, con la orden de la que vienen y los dias que llevan.
+- Escanea la prenda y la aprueba; entonces pasa a disponible con un movimiento ReviewApproval.
+- Al aprobar puede escribir una nota con un detalle pequeno ("hilo suelto en la tira"); la ve quien escanee la prenda antes de venderla.
+- Al aprobar se ofrece reimprimir la etiqueta, con el mismo codigo, porque la parte desprendible ya se uso.
+- Dada una prenda danada, entonces no se aprueba: sigue en revision hasta que el Admin la de de baja (US-24).
 
-Traza: flujo 3; `POST /inventory/review-approvals`; falta consulta de unidades en revision (P-01).
+Traza: flujo 3; `POST /inventory/review-approvals`; falta consulta de prendas en revision (P-01).
 
 ## Epica E. Revendedoras
 
@@ -465,9 +467,9 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
 |---|---|
-| ERD | Tabla nueva `product_units` (una fila por prenda: variante, codigo QR, estado, costo); quitar `qr_code` de `product_variants`; `order_items` e `inventory_movements` apuntan a la prenda |
+| ERD | Tabla nueva `product_units` (una fila por prenda: variante, codigo QR, estado, costo, nota de detalle opcional); quitar `qr_code` de `product_variants`; `order_items` e `inventory_movements` apuntan a la prenda |
 | Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-20, 23 y 24 | Se revisan una por una al llegar a cada historia |
+| US-23 y 24 | Se revisan una por una al llegar a cada historia |

@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Seguir con US-20 (revisar prenda devuelta). US-20, 23 y 24 deben adaptarse al seguimiento por prenda.
+1. Seguir con US-21 (vender a revendedora). US-23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -56,7 +56,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Desactivar usuario: efecto inmediato. La API valida `is_active` en cada peticion autenticada (no espera a que venza el access token) y al desactivar se revocan sus refresh tokens. Costo: una lectura por PK por peticion.
 - Clave temporal: aleatoria, generada con un generador criptografico, visible una sola vez y guardada solo como hash. Al crear un usuario o cuando el Admin restablece su clave, queda `users.is_password_change_required = true`; la API bloquea lo demas hasta que la cambie (no basta el panel en la app).
 - Admin root: `users.is_root`, creado con datos semilla; no se puede desactivar ni cambiar de rol. Es una marca, no un rol nuevo: tiene los mismos permisos que Admin.
-- ReviewApproval (in_review → available): Admin y Seller.
+- ReviewApproval (in_review → available): Admin y Seller. Una prenda con un detalle pequeno se aprueba con una nota visible al escanearla; no hay estado "con detalle" (2026-12-26).
 - Entrega de separado/contraentrega: comando explicito (`POST /orders/{id}/deliveries`); pagado y entregado son hechos distintos. Se verifica cada prenda por su codigo, se puede cobrar el saldo en la misma transaccion y la orden se entrega completa; entregas parciales fuera de v1 (YAGNI) (2026-12-26).
 - Recurso ajeno → 404 (no 403) para no revelar que existe.
 - `ManualAdjustment` solo sobre `stock_available` (Admin, motivo): lo reservado solo cambia por el flujo de la orden.
