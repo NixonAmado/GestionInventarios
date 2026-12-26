@@ -26,6 +26,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-30 | Registrar ventas en lote | Admin, Vendedora | Should | 5 | Ventas en lote | Aceptada |
 | US-11 | Crear separado o contraentrega | Admin, Vendedora | Must | 2 | Carrito, Datos de clienta | Aceptada |
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
+| US-32 | Adjuntar comprobante de pago | Admin, Vendedora | Should | 4 | Abono, Detalle de orden | Por confirmar |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Aceptada |
@@ -237,6 +238,18 @@ Como vendedora quiero registrar pagos parciales para que el saldo este siempre a
 
 Traza: flujo 2; `POST /orders/{id}/payments`; falta ruta para corregir (P-01).
 
+### US-32 Adjuntar comprobante de pago
+Como vendedora quiero guardar la foto del comprobante junto al pago para aclarar dudas sin buscar en chats.
+- La foto es opcional en todo pago o devolucion de dinero; la app la sugiere cuando el metodo no es efectivo.
+- El pago se guarda primero y la foto despues; dada una foto que falla, entonces el pago no se pierde y la foto se puede reintentar o adjuntar mas tarde.
+- La app reduce la foto antes de enviarla; solo se aceptan imagenes y con un tamano maximo.
+- La ven quienes pueden ver el pago: el Admin, la vendedora a cargo y la revendedora compradora; el enlace es temporal y nunca publico.
+- Dada una foto equivocada, entonces solo el Admin la reemplaza y queda quien y cuando.
+- El comprobante es un apoyo: no demuestra que el dinero llego a la cuenta.
+- Depuracion (por confirmar): la foto se puede borrar 2 anos despues de cerrada la orden, sin saldo ni devolucion pendiente. El pago nunca se borra y muestra "comprobante depurado" con la fecha.
+
+Traza: sin endpoint definido (P-01).
+
 ### US-13 Entregar separado o contraentrega
 Como vendedora quiero confirmar la entrega para cerrar la orden y sacar la prenda del inventario.
 - Escanea cada prenda, o escribe su codigo, antes de entregar; dada una prenda que no es de la orden, entonces se avisa y no se entrega.
@@ -417,6 +430,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Pedidos creados por la revendedora.
 - Entregas parciales de una orden.
 - Tope de credito por revendedora.
+- Proceso automatico que depura comprobantes: la regla queda definida y se construye antes de que venza el primero.
 - Visibilidad y cobro por punto de venta (`store_id`).
 - Integraciones externas con auditoria en `integration_logs`.
 
@@ -438,7 +452,7 @@ Por responder. P-01 y P-02 van antes de los wireframes; P-06, P-08 y P-09 pueden
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 31 |
+| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 31, 32 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
@@ -468,6 +482,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
 | Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
 | Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
+| ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
+| ERD | `orders` no guarda cuando quedo cerrada | Confirmar si la fecha de cierre (sin saldo ni devolucion pendiente) se calcula o se guarda |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |

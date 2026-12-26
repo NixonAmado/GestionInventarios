@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Decidir si se guarda el comprobante de cada pago (historia nueva) y seguir con US-23 (ajustar inventario). US-23 y 24 deben adaptarse al seguimiento por prenda.
+1. Confirmar US-32 (falta el plazo de depuracion de comprobantes) y seguir con US-23 (ajustar inventario). US-23 y 24 deben adaptarse al seguimiento por prenda.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -16,7 +16,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
-| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 31 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
+| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -34,6 +34,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Prenda de orden ajena al escanear (2026-12-23): la vendedora ve situacion y nombre de la otra vendedora, nada mas (minimo privilegio, filtrado en la API).
 - Cobro (2026-12-23): el pago se puede dividir entre metodos y su suma iguala el total; el reintento es idempotente (identificador unico generado por la app, con indice unico en BD).
 - Abono mal digitado (2026-12-26): solo el Admin lo corrige, con un pago contrario enlazado al original y marcado como correccion, no como reembolso. Quien recibe el dinero no puede anular su propio registro (segregacion de funciones).
+- Comprobante de pago (2026-12-26): foto opcional en almacenamiento de objetos privado; la BD guarda solo la clave y la API entrega enlaces temporales tras validar permisos.
 - Separado abandonado (2026-12-23): se anula a mano, con aviso de dias sin abono; no vence solo porque afecta dinero de la clienta y exigiria un proceso programado.
 - Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
