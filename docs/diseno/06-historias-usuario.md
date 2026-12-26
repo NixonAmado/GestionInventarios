@@ -29,9 +29,9 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Aceptada |
-| US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
-| US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Propuesta |
-| US-17 | Aprobar o rechazar solicitudes | Admin | Must | 3 | Bandeja de solicitudes | Propuesta |
+| US-15 | Anular separado sin abonos | Admin, Vendedora | Must | 3 | Anulacion | Por confirmar |
+| US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Por confirmar |
+| US-17 | Aprobar solicitudes y confirmar la devolucion | Admin, Vendedora | Must | 3 | Bandeja de solicitudes, Confirmar devolucion | Por confirmar |
 | US-18 | Retirar una solicitud | Admin, Vendedora | Could | 5 | Bandeja de solicitudes | Propuesta |
 | US-19 | Registrar cambio de talla | Admin, Vendedora | Must | 3 | Cambio de talla | Propuesta |
 | US-20 | Revisar prenda devuelta | Admin, Vendedora | Must | 3 | Prendas en revision | Propuesta |
@@ -279,33 +279,39 @@ Traza: sin endpoint definido (P-01).
 
 ## Epica D. Anulaciones, devoluciones y cambios
 
-### US-15 Anular separado sin reembolso
+### US-15 Anular separado sin abonos
 Como vendedora quiero anular un separado que no se concretara para liberar las prendas.
 - El motivo es obligatorio.
-- Cuando anula, entonces lo separado vuelve a disponible y la orden queda Voided.
-- Si habia abonos, se retienen como ingreso y la app lo advierte antes de confirmar.
+- Solo aplica si la clienta no tiene dinero abonado; cuando anula, entonces las prendas vuelven a disponible y la orden queda Voided.
+- Dada una orden con abonos, entonces no se anula por aqui: se devuelve el dinero con US-16. El negocio nunca se queda con abonos de una venta que no se concreto.
+- Dada una prenda ya despachada, cuando se anula, entonces pasa a revision y no a disponible.
+- Anula quien tiene la orden a cargo o el Admin; una orden ya entregada se resuelve con US-16.
 - Una orden Voided no admite mas cambios.
 
 Traza: flujo 5; `POST /orders/{id}/voids`.
 
 ### US-16 Solicitar anulacion o devolucion con reembolso
 Como vendedora quiero pedir la devolucion de dinero a una clienta para que el Admin la autorice.
-- Exige motivo y un monto que no supere lo pagado.
-- Mientras esta Pending, la orden y el stock no cambian.
+- Exige motivo; el monto es todo lo pagado, lo calcula el sistema y no se escribe a mano.
+- Mientras esta Pending, la orden y el stock no cambian, y no se puede abonar, entregar ni anular la orden.
 - Dada una solicitud Pending en la orden, entonces no se crea otra y se muestra la existente.
 - Si la crea un Admin, queda aprobada de inmediato y con traza.
 
 Traza: flujos 5 y 6; `POST /orders/{id}/void-requests`.
 
-### US-17 Aprobar o rechazar solicitudes
-Como Admin quiero revisar cada solicitud para controlar toda salida de dinero.
+### US-17 Aprobar solicitudes y confirmar la devolucion
+Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego para que ninguna clienta quede sin su dinero.
 - Ve las pendientes con orden, motivo, monto y solicitante.
-- Cuando aprueba, entonces se registran juntos el pago negativo, el movimiento de stock y la orden Voided.
-- La prenda ya entregada pasa a revision; la que estaba separada vuelve a disponible.
+- Aprobar autoriza la devolucion, pero no la cierra: la orden queda con "devolucion pendiente" y no admite abonos ni entregas.
+- Quien entrega el dinero (la vendedora a cargo o el Admin) lo confirma con metodo y fecha; entonces se registra el pago negativo.
+- La orden queda Voided solo cuando la devolucion del dinero esta confirmada y, si la clienta ya tenia las prendas, tambien su recibo.
+- La prenda que estaba separada vuelve a disponible al aprobar (por confirmar); la despachada o entregada pasa a revision cuando se recibe.
+- Dada una devolucion pendiente, entonces aparece en la bandeja con los dias que lleva esperando.
+- Dada una confirmacion que se reintenta, entonces no se registra otra devolucion.
 - Cuando rechaza, entonces indica el motivo y la orden no cambia.
 - Una solicitud ya resuelta no se puede resolver de nuevo.
 
-Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `.../reject`.
+Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `.../reject`; faltan rutas para confirmar el dinero devuelto y la prenda recibida (P-01).
 
 ### US-18 Retirar una solicitud
 Como vendedora quiero retirar una solicitud que ya no aplica para no hacer perder tiempo al Admin.
@@ -419,7 +425,7 @@ Por responder. P-01, P-02 y P-05 van antes de los wireframes; P-04, P-06, P-08 y
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 20, 21, 31 |
+| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 31 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-04 | En un separado, ¿el plazo de cambio cuenta desde la creacion o desde la entrega? La fecha de entrega se guardara (US-13). | US-19 |
 | P-05 | El cambio con diferencia a favor reembolsa sin aprobacion, pero la regla dice que toda salida de dinero pasa por Admin. ¿Es excepcion? | US-19 |
@@ -448,6 +454,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
 | ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
 | Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar ventas por vendedora a `GET /reports/sales` |
+| Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
