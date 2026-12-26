@@ -28,7 +28,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-12 | Registrar abono | Admin, Vendedora | Must | 2 | Detalle de orden, Abono | Aceptada |
 | US-13 | Entregar separado o contraentrega | Admin, Vendedora | Must | 2 | Detalle de orden, Entrega | Aceptada |
 | US-14 | Consultar ordenes y saldos | Todos | Must | 2 | Lista de ordenes, Detalle de orden | Aceptada |
-| US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Por confirmar |
+| US-31 | Reasignar ordenes | Admin | Should | 4 | Lista de ordenes, Reasignacion | Aceptada |
 | US-15 | Anular separado sin reembolso | Admin, Vendedora | Must | 3 | Anulacion | Propuesta |
 | US-16 | Solicitar anulacion o devolucion con reembolso | Admin, Vendedora | Must | 3 | Solicitud de anulacion | Propuesta |
 | US-17 | Aprobar o rechazar solicitudes | Admin | Must | 3 | Bandeja de solicitudes | Propuesta |
@@ -271,7 +271,8 @@ Como Admin quiero pasar ordenes de una vendedora a otra para que las clientas si
 - Cuando desactiva a una vendedora, entonces la app avisa cuantas ordenes abiertas o con saldo tiene a cargo y ofrece reasignarlas.
 - Puede reasignar una o varias ordenes a la vez, solo a una vendedora activa o a un Admin; una orden Voided no se reasigna.
 - Cuando reasigna, entonces la nueva vendedora ve y atiende la orden, y la anterior deja de verla (404).
-- La venta y su ganancia siguen siendo de quien la registro; la nueva vendedora ve el precio total, no la ganancia ajena.
+- La venta y su ganancia cuentan para quien tiene la orden a cargo al completarse; reasignar una orden ya Completed no las mueve.
+- Se conserva quien registro la orden, quien cobro cada pago y quien entrego.
 - Queda registrado quien reasigno, cuando, de quien y a quien.
 
 Traza: sin endpoint definido (P-01).
@@ -381,7 +382,7 @@ Traza: `GET /reports/sales`; calculo por definir (P-06).
 
 ### US-27 Consultar mis ganancias
 Como vendedora quiero ver cuanto he ganado en un periodo para llevar mis cuentas.
-- Suma solo su propia ganancia por prenda.
+- Suma solo la ganancia de las ordenes que se completaron a su cargo (US-31).
 
 Traza: `GET /reports/my-earnings`.
 
@@ -442,7 +443,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
 | ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
 | Endpoints | La entrega no recibe prendas ni pago | `POST /orders/{id}/deliveries` recibe los codigos verificados y, opcional, el cobro del saldo; definir como se registra la verificacion al despachar |
-| ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
+| ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
 | Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
 
 ### Impacto del seguimiento por prenda
