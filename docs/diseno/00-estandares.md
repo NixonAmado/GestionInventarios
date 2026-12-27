@@ -38,7 +38,8 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 |---|---|
 | Usuario | User |
 | Producto (diseno/estilo) | Product |
-| Variante (prenda fisica) | ProductVariant |
+| Variante (producto + talla + color) | ProductVariant |
+| Prenda (unidad fisica con QR) | ProductUnit |
 | Talla | Size |
 | Color / estampado | Color |
 | Categoria | Category |

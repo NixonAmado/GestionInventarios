@@ -116,7 +116,7 @@ Como Admin quiero registrar un estilo con sus tallas y colores para poder ingres
 
 Valores iniciales: tallas de adulto S, M, L, XL, XXL; de nino 2, 4, 6, 8, 10, 12, 16.
 
-Traza: flujo 4; `POST /products`, `POST /products/{id}/variants`; faltan rutas de tallas, colores y categorias (P-01).
+Traza: flujo 4; `POST /products`, `POST /products/{id}/variants`, `PUT /products/{id}/photo`, `GET/POST /sizes`, `/colors`, `/categories`.
 
 ### US-05 Consultar catalogo y disponibilidad
 Como usuario quiero buscar prendas y ver tallas disponibles para responder rapido a una clienta.
@@ -155,7 +155,7 @@ Como Admin quiero registrar cantidades y costo por variante para tener stock ven
 
 Fuera de v1: corregir el costo de un ingreso que ya no se puede anular.
 
-Traza: flujo 4; `POST /inventory/stock-ins`; falta ruta para anular (P-01).
+Traza: flujo 4; `POST /inventory/stock-ins`, `POST /inventory/stock-ins/{id}/voids`.
 
 ### US-08 Imprimir etiquetas QR
 Como Admin quiero imprimir una etiqueta por cada prenda recibida para identificarla y seguirla de forma individual.
@@ -169,7 +169,7 @@ Como Admin quiero imprimir una etiqueta por cada prenda recibida para identifica
 - El QR contiene solo el codigo de la prenda; la etiqueta no muestra precio.
 - El codigo corto no usa caracteres que se confunden (0/O, 1/I/L).
 
-Traza: flujo 4; sin endpoint definido (P-01).
+Traza: flujo 4; `GET /inventory/stock-ins/{id}/labels`, `POST /product-units/{id}/label-reprints`.
 
 ### US-09 Identificar prenda por QR
 Como vendedora quiero escanear la etiqueta para saber que prenda es y en que situacion esta.
@@ -183,7 +183,7 @@ Como vendedora quiero escanear la etiqueta para saber que prenda es y en que sit
 - Dada una etiqueta sin QR ni codigo legibles, entonces la prenda no se puede vender ni separar hasta reimprimirla; se ubica buscando por producto, talla y color entre las prendas disponibles.
 - Dado un codigo desconocido, entonces se avisa y no se agrega nada.
 
-Traza: flujos 1, 2, 3 y 7; falta endpoint (P-01).
+Traza: flujos 1, 2, 3 y 7; `GET /product-units/{code}`, `GET /product-units`.
 
 ## Epica C. Ventas y separados
 
@@ -209,7 +209,7 @@ Como vendedora quiero escanear juntas las etiquetas de lo ya vendido para no fre
 - Dada una prenda que ya no esta disponible, entonces se aparta y las demas ventas se registran.
 - La venta apartada queda en una lista de pendientes con prenda, precio, metodo de pago y motivo ("Separada por Ana"); no se pierde al cerrar la app y se puede reintentar cuando se resuelva.
 
-Traza: variante del flujo 1; sin endpoint definido.
+Traza: variante del flujo 1; `POST /orders`, una peticion por orden.
 
 ### US-11 Crear separado o contraentrega
 Como vendedora quiero reservar prendas para una clienta para que nadie mas las venda mientras paga.
@@ -236,7 +236,7 @@ Como vendedora quiero registrar pagos parciales para que el saldo este siempre a
 - La correccion queda marcada como tal y enlazada al abono original; no cuenta como reembolso, porque no sale dinero de la caja.
 - Dada una orden ya entregada, cuando la correccion le deja saldo, entonces sigue Completed con saldo pendiente y la app lo advierte al Admin antes de confirmar.
 
-Traza: flujo 2; `POST /orders/{id}/payments`; falta ruta para corregir (P-01).
+Traza: flujo 2; `POST /orders/{id}/payments`, `POST /payments/{id}/corrections`.
 
 ### US-32 Adjuntar comprobante de pago
 Como vendedora quiero guardar la foto del comprobante junto al pago para aclarar dudas sin buscar en chats.
@@ -248,7 +248,7 @@ Como vendedora quiero guardar la foto del comprobante junto al pago para aclarar
 - El comprobante es un apoyo: no demuestra que el dinero llego a la cuenta.
 - Depuracion: la foto se borra pasado un plazo desde que la orden queda cerrada, sin saldo ni devolucion pendiente; el plazo inicial es de 24 meses y el Admin lo configura (US-28). El pago nunca se borra y muestra "comprobante depurado" con la fecha.
 
-Traza: sin endpoint definido (P-01).
+Traza: `POST/PUT/GET /payments/{id}/receipt`.
 
 ### US-13 Entregar separado o contraentrega
 Como vendedora quiero confirmar la entrega para cerrar la orden y sacar la prenda del inventario.
@@ -262,7 +262,7 @@ Como vendedora quiero confirmar la entrega para cerrar la orden y sacar la prend
 - Entregan la vendedora duena de la orden o el Admin; dada una orden ajena, entonces responde 404.
 - Una orden ya entregada no se puede entregar otra vez; dado un reintento, entonces se muestra la entrega ya registrada.
 
-Traza: flujo 2; `POST /orders/{id}/deliveries`.
+Traza: flujo 2; `POST /orders/{id}/deliveries`, `POST /orders/{id}/dispatches`.
 
 ### US-14 Consultar ordenes y saldos
 Como usuario quiero ver mis ordenes y lo que falta por cobrar para hacer seguimiento.
@@ -288,7 +288,7 @@ Como Admin quiero pasar ordenes de una vendedora a otra para que las clientas si
 - Se conserva quien registro la orden, quien cobro cada pago y quien entrego.
 - Queda registrado quien reasigno, cuando, de quien y a quien.
 
-Traza: sin endpoint definido (P-01).
+Traza: `POST /orders/reassignments`.
 
 ## Epica D. Anulaciones, devoluciones y cambios
 
@@ -326,7 +326,7 @@ Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego par
 - Cuando rechaza, entonces indica el motivo y la orden no cambia.
 - Una solicitud ya resuelta no se puede resolver de nuevo.
 
-Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `.../reject`; faltan rutas para confirmar el dinero devuelto y la prenda recibida (P-01).
+Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `POST /void-requests/{id}/reject`, `POST /void-requests/{id}/refunds`, `POST /void-requests/{id}/item-returns`, `GET /void-requests/summary`.
 
 ### US-18 Retirar una solicitud
 Como vendedora quiero retirar una solicitud que ya no aplica para no hacer perder tiempo al Admin.
@@ -358,7 +358,7 @@ Como vendedora o Admin quiero revisar las prendas devueltas para volver a vender
 - Al aprobar se ofrece reimprimir la etiqueta, con el mismo codigo, porque la parte desprendible ya se uso.
 - Dada una prenda danada, entonces no se aprueba: sigue en revision hasta que el Admin la de de baja (US-24).
 
-Traza: flujo 3; `POST /inventory/review-approvals`; falta consulta de prendas en revision (P-01).
+Traza: flujo 3; `POST /inventory/review-approvals`, `GET /product-units`.
 
 ## Epica E. Revendedoras
 
@@ -372,7 +372,7 @@ Como vendedora quiero registrar una compra al por mayor, de contado o a credito,
 - La vendedora ve solo el total de esa deuda, no las ordenes que registraron otras; el Admin ve todo.
 - Dada una revendedora desactivada, entonces no se le puede vender, pero su deuda sigue visible y admite abonos.
 
-Traza: flujo 7; `POST /orders` (ResellerSale); falta consulta de revendedoras, con su deuda total, para la vendedora (P-01).
+Traza: flujo 7; `POST /orders` (ResellerSale), `GET /resellers`.
 
 ### US-22 Consultar mis compras
 Como revendedora quiero ver mis compras y mi saldo para saber cuanto debo.
@@ -407,7 +407,7 @@ Como Admin quiero dar de baja prendas danadas para separar perdidas reales de er
 - Dada una prenda separada sin otra igual disponible, entonces queda en la orden marcada como danada y la orden no se puede entregar hasta reemplazarla o anularla con devolucion de los abonos (US-15, US-16).
 - Cuando se anula una orden con una prenda marcada como danada, entonces esa prenda pasa a baja, no a disponible.
 
-Traza: flujo 3; `POST /inventory/damage-losses`; falta recibir la prenda de reemplazo (P-01).
+Traza: flujo 3; `POST /inventory/damage-losses`, `POST /orders/{id}/item-replacements`.
 
 ### US-25 Consultar kardex
 Como Admin quiero ver los movimientos de una variante o de una prenda para explicar el stock actual y aclarar casos puntuales.
@@ -446,7 +446,7 @@ Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte
 - Filtra por fechas y al entrar muestra el mes actual; puede abrir el total y ver las ordenes que lo componen.
 - No ve costos, margen ni ventas de otras vendedoras.
 
-Traza: `GET /reports/my-earnings`, por renombrar.
+Traza: `GET /reports/my-sales`.
 
 ### US-28 Configurar parametros del negocio
 Como Admin quiero ajustar los plazos del negocio para adaptarlos sin tocar codigo.
@@ -482,17 +482,16 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01 va antes de los wireframes; P-08, P-09 y P-10 pueden esperar.
+Por responder; ninguna bloquea los wireframes.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas, y reemplazo de una prenda separada que se dana. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 24, 31, 32 |
 | P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 
 ## Diagramas por alinear
-Las historias siguen la decision del README; estos diagramas aun muestran otra regla:
+Las historias y 05-endpoints siguen la decision del README; estos diagramas aun muestran otra regla:
 | Diagrama | Dice | Decision vigente |
 |---|---|---|
 | Flujo 2 y estado 1 | Con saldo 0 la orden se completa sola | La entrega es un comando explicito |
@@ -507,19 +506,16 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD y secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
 | ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
 | ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
-| Endpoints | La entrega no recibe prendas ni pago | `POST /orders/{id}/deliveries` recibe los codigos verificados y, opcional, el cobro del saldo; definir como se registra la verificacion al despachar |
-| ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
-| Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
+| ERD y estandares | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
 | ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
-| Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar a `GET /reports/sales` ventas por vendedora, filtros, devoluciones por su fecha y linea de bajas y perdidas |
-| Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
-| Flujo 6 y endpoints | "Notificar a Admin", sin decir como | Contador en la app, sin push; la API entrega los dos conteos (US-17) |
-| Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
-| Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
+| Flujos 5 y 6, estados 1 y 3, y ERD | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
+| Flujo 6 | "Notificar a Admin", sin decir como | Contador en la app, sin push; la API entrega los dos conteos (US-17) |
+| Estado 3 y ERD (nota 7) | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
+| Flujo 3, estado 3 y ERD (nota 6) | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
 | ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
 | ERD | `orders` no guarda cuando quedo cerrada | Confirmar si la fecha de cierre (sin saldo ni devolucion pendiente) se calcula o se guarda |
 | Estandares | `app_settings` sin plazo de comprobantes | Agregar `receipt_retention_months` (24) |
-| ERD, flujo 3, estandares y endpoints | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
+| ERD, flujo 3 y estandares | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
 | ERD | `app_settings` sin historial de cambios | Guardar quien, cuando, valor anterior y valor nuevo |
 
 ### Impacto del seguimiento por prenda
@@ -529,5 +525,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
-| Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit`; `GET /inventory/movements` filtra tambien por prenda y tipo, con paginacion y disponibles despues de cada movimiento |
 | ERD, flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
