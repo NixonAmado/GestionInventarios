@@ -1,10 +1,10 @@
 # Diseno - Gestion de Inventarios (vestidos de bano)
 
-Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
+Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 
-**Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Retomar en US-28 (configurar parametros del negocio). Avance: 31 de 32 aceptadas.
-2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
+**Proxima sesion:** las 32 historias del backlog estan aceptadas ([06-historias-usuario.md](06-historias-usuario.md)).
+1. Responder P-02 (como avisar al Admin de una solicitud) y P-01 (rutas que faltan), que afectan pantallas.
+2. Responder P-08, P-09 y P-10; no bloquean los wireframes.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
 ## Entregables
@@ -16,13 +16,13 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
-| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias con criterios de aceptacion, prioridad y sprint (propuesta por validar) |
+| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
 - Estandar: BD/codigo/API/mensajes de commit en ingles, snake_case, PK `<entidad>_id`, FK igual a la PK referenciada, prefijos solo en constraints (`pk_`, `fk_`, `uq_`, `ix_`, `ck_`).
 - PK UUID v7 (no autoincremental).
-- Cambio de talla = nueva orden `Exchange` con `original_order_id`; plazo en `app_settings.exchange_window_days`, contado desde que la clienta se lleva la prenda. Mismo producto conserva el precio pagado; la diferencia a favor de la clienta la aprueba el Admin, sin excepcion a la regla de que toda salida de dinero pasa por el (2026-12-26).
+- Cambio de talla = nueva orden `Exchange` con `original_order_id`; plazo en `app_settings.exchange_window_days`, contado desde que la clienta se lleva la prenda. La orden guarda su fecha limite al entregarse, asi que cambiar el plazo no altera lo ya prometido (2026-12-27). Mismo producto conserva el precio pagado; la diferencia a favor de la clienta la aprueba el Admin, sin excepcion a la regla de que toda salida de dinero pasa por el (2026-12-26).
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).
@@ -75,7 +75,7 @@ Ver "Preguntas abiertas" (tabla P-xx) y "Diagramas por alinear" en [06-historias
 1. ~~Diagramas de estado~~ (hecho).
 2. ~~Secuencias: venta y login + refresh~~ (hecho).
 3. ~~Mapa de endpoints por rol~~ (hecho; API unica, sin gateway).
-4. Historias de usuario (en revision con el usuario).
+4. ~~Historias de usuario~~ (hecho; quedan preguntas abiertas).
 5. Wireframes Flutter, a partir de las pantallas del backlog.
 6. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
 7. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).

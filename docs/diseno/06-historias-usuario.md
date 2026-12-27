@@ -1,6 +1,6 @@
 # Product backlog: historias de usuario
 
-Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, orden y preguntas abiertas).
+Estado: **32 historias aceptadas** (2026-12-27); quedan preguntas abiertas y diagramas por alinear.
 
 ## Como leerlo
 - **Historia** = Como `<rol>` quiero `<accion>` para `<beneficio>`. Describe la necesidad; el como vive en los demas documentos de diseno.
@@ -43,7 +43,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Aceptada |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Aceptada |
 | US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Aceptada |
-| US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Propuesta |
+| US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Aceptada |
 
 ### Objetivo de cada sprint
 Cada sprint entrega algo utilizable de punta a punta (BD + API + app), no una capa suelta.
@@ -339,7 +339,7 @@ Traza: `POST /void-requests/{id}/cancel`.
 Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta sin anular la venta.
 - Escanea la prenda devuelta, que debe estar vendida, y la prenda nueva, que debe estar disponible.
 - Dada una prenda dentro del plazo, con etiqueta y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
-- El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28).
+- El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28); la orden guarda su fecha limite en ese momento y un cambio posterior del plazo no la altera.
 - Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva queda vendida.
 - Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
 - Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.
@@ -448,9 +448,11 @@ Traza: `GET /reports/my-earnings`, por renombrar.
 
 ### US-28 Configurar parametros del negocio
 Como Admin quiero ajustar los plazos del negocio para adaptarlos sin tocar codigo.
-- Dias para cambio de talla: solo enteros mayores o iguales a 0; rige para los cambios que se registren despues.
-- Meses que se guarda la foto de un comprobante (US-32): solo enteros mayores o iguales a 12.
-- Queda quien lo cambio y cuando.
+- Dias para cambio de talla: solo enteros mayores o iguales a 0; rige para las prendas que se entreguen despues y lo ya entregado conserva su fecha limite. Con 0 no se aceptan cambios y la app lo indica.
+- Meses que se guarda la foto de un comprobante (US-32): solo enteros mayores o iguales a 12; rige para todas las fotos. Si se reduce, la app avisa que se borraran fotos antes de lo previsto y que no se recuperan.
+- Antes de guardar, la app muestra el valor anterior y el nuevo y pide confirmar.
+- Queda quien lo cambio, cuando, y los valores anterior y nuevo.
+- Solo el Admin accede.
 
 Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 
@@ -477,12 +479,13 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01 y P-02 van antes de los wireframes; P-08 y P-09 pueden esperar.
+Por responder. P-01 y P-02 van antes de los wireframes; P-08, P-09 y P-10 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas, y reemplazo de una prenda separada que se dana. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 24, 31, 32 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
+| P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 
@@ -513,6 +516,8 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
 | ERD | `orders` no guarda cuando quedo cerrada | Confirmar si la fecha de cierre (sin saldo ni devolucion pendiente) se calcula o se guarda |
 | Estandares | `app_settings` sin plazo de comprobantes | Agregar `receipt_retention_months` (24) |
+| ERD, flujo 3, estandares y endpoints | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
+| ERD | `app_settings` sin historial de cambios | Guardar quien, cuando, valor anterior y valor nuevo |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
