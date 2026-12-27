@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Retomar en US-26 (reporte de ventas y margen), junto con P-06. Despues: US-27 y 28. Avance: 29 de 32 aceptadas.
+1. Retomar en US-27 (consultar mis ventas). Despues: US-28. Avance: 30 de 32 aceptadas.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -38,7 +38,8 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Separado abandonado (2026-12-23): se anula a mano, con aviso de dias sin abono; no vence solo porque afecta dinero de la clienta y exigiria un proceso programado.
 - Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
-- Costo: `unit_cost` en cada movimiento StockIn; solo Admin.
+- Costo: `unit_cost` en cada movimiento StockIn; solo Admin. El margen usa el costo real de cada prenda vendida, no un promedio; confirmar con el contador el metodo para impuestos (2026-12-27).
+- Reporte de ventas (2026-12-27): la venta cuenta al completarse la orden, este o no cobrada; la devolucion resta en su propia fecha, para no alterar periodos ya revisados; bajas y perdidas van aparte del margen.
 - Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito. Si ya debe, la app avisa el total antes de vender a credito y no bloquea; tope de credito fuera de v1 (2026-12-26).
 - Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (Pendiente en ERD.)
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.

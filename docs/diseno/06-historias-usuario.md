@@ -41,7 +41,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-23 | Ajustar inventario | Admin | Must | 4 | Conteo, Ajuste de stock | Aceptada |
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Aceptada |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Aceptada |
-| US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
+| US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Aceptada |
 | US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
 | US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Propuesta |
 
@@ -423,10 +423,17 @@ Traza: `GET /inventory/movements`.
 ### US-26 Consultar reporte de ventas y margen
 Como Admin quiero ver ingresos, costo y margen por periodo para tomar decisiones de compra y precio.
 - El ingreso es el precio de venta cobrado; no se descuenta ninguna ganancia de vendedora.
+- El costo es el real de cada prenda vendida, el de su ingreso; margen = ingreso - costo.
+- Una venta cuenta en la fecha en que se completa la orden; un separado con abonos no aparece hasta entregarse.
+- Una venta a credito cuenta completa al completarse, aunque tenga saldo; lo pendiente se consulta en las ordenes con saldo (US-14).
+- Dada una venta devuelta, entonces resta ingreso y costo en la fecha de la devolucion, no en la de la venta: un periodo ya revisado no cambia.
+- Un cambio de talla resta la prenda devuelta y suma la nueva, en la fecha del cambio.
+- Las bajas y perdidas van en una linea aparte, a su costo, sin mezclarse con el margen de las ventas.
+- Filtra por fechas, vendedora, categoria y tipo de venta (clienta o revendedora).
 - Ve las ventas por vendedora: prendas, total vendido, y cuanto vendio por encima y por debajo del precio de lista.
 - Solo el Admin accede.
 
-Traza: `GET /reports/sales`; calculo por definir (P-06).
+Traza: `GET /reports/sales`.
 
 ### US-27 Consultar mis ventas
 Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte al negocio.
@@ -466,13 +473,12 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01 y P-02 van antes de los wireframes; P-06, P-08 y P-09 pueden esperar.
+Por responder. P-01 y P-02 van antes de los wireframes; P-08 y P-09 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas, y reemplazo de una prenda separada que se dana. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 24, 31, 32 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
-| P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 
@@ -496,7 +502,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD, estandares y endpoints | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
 | Endpoints | `GET /orders` solo filtra por estado, tipo y fechas | Agregar busqueda por clienta, filtros de saldo, entrega y vendedora, paginacion y totales |
 | ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
-| Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar ventas por vendedora a `GET /reports/sales` |
+| Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar a `GET /reports/sales` ventas por vendedora, filtros, devoluciones por su fecha y linea de bajas y perdidas |
 | Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
 | Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
 | Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
