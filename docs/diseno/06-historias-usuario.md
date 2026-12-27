@@ -42,7 +42,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Aceptada |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Aceptada |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Aceptada |
-| US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
+| US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Aceptada |
 | US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Propuesta |
 
 ### Objetivo de cada sprint
@@ -427,7 +427,7 @@ Como Admin quiero ver ingresos, costo y margen por periodo para tomar decisiones
 - Una venta cuenta en la fecha en que se completa la orden; un separado con abonos no aparece hasta entregarse.
 - Una venta a credito cuenta completa al completarse, aunque tenga saldo; lo pendiente se consulta en las ordenes con saldo (US-14).
 - Dada una venta devuelta, entonces resta ingreso y costo en la fecha de la devolucion, no en la de la venta: un periodo ya revisado no cambia.
-- Un cambio de talla resta la prenda devuelta y suma la nueva, en la fecha del cambio.
+- Un cambio de talla quita de las ventas la prenda devuelta (precio y costo) y agrega la nueva, en la fecha del cambio; en el inventario el efecto es el contrario.
 - Las bajas y perdidas van en una linea aparte, a su costo, sin mezclarse con el margen de las ventas.
 - Filtra por fechas, vendedora, categoria y tipo de venta (clienta o revendedora).
 - Ve las ventas por vendedora: prendas, total vendido, y cuanto vendio por encima y por debajo del precio de lista.
@@ -438,7 +438,11 @@ Traza: `GET /reports/sales`.
 ### US-27 Consultar mis ventas
 Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte al negocio.
 - Suma solo las ordenes que se completaron a su cargo (US-31).
-- Ve prendas, total vendido y cuanto vendio por encima del precio de lista; es informativo, no dinero que se le deba.
+- Ve prendas, total vendido y cuanto vendio por encima y por debajo del precio de lista; la pantalla aclara que es informativo, no dinero que se le deba.
+- El total coincide con el que ve el Admin de ella en el reporte de ventas (US-26): es el mismo calculo.
+- Dada una venta suya devuelta, entonces resta en sus ventas en la fecha de la devolucion, aunque la atienda otra persona.
+- Filtra por fechas y al entrar muestra el mes actual; puede abrir el total y ver las ordenes que lo componen.
+- No ve costos, margen ni ventas de otras vendedoras.
 
 Traza: `GET /reports/my-earnings`, por renombrar.
 
