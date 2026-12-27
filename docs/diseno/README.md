@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Retomar en US-25 (consultar kardex), adaptada a la prenda. Despues: US-26, 27 y 28. Avance: 28 de 32 aceptadas.
+1. Retomar en US-26 (reporte de ventas y margen), junto con P-06. Despues: US-27 y 28. Avance: 29 de 32 aceptadas.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 

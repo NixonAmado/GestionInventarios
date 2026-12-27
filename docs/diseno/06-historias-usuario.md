@@ -40,7 +40,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-23 | Ajustar inventario | Admin | Must | 4 | Conteo, Ajuste de stock | Aceptada |
 | US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Aceptada |
-| US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
+| US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Aceptada |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
 | US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
 | US-28 | Configurar parametros del negocio | Admin | Could | 5 | Parametros | Propuesta |
@@ -408,9 +408,15 @@ Como Admin quiero dar de baja prendas danadas para separar perdidas reales de er
 Traza: flujo 3; `POST /inventory/damage-losses`; falta recibir la prenda de reemplazo (P-01).
 
 ### US-25 Consultar kardex
-Como Admin quiero ver los movimientos de una variante para explicar su stock actual.
-- Filtra por variante y fechas; muestra tipo, cantidad, usuario, fecha y orden asociada.
+Como Admin quiero ver los movimientos de una variante o de una prenda para explicar el stock actual y aclarar casos puntuales.
+- Por variante: muestra cada movimiento con su efecto sobre las disponibles y cuantas quedaron despues de el.
+- Por prenda: al escanear o escribir su codigo, muestra toda su historia, desde el ingreso hasta su situacion actual.
+- Cada linea muestra tipo, codigo de la prenda, usuario, fecha y, si existen, motivo, nota y orden asociada.
+- Filtra tambien por fechas y tipo de movimiento; las disponibles despues de cada movimiento se calculan con todos los movimientos, no solo con los filtrados.
+- Separar una prenda resta de disponibles y anular el separado vuelve a sumar, aunque la prenda no salga del local.
+- Se carga por paginas, con lo mas reciente primero.
 - Los movimientos no se editan ni se borran.
+- Dada una vendedora o revendedora, entonces la API le niega la consulta.
 
 Traza: `GET /inventory/movements`.
 
@@ -505,5 +511,5 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
-| Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
+| Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit`; `GET /inventory/movements` filtra tambien por prenda y tipo, con paginacion y disponibles despues de cada movimiento |
 | ERD, flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
