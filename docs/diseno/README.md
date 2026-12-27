@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 
 **Proxima sesion:** las 32 historias del backlog estan aceptadas ([06-historias-usuario.md](06-historias-usuario.md)).
-1. Responder P-02 (como avisar al Admin de una solicitud) y P-01 (rutas que faltan), que afectan pantallas.
+1. Responder P-01 (rutas que faltan; por decidir: como se suben las fotos), que afecta pantallas.
 2. Responder P-08, P-09 y P-10; no bloquean los wireframes.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -45,6 +45,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
 - Anulacion de separado (2026-12-26): el negocio no se queda con abonos de ventas que no se concretan. Sin abonos = directa; con abonos = `void_requests` con aprobacion del Admin, y la orden se cierra solo al confirmar que el dinero se devolvio. La prenda separada se libera al aprobar, para no bloquearla si la clienta no responde. Autorizar y pagar son hechos distintos. Reemplaza la opcion de retener el abono. (Pendiente en flujos 5 y 6.)
+- Aviso de solicitudes (2026-12-27): contador en la app, sin push en v1. La push exige un servicio externo y manejar dispositivos y permisos, y no reemplaza al contador; se agrega si las solicitudes se demoran.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.
 - Contraentrega = InProgress con stock reservado hasta el pago.

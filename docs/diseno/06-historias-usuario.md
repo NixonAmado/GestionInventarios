@@ -314,7 +314,9 @@ Traza: flujos 5 y 6; `POST /orders/{id}/void-requests`.
 
 ### US-17 Aprobar solicitudes y confirmar la devolucion
 Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego para que ninguna clienta quede sin su dinero.
-- Ve las pendientes con orden, motivo, monto y solicitante.
+- Ve las pendientes con orden, motivo, monto y solicitante, primero las mas antiguas y con los dias que llevan esperando.
+- La app muestra un contador de solicitudes por aprobar y otro de devoluciones aprobadas cuyo dinero falta entregar; se actualizan al abrir la app, al volver a ella y al refrescar.
+- La vendedora ve en su bandeja si cada solicitud suya fue aprobada o rechazada, con el motivo del rechazo.
 - Aprobar autoriza la devolucion, pero no la cierra: la orden queda con "devolucion pendiente" y no admite abonos ni entregas.
 - Quien entrega el dinero (la vendedora a cargo o el Admin) lo confirma con metodo y fecha; entonces se registra el pago negativo.
 - La orden queda Voided solo cuando la devolucion del dinero esta confirmada y, si la clienta ya tenia las prendas, tambien su recibo.
@@ -462,6 +464,7 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Tope de credito por revendedora.
 - Conteo guiado de todo el local.
 - Proceso automatico que depura comprobantes: la regla queda definida y se construye antes de que venza el primero.
+- Notificaciones push de solicitudes.
 - Visibilidad y cobro por punto de venta (`store_id`).
 - Integraciones externas con auditoria en `integration_logs`.
 
@@ -479,12 +482,11 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder. P-01 y P-02 van antes de los wireframes; P-08, P-09 y P-10 pueden esperar.
+Por responder. P-01 va antes de los wireframes; P-08, P-09 y P-10 pueden esperar.
 
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas, y reemplazo de una prenda separada que se dana. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 24, 31, 32 |
-| P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
@@ -511,6 +513,7 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
 | Endpoints | `GET /reports/my-earnings` suma `seller_markup` | Renombrar a `GET /reports/my-sales`; agregar a `GET /reports/sales` ventas por vendedora, filtros, devoluciones por su fecha y linea de bajas y perdidas |
 | Flujos 5 y 6, estados 1 y 3, ERD y endpoints | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
+| Flujo 6 y endpoints | "Notificar a Admin", sin decir como | Contador en la app, sin push; la API entrega los dos conteos (US-17) |
 | Estado 3, ERD (nota 7) y endpoints | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
 | Flujo 3, estado 3, ERD (nota 6) y endpoints | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
 | ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
