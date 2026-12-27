@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 
 **Proxima sesion:** seguir la revision del backlog historia por historia ([06-historias-usuario.md](06-historias-usuario.md); el avance esta en la columna Estado).
-1. Retomar en US-24 (registrar merma o dano), adaptada a la prenda. Falta decidir que hacer si se dana una prenda ya separada: cambiarla por otra igual dentro del mismo separado (recomendado, conserva los abonos) o anular y devolver el dinero. Despues: US-25, 26, 27 y 28. Avance: 27 de 32 aceptadas.
+1. Retomar en US-25 (consultar kardex), adaptada a la prenda. Despues: US-26, 27 y 28. Avance: 28 de 32 aceptadas.
 2. Responder las preguntas abiertas P-01 y P-02, que afectan pantallas.
 3. Actualizar ERD, flujos, estados, secuencias y endpoints en una sola pasada; despues, wireframes.
 
@@ -61,7 +61,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-26.
 - Entrega de separado/contraentrega: comando explicito (`POST /orders/{id}/deliveries`); pagado y entregado son hechos distintos. Se verifica cada prenda por su codigo, se puede cobrar el saldo en la misma transaccion y la orden se entrega completa; entregas parciales fuera de v1 (YAGNI) (2026-12-26).
 - Recurso ajeno → 404 (no 403) para no revelar que existe.
 - `ManualAdjustment` solo sobre prendas disponibles o perdidas que aparecen (Admin, motivo; conteo por variante, 2026-12-26): lo reservado solo cambia por el flujo de la orden.
-- `DamageLoss` desde available o in_review (Admin, motivo): distinto de ajuste para separar merma real de descuadre.
+- `DamageLoss` desde disponible, en revision o separada (Admin, motivo): distinto de ajuste para separar merma real de descuadre. Si la prenda estaba separada, se reemplaza por otra igual en la misma transaccion y la orden conserva precio y abonos; sin otra igual, queda marcada como danada y bloquea la entrega (2026-12-27).
 - Visibilidad: Admin ve todas las ordenes; Seller solo las que tiene a cargo (`assigned_user_id`); Reseller solo las propias (`buyer_user_id`).
 - Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse. (Pendiente en ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien tiene la orden a cargo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.

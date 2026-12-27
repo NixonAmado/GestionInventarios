@@ -39,7 +39,7 @@ Estado: **propuesta**, pendiente de validar por el Product Owner (prioridad, ord
 | US-21 | Vender a revendedora | Admin, Vendedora | Should | 4 | Carrito, Selector de revendedora | Aceptada |
 | US-22 | Consultar mis compras | Revendedora | Should | 4 | Lista de ordenes, Detalle de orden | Aceptada |
 | US-23 | Ajustar inventario | Admin | Must | 4 | Conteo, Ajuste de stock | Aceptada |
-| US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Propuesta |
+| US-24 | Registrar merma o dano | Admin | Should | 4 | Ajuste de stock | Aceptada |
 | US-25 | Consultar kardex | Admin | Should | 5 | Kardex | Propuesta |
 | US-26 | Consultar reporte de ventas y margen | Admin | Should | 5 | Reporte de ventas | Propuesta |
 | US-27 | Consultar mis ventas | Vendedora | Could | 5 | Mis ventas | Propuesta |
@@ -397,10 +397,15 @@ Traza: `POST /inventory/adjustments`.
 
 ### US-24 Registrar merma o dano
 Como Admin quiero dar de baja prendas danadas para separar perdidas reales de errores de conteo.
-- Sale de disponible o de revision, con motivo obligatorio y sin superar las unidades existentes.
-- Queda un movimiento DamageLoss.
+- Escanea la prenda y la da de baja, con motivo obligatorio; queda un movimiento DamageLoss y no vuelve a estar a la venta.
+- Se da de baja una prenda disponible, en revision o separada; una vendida no.
+- Dada una prenda separada con otra igual disponible (mismo producto, talla y color), cuando el Admin la da de baja, entonces elige el reemplazo y la orden conserva precio, abonos y saldo.
+- La baja y el reemplazo se guardan juntos: si uno falla, no queda ninguno.
+- Dado un reemplazo que dejo de estar disponible, por ejemplo porque se vendio, entonces no se guarda nada y se pide elegir otro.
+- Dada una prenda separada sin otra igual disponible, entonces queda en la orden marcada como danada y la orden no se puede entregar hasta reemplazarla o anularla con devolucion de los abonos (US-15, US-16).
+- Cuando se anula una orden con una prenda marcada como danada, entonces esa prenda pasa a baja, no a disponible.
 
-Traza: flujo 3; `POST /inventory/damage-losses`.
+Traza: flujo 3; `POST /inventory/damage-losses`; falta recibir la prenda de reemplazo (P-01).
 
 ### US-25 Consultar kardex
 Como Admin quiero ver los movimientos de una variante para explicar su stock actual.
@@ -459,7 +464,7 @@ Por responder. P-01 y P-02 van antes de los wireframes; P-06, P-08 y P-09 pueden
 
 | ID | Pregunta | Afecta |
 |---|---|---|
-| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 31, 32 |
+| P-01 | Faltan rutas en 05-endpoints: prenda por QR, prendas en revision, revendedoras visibles para la vendedora, listas de tallas, colores y categorias, anulacion de ingreso, correccion de abono, reasignacion de ordenes, confirmacion de dinero devuelto y de prenda recibida, y definir como se suben fotos (productos y comprobantes) y se generan etiquetas, y reemplazo de una prenda separada que se dana. ¿Se agregan? Recomendado: si. | US-04, 07, 08, 09, 12, 17, 20, 21, 24, 31, 32 |
 | P-02 | El flujo 6 dice "Notificar a Admin": ¿push, o basta un contador en la bandeja para v1? Recomendado: contador. | US-16, 17 |
 | P-06 | ¿El costo del margen es promedio, ultimo ingreso o PEPS? Con seguimiento por prenda, recomendado: el costo real de cada prenda vendida. | US-26 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
@@ -501,4 +506,4 @@ Las historias siguen la decision del README; estos diagramas aun muestran otra r
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | Endpoints y estandares | Rutas de prendas; termino Prenda = `ProductUnit` |
-| US-24 | Se revisa al llegar a la historia |
+| ERD, flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
