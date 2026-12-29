@@ -498,11 +498,6 @@ Las historias y 05-endpoints siguen la decision del README; estos diagramas aun 
 | Flujo 7 | ResellerSale a credito nace InProgress | Nace Completed con saldo > 0 |
 | Flujo 3 | La revision fisica es solo del Admin | Admin y vendedora aprueban; la baja es solo del Admin |
 | ERD | `users` sin marca de cambio de clave ni de root | Agregar `is_password_change_required` e `is_root` |
-| ERD | `products` sin genero | Agregar `gender: smallint` |
-| ERD | `product_variants` permite repetir talla y color | Agregar indice unico sobre `product_id`, `size_id`, `color_id` |
-| ERD | Categoria, talla y color como texto | Tablas `categories` (`name`, `sort_order`, `is_active`), `sizes` (`name`, `size_group`, `sort_order`, `is_active`) y `colors` (`name`, `is_active`); FK `products.category_id`, `product_variants.size_id` y `product_variants.color_id`; nombre unico sin distinguir mayusculas (en tallas, por grupo) |
-| ERD | Los movimientos de un mismo ingreso no quedan agrupados | Identificar el ingreso (cabecera con usuario, fecha y anulacion) para poder anularlo completo |
-| Estandares | `MovementType` sin anulacion de ingreso ni inventario inicial | Agregar `StockInVoid` e `InitialStock` |
 | ERD y secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
 | ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
 | ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
@@ -521,8 +516,7 @@ Las historias y 05-endpoints siguen la decision del README; estos diagramas aun 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
 |---|---|
-| ERD | Tabla nueva `product_units` (una fila por prenda: variante, codigo QR, estado, costo, nota de detalle opcional); quitar `qr_code` de `product_variants`; `order_items` e `inventory_movements` apuntan a la prenda |
-| Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida. El stock es el conteo por estado |
+| Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida, ingreso anulado. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
 | ERD, flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |

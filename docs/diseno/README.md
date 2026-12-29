@@ -1,10 +1,10 @@
 # Diseno - Gestion de Inventarios (vestidos de bano)
 
-Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
+Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** poner al dia los diagramas. Las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)) estan aceptadas y los endpoints ([05-endpoints.md](05-endpoints.md)) estan al dia; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
 1. Empezar por el ERD ([01-erd.drawio](01-erd.drawio)), por partes y sin mover las cajas existentes:
-   - Prendas y catalogo: `product_units`, `sizes`, `colors`, `categories`, genero, cabecera de ingreso.
+   - ~~Prendas y catalogo~~ (hecho 2026-12-28).
    - Ordenes y pagos: vendedora a cargo, precios de lista y venta, entrega, despacho, fecha limite de cambio, idempotencia, correcciones y comprobantes.
    - Devoluciones, usuarios y parametros: estado `Refunded`, diferencia a favor en cambios, marcas de usuario, historial de parametros.
 2. Despues: flujos, estados, secuencias y estandares.
@@ -15,7 +15,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (10 tablas) + nota de decisiones 1-12 |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (16 tablas) + nota de decisiones 1-16; prendas y catalogo al dia, faltan ordenes, pagos, devoluciones, usuarios y parametros |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
@@ -30,8 +30,8 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).
-- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; diagramas aun por actualizar (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
-- Listas parametrizables (2026-12-23): tallas, colores y categorias en una tabla por concepto (`sizes`, `colors`, `categories`), con FK desde producto o variante; el Admin agrega valores como filas. Se descarta una tabla unica de referencias porque la FK no garantizaria el tipo (una talla podria apuntar a un color). (Pendiente en ERD.)
+- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; ya en el ERD, faltan los demas diagramas (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
+- Listas parametrizables (2026-12-23): tallas, colores y categorias en una tabla por concepto (`sizes`, `colors`, `categories`), con FK desde producto o variante; el Admin agrega valores como filas. Se descarta una tabla unica de referencias porque la FK no garantizaria el tipo (una talla podria apuntar a un color). (En ERD.)
 - Ingreso errado (2026-12-23): se anula completo con movimientos contrarios, solo si todas sus prendas siguen disponibles; el kardex nunca se edita ni se borra.
 - Etiquetas (2026-12-23): PDF en hojas adhesivas; dos partes con el mismo QR (una fija, una desprendible); el QR lleva solo el codigo y no se imprime precio. Termica: evolucion futura.
 - Inventario inicial (2026-12-23): lo que ya existe se carga por la pantalla de ingreso con movimiento `InitialStock`, separado de las compras, con costo aproximado (nunca 0, inflaria el margen).
@@ -43,7 +43,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 - Separado abandonado (2026-12-23): se anula a mano, con aviso de dias sin abono; no vence solo porque afecta dinero de la clienta y exigiria un proceso programado.
 - Etiqueta danada: si el codigo corto se lee, se escribe a mano y se vende normal; si no se lee ni QR ni codigo, no se vende ni se separa hasta reimprimirla (mismo codigo).
 - Venta en local: un solo inventario con dos formas de registro. Normal = venta rapida con escaneo (stock exacto al instante). Horas pico = ventas en lote con etiqueta desprendible (stock con atraso, Should). Se descarta vender sin identificar la prenda porque rompe el seguimiento individual.
-- Costo: `unit_cost` en cada movimiento StockIn; solo Admin. El margen usa el costo real de cada prenda vendida, no un promedio; confirmar con el contador el metodo para impuestos (2026-12-27).
+- Costo: `unit_cost` en cada prenda (`product_units`); solo Admin. El margen usa el costo real de cada prenda vendida, no un promedio; confirmar con el contador el metodo para impuestos (2026-12-27).
 - Reporte de ventas (2026-12-27): la venta cuenta al completarse la orden, este o no cobrada; la devolucion resta en su propia fecha, para no alterar periodos ya revisados; bajas y perdidas van aparte del margen.
 - Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito. Si ya debe, la app avisa el total antes de vender a credito y no bloquea; tope de credito fuera de v1 (2026-12-26).
 - Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (Pendiente en ERD.)
@@ -57,9 +57,10 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 - Transiciones de estado solo via metodos de dominio; Voided es final.
 - Errores de codigo: logging estructurado (Serilog) a destino separado de la BD, con correlation id; no tabla de errores en BD.
 - `integration_logs` (auditoria de llamadas a APIs externas): solo cuando exista la primera integracion (YAGNI). Generico (`provider`, `external_reference`, `http_status smallint`), payload enmascarado/truncado, retencion definida.
-- (Por revisar: seguimiento por prenda) Stock: `inventory_movements` es la fuente de verdad (ledger); contadores = cache actualizada en la misma transaccion.
-- (Por revisar: pasa a la prenda) Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia; ya en ERD) en `product_variants` y `orders`. Conflicto → releer y revalidar, o 409.
-- (Por revisar: depende de si se conservan contadores) Defensa en profundidad: `ck_product_variants_stock_non_negative` (available, reserved, in_review >= 0) como ultima red ante bugs o SQL manual.
+- Stock (2026-12-28): conteo de prendas por estado, sin contadores guardados: un contador puede descuadrarse del conteo real. `inventory_movements` guarda un movimiento por prenda con estado anterior y nuevo, en la misma transaccion que cambia `product_units.status`. Indice por variante y estado para que el conteo sea rapido.
+- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia) en `product_units` (en ERD) y `orders`. Conflicto → releer y revalidar, o 409.
+- Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.
+- Foto de producto (2026-12-28): `photo_key` guarda la clave del archivo, no una URL, igual que los comprobantes; es opcional porque la foto se sube despues de crear el producto.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
 - Desactivar usuario: efecto inmediato. La API valida `is_active` en cada peticion autenticada (no espera a que venza el access token) y al desactivar se revocan sus refresh tokens. Costo: una lectura por PK por peticion.
 - Clave temporal: aleatoria, generada con un generador criptografico, visible una sola vez y guardada solo como hash. Al crear un usuario o cuando el Admin restablece su clave, queda `users.is_password_change_required = true`; la API bloquea lo demas hasta que la cambie (no basta el panel en la app).

@@ -20,7 +20,7 @@
 | Constraint FK | `fk_<tabla>_<tabla_ref>` | `fk_orders_users` |
 | Unique | `uq_<tabla>_<columnas>` | `uq_users_email` |
 | Indice | `ix_<tabla>_<columnas>` | `ix_inventory_movements_created_at` |
-| Check | `ck_<tabla>_<regla>` | `ck_product_variants_stock_non_negative` |
+| Check | `ck_<tabla>_<regla>` | `ck_product_units_unit_cost_positive` |
 
 Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a minusculas.
 
@@ -51,7 +51,10 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Contraentrega | CashOnDelivery |
 | Venta directa | DirectSale |
 | Anulada | Voided |
-| Stock disponible / separado / en revision | stock_available / stock_reserved / stock_in_review |
+| Situacion de la prenda (disponible, separada, en revision...) | ProductUnitStatus |
+| Stock disponible (conteo de prendas disponibles, no se guarda) | stock_available |
+| Ingreso de mercancia | StockIn |
+| Reimpresion de etiqueta | LabelReprint |
 | Cambio de talla | Exchange |
 | Merma / dano | DamageLoss |
 | Canal de venta | sales_channel |
@@ -73,7 +76,8 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
 - `SizeGroup`: Adult=1, Kids=2
 - `ProductGender`: Women=1, Men=2, Girls=3, Boys=4
-- `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9
+- `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9, StockInVoid=10, InitialStock=11
+- `ProductUnitStatus`: Available=1, Reserved=2, InReview=3, Sold=4, WrittenOff=5, Lost=6, StockInVoided=7
 
 ## Parametros (app_settings)
 | setting_key | Ejemplo | Uso |
