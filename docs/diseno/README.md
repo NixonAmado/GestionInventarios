@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Producto, ingreso y etiquetas ya estan en el lienzo, en revision. Del sprint 1 faltan perfil (cerrar sesion) y los filtros del catalogo.
+Producto, ingreso y etiquetas ya estan en el lienzo, en revision. Del sprint 1 faltan perfil (cerrar sesion), los filtros del catalogo y los avisos: codigo repetido, cantidad en cero y prenda suelta sin etiqueta.
 
 ## Entregables
 | Archivo | Estado |
