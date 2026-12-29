@@ -18,7 +18,7 @@
 | Enums | `smallint` + enum C# | `status` |
 | Constraint PK | `pk_<tabla>` | `pk_orders` |
 | Constraint FK | `fk_<tabla>_<tabla_ref>` | `fk_orders_users` |
-| Unique | `uq_<tabla>_<columnas>` | `uq_users_email` |
+| Unique (tambien parcial) | `uq_<tabla>_<columnas>` | `uq_users_email` |
 | Indice | `ix_<tabla>_<columnas>` | `ix_inventory_movements_created_at` |
 | Check | `ck_<tabla>_<regla>` | `ck_product_units_unit_cost_positive` |
 
@@ -67,7 +67,9 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Vendedora a cargo | assigned_user_id |
 | Reasignacion de orden | OrderReassignment |
 | Comprobante de pago | receipt |
-| Solicitud de anulacion | VoidRequest |
+| Solicitud de anulacion o devolucion de dinero | VoidRequest |
+| Diferencia a favor en un cambio | ExchangeDifference |
+| Cambio de un parametro | AppSettingChange |
 | Devolucion de cliente | CustomerReturn |
 
 ## Enums
@@ -76,7 +78,8 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `OrderStatus`: InProgress=1, Completed=2, Voided=3
 - `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
 - `PaymentType`: Charge=1, Refund=2, Correction=3
-- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4
+- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4, Refunded=5
+- `VoidRequestType`: Void=1, ExchangeDifference=2
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
 - `SizeGroup`: Adult=1, Kids=2
 - `ProductGender`: Women=1, Men=2, Girls=3, Boys=4

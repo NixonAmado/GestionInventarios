@@ -84,7 +84,7 @@ Base: `/api`. API unica, sin gateway.
 ## Solicitudes de anulacion
 | Metodo | Ruta | A | S | R | Nota |
 |---|---|---|---|---|---|
-| POST | /orders/{id}/void-requests | Si (auto-aprueba) | Propias | - | Max 1 Pending por orden |
+| POST | /orders/{id}/void-requests | Si (auto-aprueba) | Propias | - | Max 1 abierta (Pending o Approved) por orden |
 | GET | /void-requests | Todas | Propias | - | `?status=`; primero las mas antiguas, con dias de espera |
 | GET | /void-requests/summary | Todas | Propias | - | Conteos para el contador: por aprobar y con dinero por entregar |
 | POST | /void-requests/{id}/approve | Si | - | - | Autoriza; libera la prenda separada. No registra el dinero |

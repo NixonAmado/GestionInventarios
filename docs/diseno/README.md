@@ -2,20 +2,18 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
-**Proxima sesion:** poner al dia los diagramas. Las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)) estan aceptadas y los endpoints ([05-endpoints.md](05-endpoints.md)) estan al dia; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
-1. Empezar por el ERD ([01-erd.drawio](01-erd.drawio)), por partes y sin mover las cajas existentes:
-   - ~~Prendas y catalogo~~ (hecho 2026-12-28).
-   - ~~Ordenes y pagos~~ (hecho 2026-12-28).
-   - Devoluciones, usuarios y parametros: estado `Refunded`, diferencia a favor en cambios, marcas de usuario, historial de parametros.
-2. Despues: flujos, estados, secuencias y estandares.
-3. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
-4. Wireframes.
+**Proxima sesion:** poner al dia los diagramas de comportamiento. El ERD ([01-erd.drawio](01-erd.drawio)), las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)), los endpoints ([05-endpoints.md](05-endpoints.md)) y los estandares ya coinciden; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
+1. Estados ([03-estados.drawio](03-estados.drawio)): orden, prenda (reemplaza el stock de variante) y solicitud.
+2. Flujos ([02-flujos.drawio](02-flujos.drawio)), sin regenerarlos.
+3. Secuencia 1 ([04-secuencias.drawio](04-secuencias.drawio)): prenda e identificador de intento.
+4. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
+5. Wireframes.
 
 ## Entregables
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (17 tablas) + nota de decisiones 1-25; faltan devoluciones, usuarios y parametros |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (18 tablas) + nota de decisiones 1-29; al dia con el backlog |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
@@ -62,6 +60,9 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Entrega = completar (2026-12-28): `completed_at` y `completed_by_user_id` guardan fecha y usuario de la entrega; dos fechas para el mismo hecho podrian contradecirse.
 - Prenda reemplazada (2026-12-28): la fila original de `order_items` apunta a la nueva (`replaced_by_order_item_id`), igual para cambio de talla y para dano.
 - Cierre de la orden (2026-12-28): se calcula, no se guarda; un abono corregido despues la reabriria y una columna quedaria vieja.
+- Devoluciones de dinero (2026-12-28): `void_requests` lleva un tipo (`Void` o `ExchangeDifference`) para usar una sola bandeja y una sola aprobacion. El pago negativo apunta a la solicitud y dice quien, cuando y como se entrego; no se repite en la solicitud.
+- Una solicitud abierta por orden (2026-12-28): indice unico parcial sobre Pending y Approved, para que tampoco se cree otra mientras falta entregar el dinero.
+- Historial de parametros (2026-12-28): `app_setting_changes`; el ultimo cambio se lee de ahi y no se copia en `app_settings`.
 - Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.
 - Foto de producto (2026-12-28): `photo_key` guarda la clave del archivo, no una URL, igual que los comprobantes; es opcional porque la foto se sube despues de crear el producto.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
