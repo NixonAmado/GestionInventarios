@@ -3,8 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-1. Ajustar la venta rapida ([primera version](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY), acceso privado) hasta aprobar el estilo.
-2. Con ese estilo, las demas pantallas del sprint 1: login, catalogo, producto, ingreso y etiquetas.
+Con el estilo ya aprobado, faltan las demas pantallas del sprint 1: producto, ingreso y etiquetas.
 
 ## Entregables
 | Archivo | Estado |
@@ -16,7 +15,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas la entrada; solo con la marca por defecto. En revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -83,6 +82,15 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial.
 - App reutilizable (2026-12-28): la marca es configuracion, no codigo. Se configuran nombre, logo, color principal, color de acento, letra de titulos y esquinas. Son iguales para todas las marcas los colores de aviso (listo, atencion, error), el lugar de los botones y los tamanos minimos (letra base 16 px, boton 44 px). El texto sobre el color de marca pasa a blanco o negro segun contraste. En Flutter, ninguna pantalla escribe un color o nombre de marca directo: lo toma del tema.
 - Un negocio, una app (P-12, 2026-12-28): cada negocio tiene su propia instalacion y su base de datos; ninguna tabla separa por negocio y el ERD no cambia. La marca se define en un archivo de configuracion por negocio, al generar su app (el nombre y el icono del celular se fijan en ese momento), no en `app_settings`. Se descarta una sola instalacion compartida: cada consulta tendria que filtrar por negocio y un olvido mostraria datos ajenos.
+- Estilo visual (2026-12-28): cristal esmerilado sobre aurora. Tarjetas translucidas con desenfoque de 16 a 24 px, borde de 1 px y esquinas de 16 a 20 px; iconos sobre cuadros de color solido. Sin texturas de fondo ni dibujos de prendas. Contraste minimo 4.5:1 en texto normal. En Flutter el desenfoque real va solo en barras y paneles fijos; las filas de listas usan color translucido, por rendimiento. Falta probarlo en un celular economico.
+- Modo noche y modo dia (2026-12-28): mismas pantallas, solo cambian los colores del tema. La app sigue al celular hasta que la persona elige con el boton de sol o luna; la eleccion se guarda en ese celular, no en la base de datos.
+
+| Color del tema | Noche | Dia |
+|---|---|---|
+| Fondo | `#0B0F19` | `#E9EDFB` |
+| Texto principal | `#FFFFFF` | `#0B0F19` |
+| Texto secundario | blanco al 70% | `#0B0F19` al 72% |
+| Cristal | blanco al 8-15% | blanco al 50-90% |
 
 ## Pendientes por decidir
 Ninguno por ahora.
