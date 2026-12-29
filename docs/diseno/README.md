@@ -2,8 +2,9 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
-**Proxima sesion:** wireframes. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Empezar por las pantallas del sprint 1.
+**Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
+1. Ajustar la venta rapida ([primera version](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY), acceso privado) hasta aprobar el estilo.
+2. Con ese estilo, las demas pantallas del sprint 1: login, catalogo, producto, ingreso y etiquetas.
 
 ## Entregables
 | Archivo | Estado |
@@ -15,6 +16,7 @@ Empezar por las pantallas del sprint 1.
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible. En revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -78,6 +80,7 @@ Empezar por las pantallas del sprint 1.
 - Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse (`sold_by_user_id`). (En ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien tiene la orden a cargo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
+- Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial.
 
 ## Pendientes por decidir
 Ninguno por ahora.
@@ -87,7 +90,7 @@ Ninguno por ahora.
 2. ~~Secuencias: venta y login + refresh~~ (hecho).
 3. ~~Mapa de endpoints por rol~~ (hecho; API unica, sin gateway).
 4. ~~Historias de usuario~~ (hecho; sin preguntas abiertas).
-5. Wireframes Flutter, a partir de las pantallas del backlog.
+5. Pantallas en Claude Design, a partir de las pantallas del backlog (en curso).
 6. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
 7. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).
 8. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.
