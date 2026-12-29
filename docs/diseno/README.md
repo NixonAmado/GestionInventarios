@@ -2,10 +2,14 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-27.
 
-**Proxima sesion:** las 32 historias del backlog estan aceptadas ([06-historias-usuario.md](06-historias-usuario.md)).
-1. Actualizar ERD, flujos, estados, secuencias y estandares en una sola pasada, con la tabla "Diagramas por alinear"; los endpoints ya estan al dia.
-2. Responder P-08, P-09 y P-10; no bloquean los wireframes.
-3. Wireframes.
+**Proxima sesion:** poner al dia los diagramas. Las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)) estan aceptadas y los endpoints ([05-endpoints.md](05-endpoints.md)) estan al dia; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
+1. Empezar por el ERD ([01-erd.drawio](01-erd.drawio)), por partes y sin mover las cajas existentes:
+   - Prendas y catalogo: `product_units`, `sizes`, `colors`, `categories`, genero, cabecera de ingreso.
+   - Ordenes y pagos: vendedora a cargo, precios de lista y venta, entrega, despacho, fecha limite de cambio, idempotencia, correcciones y comprobantes.
+   - Devoluciones, usuarios y parametros: estado `Refunded`, diferencia a favor en cambios, marcas de usuario, historial de parametros.
+2. Despues: flujos, estados, secuencias y estandares.
+3. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
+4. Wireframes.
 
 ## Entregables
 | Archivo | Estado |
