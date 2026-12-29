@@ -16,7 +16,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible. En revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, con la marca por defecto y dos marcas de ejemplo. En revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -81,9 +81,10 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - `void_requests`: estado `Cancelled` (la retira quien tiene la orden a cargo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 - Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial.
+- App reutilizable (2026-12-28): la marca es configuracion, no codigo. Se configuran nombre, logo, color principal, color de acento, letra de titulos y esquinas. Son iguales para todas las marcas los colores de aviso (listo, atencion, error), el lugar de los botones y los tamanos minimos (letra base 16 px, boton 44 px). El texto sobre el color de marca pasa a blanco o negro segun contraste. En Flutter, ninguna pantalla escribe un color o nombre de marca directo: lo toma del tema.
 
 ## Pendientes por decidir
-Ninguno por ahora.
+- P-12: como se reutiliza la app en otro negocio. A) una instalacion y una base de datos por negocio (recomendada: no cambia el ERD); B) una sola instalacion para varios negocios (cada tabla, consulta y permiso debe separar por negocio). De esto depende donde se guarda la marca.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).
