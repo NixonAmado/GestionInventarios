@@ -16,7 +16,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, con la marca por defecto y dos marcas de ejemplo. En revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas la entrada; solo con la marca por defecto. En revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -82,9 +82,10 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 - Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial.
 - App reutilizable (2026-12-28): la marca es configuracion, no codigo. Se configuran nombre, logo, color principal, color de acento, letra de titulos y esquinas. Son iguales para todas las marcas los colores de aviso (listo, atencion, error), el lugar de los botones y los tamanos minimos (letra base 16 px, boton 44 px). El texto sobre el color de marca pasa a blanco o negro segun contraste. En Flutter, ninguna pantalla escribe un color o nombre de marca directo: lo toma del tema.
+- Un negocio, una app (P-12, 2026-12-28): cada negocio tiene su propia instalacion y su base de datos; ninguna tabla separa por negocio y el ERD no cambia. La marca se define en un archivo de configuracion por negocio, al generar su app (el nombre y el icono del celular se fijan en ese momento), no en `app_settings`. Se descarta una sola instalacion compartida: cada consulta tendria que filtrar por negocio y un olvido mostraria datos ajenos.
 
 ## Pendientes por decidir
-- P-12: como se reutiliza la app en otro negocio. A) una instalacion y una base de datos por negocio (recomendada: no cambia el ERD); B) una sola instalacion para varios negocios (cada tabla, consulta y permiso debe separar por negocio). De esto depende donde se guarda la marca.
+Ninguno por ahora.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).
