@@ -5,7 +5,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 **Proxima sesion:** poner al dia los diagramas. Las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)) estan aceptadas y los endpoints ([05-endpoints.md](05-endpoints.md)) estan al dia; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
 1. Empezar por el ERD ([01-erd.drawio](01-erd.drawio)), por partes y sin mover las cajas existentes:
    - ~~Prendas y catalogo~~ (hecho 2026-12-28).
-   - Ordenes y pagos: vendedora a cargo, precios de lista y venta, entrega, despacho, fecha limite de cambio, idempotencia, correcciones y comprobantes.
+   - ~~Ordenes y pagos~~ (hecho 2026-12-28).
    - Devoluciones, usuarios y parametros: estado `Refunded`, diferencia a favor en cambios, marcas de usuario, historial de parametros.
 2. Despues: flujos, estados, secuencias y estandares.
 3. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
@@ -15,7 +15,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (16 tablas) + nota de decisiones 1-16; prendas y catalogo al dia, faltan ordenes, pagos, devoluciones, usuarios y parametros |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (17 tablas) + nota de decisiones 1-25; faltan devoluciones, usuarios y parametros |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
@@ -46,7 +46,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Costo: `unit_cost` en cada prenda (`product_units`); solo Admin. El margen usa el costo real de cada prenda vendida, no un promedio; confirmar con el contador el metodo para impuestos (2026-12-27).
 - Reporte de ventas (2026-12-27): la venta cuenta al completarse la orden, este o no cobrada; la devolucion resta en su propia fecha, para no alterar periodos ya revisados; bajas y perdidas van aparte del margen.
 - Revendedoras: rol `Reseller` con login (solo consulta); compran a `wholesale_price`; orden `ResellerSale` de contado o credito. Si ya debe, la app avisa el total antes de vender a credito y no bloquea; tope de credito fuera de v1 (2026-12-26).
-- Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (Pendiente en ERD.)
+- Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (En ERD.)
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
 - Anulacion de separado (2026-12-26): el negocio no se queda con abonos de ventas que no se concretan. Sin abonos = directa; con abonos = `void_requests` con aprobacion del Admin, y la orden se cierra solo al confirmar que el dinero se devolvio. La prenda separada se libera al aprobar, para no bloquearla si la clienta no responde. Autorizar y pagar son hechos distintos. Reemplaza la opcion de retener el abono. (Pendiente en flujos 5 y 6.)
@@ -58,7 +58,10 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Errores de codigo: logging estructurado (Serilog) a destino separado de la BD, con correlation id; no tabla de errores en BD.
 - `integration_logs` (auditoria de llamadas a APIs externas): solo cuando exista la primera integracion (YAGNI). Generico (`provider`, `external_reference`, `http_status smallint`), payload enmascarado/truncado, retencion definida.
 - Stock (2026-12-28): conteo de prendas por estado, sin contadores guardados: un contador puede descuadrarse del conteo real. `inventory_movements` guarda un movimiento por prenda con estado anterior y nuevo, en la misma transaccion que cambia `product_units.status`. Indice por variante y estado para que el conteo sea rapido.
-- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia) en `product_units` (en ERD) y `orders`. Conflicto → releer y revalidar, o 409.
+- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia) en `product_units` y `orders` (en ERD). Conflicto → releer y revalidar, o 409.
+- Entrega = completar (2026-12-28): `completed_at` y `completed_by_user_id` guardan fecha y usuario de la entrega; dos fechas para el mismo hecho podrian contradecirse.
+- Prenda reemplazada (2026-12-28): la fila original de `order_items` apunta a la nueva (`replaced_by_order_item_id`), igual para cambio de talla y para dano.
+- Cierre de la orden (2026-12-28): se calcula, no se guarda; un abono corregido despues la reabriria y una columna quedaria vieja.
 - Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.
 - Foto de producto (2026-12-28): `photo_key` guarda la clave del archivo, no una URL, igual que los comprobantes; es opcional porque la foto se sube despues de crear el producto.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
@@ -71,7 +74,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - `ManualAdjustment` solo sobre prendas disponibles o perdidas que aparecen (Admin, motivo; conteo por variante, 2026-12-26): lo reservado solo cambia por el flujo de la orden.
 - `DamageLoss` desde disponible, en revision o separada (Admin, motivo): distinto de ajuste para separar merma real de descuadre. Si la prenda estaba separada, se reemplaza por otra igual en la misma transaccion y la orden conserva precio y abonos; sin otra igual, queda marcada como danada y bloquea la entrega (2026-12-27).
 - Visibilidad: Admin ve todas las ordenes; Seller solo las que tiene a cargo (`assigned_user_id`); Reseller solo las propias (`buyer_user_id`).
-- Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse. (Pendiente en ERD.)
+- Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse (`sold_by_user_id`). (En ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien tiene la orden a cargo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 

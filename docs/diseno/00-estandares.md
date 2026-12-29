@@ -62,8 +62,11 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Vendedora de planta | Seller |
 | Vendedora externa / revendedora | Reseller |
 | Precio mayorista | wholesale_price |
-| Precio para el negocio | business_unit_price |
-| Ganancia de la vendedora | seller_markup |
+| Precio de lista al vender | list_unit_price |
+| Precio cobrado | unit_price |
+| Vendedora a cargo | assigned_user_id |
+| Reasignacion de orden | OrderReassignment |
+| Comprobante de pago | receipt |
 | Solicitud de anulacion | VoidRequest |
 | Devolucion de cliente | CustomerReturn |
 
@@ -72,6 +75,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `OrderType`: DirectSale=1, LayawayOrCod=2, Exchange=3, ResellerSale=4
 - `OrderStatus`: InProgress=1, Completed=2, Voided=3
 - `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
+- `PaymentType`: Charge=1, Refund=2, Correction=3
 - `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
 - `SizeGroup`: Adult=1, Kids=2
@@ -82,7 +86,8 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 ## Parametros (app_settings)
 | setting_key | Ejemplo | Uso |
 |---|---|---|
-| `exchange_window_days` | 8 | Dias desde la venta para aceptar un cambio de talla |
+| `exchange_window_days` | 8 | Dias para un cambio de talla, desde que la clienta se lleva la prenda; la orden guarda su fecha limite |
+| `receipt_retention_months` | 24 | Meses que se guarda la foto de un comprobante tras cerrar la orden |
 
 ## Visibilidad por rol
 | Dato | Admin | Seller | Reseller |
@@ -92,7 +97,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | base_sale_price | Si | Si | No |
 | wholesale_price | Si | Si | Si |
 | Disponibilidad (stock_available) | Si | Si | Si |
-| seller_markup | Si | Solo el propio | No |
-| Ordenes y saldo | Todas | Solo las propias (user_id) | Solo las propias (buyer_user_id) |
+| Extra sobre el precio de lista | Si | Solo el propio | No |
+| Ordenes y saldo | Todas | Solo las que tiene a cargo (assigned_user_id) | Solo las propias (buyer_user_id) |
 
-Regla de reportes: ingreso del negocio = SUM(business_unit_price * quantity); `seller_markup` nunca suma a ingresos.
+Regla de reportes: ingreso del negocio = SUM(unit_price), todo lo cobrado; la diferencia con `list_unit_price` es informativa.

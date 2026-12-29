@@ -498,19 +498,13 @@ Las historias y 05-endpoints siguen la decision del README; estos diagramas aun 
 | Flujo 7 | ResellerSale a credito nace InProgress | Nace Completed con saldo > 0 |
 | Flujo 3 | La revision fisica es solo del Admin | Admin y vendedora aprueban; la baja es solo del Admin |
 | ERD | `users` sin marca de cambio de clave ni de root | Agregar `is_password_change_required` e `is_root` |
-| ERD y secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
-| ERD | `payments` no distingue correccion de reembolso ni guarda el intento | Agregar tipo de pago, motivo, FK al pago corregido e identificador que envia la app, con indice unico |
-| ERD | `orders` no guarda la entrega ni la verificacion al despachar | Agregar fecha y usuario de entrega, y fecha de verificacion de cada prenda en `order_items` |
-| ERD y estandares | La orden es de quien la registro (`user_id`) | Agregar `assigned_user_id` (quien la atiende, FK a `users`; nace igual a `user_id`) y quien la tenia a cargo al completarse y filtrar "Propias" de la vendedora por esa columna; guardar el historial de reasignaciones |
-| ERD, flujos y estandares | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
+| Secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
+| Flujos | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
 | Flujos 5 y 6, estados 1 y 3, y ERD | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
 | Flujo 6 | "Notificar a Admin", sin decir como | Contador en la app, sin push; la API entrega los dos conteos (US-17) |
 | Estado 3 y ERD (nota 7) | La solicitud la retira solo quien la creo | La retira quien tiene la orden a cargo |
 | Flujo 3, estado 3 y ERD (nota 6) | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
-| ERD | `payments` no guarda comprobante | Guardar la clave del archivo (no la imagen ni una URL publica), quien y cuando lo subio y fecha de depuracion |
-| ERD | `orders` no guarda cuando quedo cerrada | Confirmar si la fecha de cierre (sin saldo ni devolucion pendiente) se calcula o se guarda |
-| Estandares | `app_settings` sin plazo de comprobantes | Agregar `receipt_retention_months` (24) |
-| ERD, flujo 3 y estandares | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
+| Flujo 3 | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
 | ERD | `app_settings` sin historial de cambios | Guardar quien, cuando, valor anterior y valor nuevo |
 
 ### Impacto del seguimiento por prenda
@@ -519,4 +513,4 @@ Las historias y 05-endpoints siguen la decision del README; estos diagramas aun 
 | Estado 2 | El estado pasa a ser de cada prenda: disponible, separada, en revision, vendida, baja, perdida, ingreso anulado. El stock es el conteo por estado |
 | Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
-| ERD, flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
+| Flujos 2 y 3, y estado 2 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
