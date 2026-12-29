@@ -4,38 +4,38 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: escanear QR o buscar prenda" vertex="1">
+        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: escanear QR o escribir el codigo" vertex="1">
           <mxGeometry height="50" width="200" x="90" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consultar variante (stock, precio base)" vertex="1">
+        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consultar prenda por codigo (estado, precio de lista)" vertex="1">
           <mxGeometry height="60" width="220" x="80" y="170" as="geometry" />
         </mxCell>
-        <mxCell id="d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="stock_available &amp;gt;= cantidad?" vertex="1">
+        <mxCell id="d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Prenda Available?" vertex="1">
           <mxGeometry height="90" width="200" x="450" y="240" as="geometry" />
         </mxCell>
-        <mxCell id="n1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Informar sin stock" vertex="1">
+        <mxCell id="n1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Informar su situacion (separada, vendida...)" vertex="1">
           <mxGeometry height="60" width="200" x="700" y="330" as="geometry" />
         </mxCell>
-        <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Agregar al carrito: business_unit_price (descuento) + seller_markup opcional" vertex="1">
+        <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Agregar al carrito: list_unit_price y unit_price (ajustable)" vertex="1">
           <mxGeometry height="60" width="220" x="440" y="440" as="geometry" />
         </mxCell>
         <mxCell id="d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Mas prendas?" vertex="1">
           <mxGeometry height="90" width="200" x="100" y="425" as="geometry" />
         </mxCell>
-        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="sales_channel + cliente/contacto (opcional) + metodo de pago" vertex="1">
+        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="sales_channel + clienta (opcional) + uno o varios metodos de pago = total" vertex="1">
           <mxGeometry height="60" width="220" x="250" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="tx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_available -= n&lt;br&gt;order DirectSale / Completed&lt;br&gt;order_items + movement Sale&lt;br&gt;payment" vertex="1">
-          <mxGeometry height="110" width="260" x="230" y="720" as="geometry" />
+        <mxCell id="tx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prendas: Available -&amp;gt; Sold&lt;br&gt;order DirectSale / Completed&lt;br&gt;order_items + movement Sale por prenda&lt;br&gt;payments&lt;br&gt;idempotency_key repetido: devuelve esa orden" vertex="1">
+          <mxGeometry height="130" width="260" x="230" y="720" as="geometry" />
         </mxCell>
         <mxCell id="d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Conflicto de concurrencia (xmin)?" vertex="1">
-          <mxGeometry height="90" width="200" x="-30" y="730" as="geometry" />
+          <mxGeometry height="90" width="200" x="-30" y="740" as="geometry" />
         </mxCell>
-        <mxCell id="r" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Rollback, recargar stock y avisar" vertex="1">
+        <mxCell id="r" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Rollback y avisar cual prenda ya no esta disponible" vertex="1">
           <mxGeometry height="60" width="220" x="-300" y="170" as="geometry" />
         </mxCell>
         <mxCell id="f" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Venta registrada" vertex="1">
-          <mxGeometry height="50" width="200" x="-30" y="880" as="geometry" />
+          <mxGeometry height="50" width="200" x="-30" y="890" as="geometry" />
         </mxCell>
         <mxCell id="e0" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" target="a" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -87,13 +87,13 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: seleccionar prendas" vertex="1">
+        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: escanear prendas" vertex="1">
           <mxGeometry height="50" width="200" x="90" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="stock_available suficiente?" vertex="1">
+        <mxCell id="d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Todas Available?" vertex="1">
           <mxGeometry height="90" width="200" x="90" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="n1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Sin stock" vertex="1">
+        <mxCell id="n1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Indicar cual no y su situacion" vertex="1">
           <mxGeometry height="60" width="200" x="410" y="205" as="geometry" />
         </mxCell>
         <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Cliente: nombre + telefono o contacto (perfil FB / IG) + sales_channel" vertex="1">
@@ -102,7 +102,7 @@
         <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Total acordado + abono inicial (0 si contraentrega)" vertex="1">
           <mxGeometry height="60" width="220" x="80" y="485" as="geometry" />
         </mxCell>
-        <mxCell id="tx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_available -&amp;gt; stock_reserved&lt;br&gt;order LayawayOrCod / InProgress&lt;br&gt;movement Layaway&lt;br&gt;payment si abono &amp;gt; 0" vertex="1">
+        <mxCell id="tx" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prendas: Available -&amp;gt; Reserved&lt;br&gt;order LayawayOrCod / InProgress&lt;br&gt;movement Layaway por prenda&lt;br&gt;payment si abono &amp;gt; 0" vertex="1">
           <mxGeometry height="110" width="260" x="60" y="600" as="geometry" />
         </mxCell>
         <mxCell id="f1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Separado activo" vertex="1">
@@ -117,20 +117,20 @@
         <mxCell id="n2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Rechazar monto" vertex="1">
           <mxGeometry height="60" width="200" x="1050" y="205" as="geometry" />
         </mxCell>
-        <mxCell id="tx2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;payment (collected_by_user_id)" vertex="1">
+        <mxCell id="tx2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;payment Charge (collected_by_user_id)&lt;br&gt;idempotency_key repetido: devuelve ese pago" vertex="1">
           <mxGeometry height="110" width="260" x="700" y="320" as="geometry" />
         </mxCell>
         <mxCell id="d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="saldo = 0?" vertex="1">
           <mxGeometry height="90" width="200" x="730" y="470" as="geometry" />
         </mxCell>
-        <mxCell id="tx3" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_reserved -= n&lt;br&gt;movement Sale&lt;br&gt;order Completed" vertex="1">
-          <mxGeometry height="110" width="260" x="700" y="600" as="geometry" />
+        <mxCell id="tx3" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;payment del saldo, si se cobra ahora&lt;br&gt;prendas: Reserved -&amp;gt; Sold, movement Sale&lt;br&gt;order Completed: completed_at / by, sold_by, exchange_deadline_at" vertex="1">
+          <mxGeometry height="120" width="260" x="1340" y="470" as="geometry" />
         </mxCell>
-        <mxCell id="f2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Sigue InProgress" vertex="1">
+        <mxCell id="f2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Sigue con saldo" vertex="1">
           <mxGeometry height="50" width="200" x="1050" y="490" as="geometry" />
         </mxCell>
-        <mxCell id="f3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Orden completada" vertex="1">
-          <mxGeometry height="50" width="200" x="730" y="770" as="geometry" />
+        <mxCell id="f3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Pagada: lista para entregar (sigue InProgress)" vertex="1">
+          <mxGeometry height="50" width="200" x="730" y="620" as="geometry" />
         </mxCell>
         <mxCell id="e0" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" target="d1" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -165,10 +165,76 @@
         <mxCell id="e10" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" target="f2" value="No">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e11" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" target="tx3" value="Si">
+        <mxCell id="x_d3_f3" edge="1" parent="1" source="d3" target="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e12" edge="1" parent="1" source="tx3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" target="f3" value="">
+        <mxCell id="s3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: entregar la orden" vertex="1">
+          <mxGeometry height="50" width="200" x="1370" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Prendas escaneadas = las de la orden, ninguna danada?" vertex="1">
+          <mxGeometry height="90" width="240" x="1350" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="No se entrega: indicar cual" vertex="1">
+          <mxGeometry height="60" width="200" x="1690" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Saldo 0, o se cobra ahora?" vertex="1">
+          <mxGeometry height="90" width="200" x="1370" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Mostrar lo que falta" vertex="1">
+          <mxGeometry height="60" width="200" x="1690" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Orden entregada" vertex="1">
+          <mxGeometry height="50" width="200" x="1370" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="ds" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Envio a domicilio: verificar al despachar (dispatched_at); siguen Reserved" vertex="1">
+          <mxGeometry height="60" width="220" x="1680" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="x_s3_d4" edge="1" parent="1" source="s3" target="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d4_n3" edge="1" parent="1" source="d4" target="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d4_d5" edge="1" parent="1" source="d4" target="d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d5_n4" edge="1" parent="1" source="d5" target="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d5_tx3" edge="1" parent="1" source="d5" target="tx3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_tx3_f4" edge="1" parent="1" source="tx3" target="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_ds_s3" edge="1" parent="1" source="ds" target="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="al llegar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio (Admin): prenda Reserved danada" vertex="1">
+          <mxGeometry height="50" width="200" x="730" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Hay otra igual Available?" vertex="1">
+          <mxGeometry height="90" width="200" x="730" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;danada: Reserved -&amp;gt; WrittenOff (DamageLoss)&lt;br&gt;nueva: Available -&amp;gt; Reserved (Layaway)&lt;br&gt;fila original: replaced_by_order_item_id&lt;br&gt;precio, abonos y saldo no cambian" vertex="1">
+          <mxGeometry height="140" width="260" x="700" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="order_items: damaged_at / by, damage_reason&lt;br&gt;la prenda sigue Reserved&lt;br&gt;la orden no se puede entregar" vertex="1">
+          <mxGeometry height="110" width="260" x="1050" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Reemplazarla despues o anular (flujo 5)" vertex="1">
+          <mxGeometry height="50" width="200" x="1080" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="x_s4_d6" edge="1" parent="1" source="s4" target="d6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d6_x4" edge="1" parent="1" source="d6" target="x4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d6_x5" edge="1" parent="1" source="d6" target="x5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_x5_f5" edge="1" parent="1" source="x5" target="f5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
@@ -182,49 +248,49 @@
         <mxCell id="s" value="Inicio: clienta pide cambio" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="90" y="70" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="a" value="Buscar orden original" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="a" value="Escanear prenda devuelta (Sold) y abrir su orden" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="205" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="d1" value="En la orden, dentro de exchange_window_days, con etiqueta y sin uso?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="90" y="330" width="200" height="90" as="geometry" />
+        <mxCell id="d1" value="Antes de exchange_deadline_at, con etiqueta y sin uso?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="330" width="240" height="90" as="geometry" />
         </mxCell>
         <mxCell id="n1" value="Rechazar cambio" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="410" y="345" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="b" value="Escanear nueva prenda / talla" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="b" value="Escanear prenda nueva" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="485" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="d2" value="Nueva con stock_available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="d2" value="Nueva Available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="610" width="200" height="90" as="geometry" />
         </mxCell>
         <mxCell id="n2" value="Ofrecer otra o cancelar" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="410" y="625" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="d3" value="Diferencia de precio?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="90" y="750" width="200" height="90" as="geometry" />
+        <mxCell id="d3" value="Diferencia de precio? (mismo producto: no hay)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="70" y="750" width="240" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="p1" value="&amp;gt; 0: cobrar diferencia (payment +)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="p1" value="Cobrar la diferencia (payment Charge)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="400" y="765" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="p2" value="&amp;lt; 0: reembolso (payment -)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="p2" value="Mostrar el monto que se devolvera y confirmar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="400" y="905" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;order Exchange (original_order_id)&lt;br&gt;devuelta: stock_in_review += 1 (ExchangeReturn)&lt;br&gt;nueva: stock_available -= 1 (Sale)&lt;br&gt;payment si aplica" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
-          <mxGeometry x="60" y="1020" width="260" height="110" as="geometry" />
+        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;order Exchange / Completed (original_order_id)&lt;br&gt;devuelta: Sold -&amp;gt; InReview (ExchangeReturn)&lt;br&gt;nueva: Available -&amp;gt; Sold (Sale)&lt;br&gt;fila original: replaced_by_order_item_id&lt;br&gt;Mayor: payment. Menor: void_request ExchangeDifference (dinero en flujo 6)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1020" width="260" height="180" as="geometry" />
         </mxCell>
         <mxCell id="f" value="Cambio registrado" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="90" y="1190" width="200" height="50" as="geometry" />
+          <mxGeometry x="90" y="1245" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s2" value="Inicio: revision fisica (Admin)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="s2" value="Inicio: revision fisica (Admin o Vendedora)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="730" y="70" width="200" height="50" as="geometry" />
         </mxCell>
         <mxCell id="d4" value="Prenda en buen estado?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="730" y="190" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="x1" value="stock_in_review -&amp;gt; stock_available&lt;br&gt;movement ReviewApproval" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x1" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;InReview -&amp;gt; Available&lt;br&gt;movement ReviewApproval&lt;br&gt;nota opcional (detail_note)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="700" y="320" width="260" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="x2" value="stock_in_review -= 1&lt;br&gt;movement DamageLoss" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x2" value="Sigue InReview hasta que el Admin la da de baja:&lt;br&gt;InReview -&amp;gt; WrittenOff&lt;br&gt;movement DamageLoss (motivo)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="1020" y="320" width="260" height="110" as="geometry" />
         </mxCell>
         <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="a">
@@ -251,16 +317,7 @@
         <mxCell id="e7" value="Mayor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d3" target="p1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" value="Menor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d3" target="p2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="e9" value="Igual" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d3" target="tx">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p1" target="tx">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p2" target="tx">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="tx" target="f">
@@ -275,6 +332,28 @@
         <mxCell id="e15" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d4" target="x2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="x_d3_p2" edge="1" parent="1" source="d3" target="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.75;exitY=0.75;entryX=0;entryY=0.5;" value="Menor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_p1_tx" edge="1" parent="1" source="p1" target="tx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=1;entryY=0.7;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="795" />
+              <mxPoint x="655" y="1146" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_p2_tx" edge="1" parent="1" source="p2" target="tx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.3;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="1074" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -283,43 +362,40 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s" value="Inicio (Admin): recibir mercancia" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="s" value="Inicio (Admin): ingreso o inventario inicial" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="90" y="70" width="200" height="50" as="geometry" />
         </mxCell>
         <mxCell id="d1" value="Estilo existe (style_code)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="190" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="a" value="Crear product: foto comprimida -&amp;gt; Cloudinary, precio base" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="a" value="Crear product: genero, categoria, precios base y mayorista; foto por la API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="400" y="205" width="220" height="60" as="geometry" />
         </mxCell>
         <mxCell id="d2" value="Variante (talla / color) existe?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="330" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="b" value="Crear variante + generar qr_code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="b" value="Crear variante (size_id, color_id)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="400" y="345" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="c" value="Cantidad + unit_cost" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="c" value="Agregar linea: cantidad + unit_cost &amp;gt; 0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="485" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_available += n&lt;br&gt;movement StockIn (unit_cost)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
-          <mxGeometry x="60" y="600" width="260" height="110" as="geometry" />
+        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_ins (cabecera)&lt;br&gt;una prenda Available por unidad, con code y unit_cost&lt;br&gt;movement StockIn o InitialStock por prenda&lt;br&gt;una linea con error: no se guarda nada" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="745" width="260" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="d3" value="Variante nueva?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="90" y="750" width="200" height="90" as="geometry" />
+        <mxCell id="d3" value="Mas variantes?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="90" y="600" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="q" value="Imprimir etiquetas QR (n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="400" y="765" width="220" height="60" as="geometry" />
+        <mxCell id="q" value="Imprimir etiquetas: un QR distinto por prenda" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="915" width="220" height="60" as="geometry" />
         </mxCell>
         <mxCell id="f" value="Mercancia disponible" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="90" y="910" width="200" height="50" as="geometry" />
+          <mxGeometry x="90" y="1025" width="200" height="50" as="geometry" />
         </mxCell>
         <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="d1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e1" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="a">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="a" target="d2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e3" value="Si" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="d2">
@@ -328,25 +404,68 @@
         <mxCell id="e4" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="b">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="b" target="c">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="e6" value="Si" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="c">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="c" target="tx">
+        <mxCell id="x_a_d2" edge="1" parent="1" source="a" target="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="298" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_b_c" edge="1" parent="1" source="b" target="c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="452" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_c_d3" edge="1" parent="1" source="c" target="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="tx" target="d3">
+        <mxCell id="x_d3_d1" edge="1" parent="1" source="d3" target="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" value="Si">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="645" />
+              <mxPoint x="30" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_d3_tx" edge="1" parent="1" source="d3" target="tx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" value="Si" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d3" target="q">
+        <mxCell id="x_tx_q" edge="1" parent="1" source="tx" target="q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="q" target="f">
+        <mxCell id="x_q_f" edge="1" parent="1" source="q" target="f" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e11" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d3" target="f">
+        <mxCell id="s2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio (Admin): anular ingreso errado" vertex="1">
+          <mxGeometry height="50" width="240" x="780" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Todas sus prendas siguen Available?" vertex="1">
+          <mxGeometry height="90" width="240" x="780" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="No se anula: corregir con ajustes" vertex="1">
+          <mxGeometry height="60" width="200" x="1120" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prendas: Available -&amp;gt; StockInVoided&lt;br&gt;movement StockInVoid por prenda&lt;br&gt;stock_ins: voided_at / by, void_reason" vertex="1">
+          <mxGeometry height="110" width="260" x="770" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Ingreso anulado" vertex="1">
+          <mxGeometry height="50" width="200" x="800" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="x_s2_d4" edge="1" parent="1" source="s2" target="d4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d4_n2" edge="1" parent="1" source="d4" target="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d4_x2" edge="1" parent="1" source="d4" target="x2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_x2_f2" edge="1" parent="1" source="x2" target="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
@@ -366,23 +485,17 @@
         <mxCell id="d1" value="Tiene abonos?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="330" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="d2" value="Reembolsar o retener?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="410" y="330" width="200" height="90" as="geometry" />
+        <mxCell id="p1" value="Se devuelve todo lo abonado: solicitud void_request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="400" y="345" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="p1" value="Crear void_request Pending&lt;br&gt;refund_amount = total abonado" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="400" y="485" width="220" height="60" as="geometry" />
-        </mxCell>
-        <mxCell id="p2" value="Abono queda como ingreso" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="720" y="485" width="220" height="60" as="geometry" />
-        </mxCell>
-        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_reserved -&amp;gt; stock_available&lt;br&gt;movement LayawayRelease&lt;br&gt;status Voided, voided_at, voided_by_user_id" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
-          <mxGeometry x="60" y="600" width="260" height="110" as="geometry" />
+        <mxCell id="tx" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prenda: Reserved -&amp;gt; Available (LayawayRelease)&lt;br&gt;despachada: -&amp;gt; InReview al recibirla (CustomerReturn)&lt;br&gt;danada: -&amp;gt; WrittenOff (DamageLoss)&lt;br&gt;order Voided: voided_at / by, void_reason" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="60" y="490" width="260" height="150" as="geometry" />
         </mxCell>
         <mxCell id="f" value="Orden anulada" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="90" y="770" width="200" height="50" as="geometry" />
+          <mxGeometry x="90" y="690" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="fp" value="Pendiente aprobacion Admin (flujo 6); orden sigue InProgress" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="410" y="600" width="220" height="50" as="geometry" />
+        <mxCell id="fp" value="Continua en flujo 6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="410" y="490" width="200" height="50" as="geometry" />
         </mxCell>
         <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="a">
           <mxGeometry relative="1" as="geometry" />
@@ -393,64 +506,55 @@
         <mxCell id="e2" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="tx">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="Si" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d1" target="d2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e4" value="Reembolsar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="p1">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e5" value="Retener" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="p2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p1" target="fp">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p2" target="tx">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="tx" target="f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d1_p1" edge="1" parent="1" source="d1" target="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_p1_fp" edge="1" parent="1" source="p1" target="fp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="f5" name="6. Devolucion con aprobacion">
+  <diagram id="f5" name="6. Devolucion de dinero">
     <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1400" pageHeight="1400">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s" value="Inicio (Vendedora o Admin): devolver orden Completed (anulacion con reembolso llega desde flujo 5)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="90" y="70" width="200" height="50" as="geometry" />
+        <mxCell id="s" value="Inicio: devolver el dinero de una orden (tambien llega de flujo 5)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="70" width="240" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="d1" value="Ya hay void_request Pending?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="d1" value="Ya hay solicitud abierta (Pending o Approved)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="190" width="200" height="90" as="geometry" />
         </mxCell>
         <mxCell id="n1" value="Mostrar solicitud existente" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="410" y="205" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a" value="reason + refund_amount (&amp;lt;= total pagado)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="a" value="reason; refund_amount = todo lo pagado, lo calcula el sistema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="345" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="x1" value="void_request status Pending" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x1" value="void_request type Void, status Pending&lt;br&gt;Si la crea un Admin nace Approved&lt;br&gt;La orden no admite abonos ni entrega" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="60" y="460" width="260" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="f1" value="Notificar a Admin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="f1" value="Contador en la app del Admin (sin push)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="90" y="630" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="s2" value="Inicio (Admin): revisar solicitud" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="730" y="70" width="200" height="50" as="geometry" />
+        <mxCell id="s2" value="Inicio (Admin): revisar solicitud (tambien llega de flujo 3)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="710" y="70" width="240" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="d2" value="Aprobar?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="d2" value="Aprobar? (diferencia por cambio: solo Si)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="730" y="190" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="x2" value="status Rejected&lt;br&gt;reviewed_by, reviewed_at, review_notes" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x2" value="status Rejected&lt;br&gt;reviewed_by, reviewed_at, review_notes&lt;br&gt;la orden no cambia" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="1020" y="180" width="260" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="x3" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;status Approved&lt;br&gt;payment negativo = refund_amount&lt;br&gt;si Completed: stock_in_review += n (CustomerReturn)&lt;br&gt;si InProgress: stock_reserved -&amp;gt; available (LayawayRelease)&lt;br&gt;order Voided, voided_at, voided_by" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x3" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;status Approved, reviewed_by, reviewed_at&lt;br&gt;separada: Reserved -&amp;gt; Available (LayawayRelease)&lt;br&gt;danada: Reserved -&amp;gt; WrittenOff (DamageLoss)&lt;br&gt;refund_amount = 0: pasa directo a Refunded" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="700" y="320" width="260" height="140" as="geometry" />
         </mxCell>
-        <mxCell id="f2" value="Prenda pasa a revision fisica (flujo 3)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
-          <mxGeometry x="730" y="490" width="200" height="50" as="geometry" />
+        <mxCell id="f2" value="Devolucion pendiente: falta el dinero o la prenda" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="730" y="510" width="200" height="50" as="geometry" />
         </mxCell>
         <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="s" target="d1">
           <mxGeometry relative="1" as="geometry" />
@@ -479,6 +583,45 @@
         <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="x3" target="f2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="s3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio (quien atiende o Admin): cerrar la devolucion" vertex="1">
+          <mxGeometry height="50" width="240" x="1350" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;dinero entregado: payment Refund negativo con void_request_id, metodo y paid_at&lt;br&gt;status Refunded" vertex="1">
+          <mxGeometry height="110" width="260" x="1340" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="Si la clienta tenia las prendas, recibirlas:&lt;br&gt;Sold o despachada -&amp;gt; InReview&lt;br&gt;movement CustomerReturn" vertex="1">
+          <mxGeometry height="110" width="260" x="1340" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Dinero entregado y prendas recibidas?" vertex="1">
+          <mxGeometry height="90" width="200" x="1370" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Sigue pendiente en la bandeja" vertex="1">
+          <mxGeometry height="50" width="200" x="1690" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" value="order Voided: voided_at / by&lt;br&gt;ExchangeDifference: no anula ninguna orden" vertex="1">
+          <mxGeometry height="110" width="260" x="1340" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Cerrada; prendas a revision (flujo 3)" vertex="1">
+          <mxGeometry height="50" width="200" x="1370" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="x_s3_x4" edge="1" parent="1" source="s3" target="x4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_x4_x5" edge="1" parent="1" source="x4" target="x5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="en cualquier orden">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_x5_d5" edge="1" parent="1" source="x5" target="d5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d5_n2" edge="1" parent="1" source="d5" target="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d5_x6" edge="1" parent="1" source="d5" target="x6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Si">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_x6_f3" edge="1" parent="1" source="x6" target="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -490,25 +633,25 @@
         <mxCell id="s" value="Inicio (Admin / Vendedora): revendedora elige prendas" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="90" y="70" width="200" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="a" value="Seleccionar buyer_user_id (Reseller) + escanear prendas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="a" value="Seleccionar revendedora activa (buyer_user_id) + escanear prendas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="205" width="220" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="d1" value="stock_available suficiente?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="d1" value="Todas Available?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="330" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="n1" value="Sin stock" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+        <mxCell id="n1" value="Indicar cual no y su situacion" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="410" y="345" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="b" value="Precio sugerido = wholesale_price (ajustable); seller_markup = null" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+        <mxCell id="b" value="list_unit_price = wholesale_price; unit_price ajustable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="485" width="220" height="60" as="geometry" />
         </mxCell>
         <mxCell id="d2" value="Pago?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="90" y="610" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="x1" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_available -= n (Sale)&lt;br&gt;order ResellerSale / Completed&lt;br&gt;payment total" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x1" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prendas: Available -&amp;gt; Sold (Sale)&lt;br&gt;order ResellerSale / Completed&lt;br&gt;payment total" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="60" y="740" width="260" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="x2" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;stock_available -= n (Sale)&lt;br&gt;order ResellerSale / InProgress&lt;br&gt;payment inicial si &amp;gt; 0" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="x2" value="&lt;b&gt;Transaccion&lt;/b&gt;&lt;br&gt;prendas: Available -&amp;gt; Sold (Sale)&lt;br&gt;order ResellerSale / Completed con saldo &amp;gt; 0&lt;br&gt;payment inicial si &amp;gt; 0" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="380" y="740" width="260" height="110" as="geometry" />
         </mxCell>
         <mxCell id="f1" value="Venta cerrada" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
@@ -535,13 +678,19 @@
         <mxCell id="e5" value="Contado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="x1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="Credito" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="d2" target="x2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="x1" target="f1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="x2" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Avisar deuda actual y con esta compra (no bloquea)" vertex="1">
+          <mxGeometry height="60" width="220" x="400" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="x_d2_p3" edge="1" parent="1" source="d2" target="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="Credito">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_p3_x2" edge="1" parent="1" source="p3" target="x2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

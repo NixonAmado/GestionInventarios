@@ -4,7 +4,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** poner al dia los diagramas de comportamiento. El ERD ([01-erd.drawio](01-erd.drawio)), las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)), los endpoints ([05-endpoints.md](05-endpoints.md)) y los estandares ya coinciden; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
 1. ~~Estados~~ (hecho 2026-12-28).
-2. Flujos ([02-flujos.drawio](02-flujos.drawio)), sin regenerarlos.
+2. ~~Flujos~~ (hecho 2026-12-28).
 3. Secuencia 1 ([04-secuencias.drawio](04-secuencias.drawio)): prenda e identificador de intento.
 4. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
 5. Wireframes.
@@ -14,7 +14,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
 | [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (18 tablas) + nota de decisiones 1-29; al dia con el backlog |
-| [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
+| [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos/entrega, cambio de talla y revision, ingreso y su anulacion, anulacion, devolucion de dinero, venta a revendedora; al dia con el backlog |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Prenda, 3. Void request; al dia con el backlog |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
@@ -28,7 +28,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).
-- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; ya en el ERD, faltan los demas diagramas (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
+- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; ya en el ERD, estados y flujos; falta la secuencia 1 (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
 - Listas parametrizables (2026-12-23): tallas, colores y categorias en una tabla por concepto (`sizes`, `colors`, `categories`), con FK desde producto o variante; el Admin agrega valores como filas. Se descarta una tabla unica de referencias porque la FK no garantizaria el tipo (una talla podria apuntar a un color). (En ERD.)
 - Ingreso errado (2026-12-23): se anula completo con movimientos contrarios, solo si todas sus prendas siguen disponibles; el kardex nunca se edita ni se borra.
 - Etiquetas (2026-12-23): PDF en hojas adhesivas; dos partes con el mismo QR (una fija, una desprendible); el QR lleva solo el codigo y no se imprime precio. Termica: evolucion futura.
@@ -47,7 +47,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Precio e ingreso (2026-12-26): todo lo cobrado es ingreso del negocio. Cada prenda vendida guarda el precio de lista y el de venta; lo vendido por cada vendedora, y su extra sobre la lista, se calcula y es informativo. Reemplaza `seller_markup` y `business_unit_price`. (En ERD.)
 - Contacto: separado, contraentrega o credito exigen nombre + (telefono o `customer_contact`); venta directa opcional. `sales_channel` en cada orden.
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
-- Anulacion de separado (2026-12-26): el negocio no se queda con abonos de ventas que no se concretan. Sin abonos = directa; con abonos = `void_requests` con aprobacion del Admin, y la orden se cierra solo al confirmar que el dinero se devolvio. La prenda separada se libera al aprobar, para no bloquearla si la clienta no responde. Autorizar y pagar son hechos distintos. Reemplaza la opcion de retener el abono. (Pendiente en flujos 5 y 6.)
+- Anulacion de separado (2026-12-26): el negocio no se queda con abonos de ventas que no se concretan. Sin abonos = directa; con abonos = `void_requests` con aprobacion del Admin, y la orden se cierra solo al confirmar que el dinero se devolvio. La prenda separada se libera al aprobar, para no bloquearla si la clienta no responde. Autorizar y pagar son hechos distintos. Reemplaza la opcion de retener el abono.
 - Aviso de solicitudes (2026-12-27): contador en la app, sin push en v1. La push exige un servicio externo y manejar dispositivos y permisos, y no reemplaza al contador; se agrega si las solicitudes se demoran.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.

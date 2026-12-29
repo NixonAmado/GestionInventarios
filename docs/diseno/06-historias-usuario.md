@@ -494,22 +494,12 @@ Por responder; ninguna bloquea los wireframes.
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 
 ## Diagramas por alinear
-Las historias y 05-endpoints siguen la decision del README; estos diagramas aun muestran otra regla:
+Las historias y 05-endpoints siguen la decision del README; solo la secuencia 1 aun muestra otra regla:
 | Diagrama | Dice | Decision vigente |
 |---|---|---|
-| Flujo 2 | Con saldo 0 la orden se completa sola | La entrega es un comando explicito |
-| Flujo 7 | ResellerSale a credito nace InProgress | Nace Completed con saldo > 0 |
-| Flujo 3 | La revision fisica es solo del Admin | Admin y vendedora aprueban; la baja es solo del Admin |
 | Secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
-| Flujos | `seller_markup` es ganancia de la vendedora y el ingreso es `business_unit_price` | Quitar `seller_markup`; guardar `list_unit_price` (precio de lista al vender) y `unit_price` (precio cobrado). Ingreso = suma de `unit_price` |
-| Flujos 5 y 6 | Se puede retener el abono, y aprobar la solicitud registra el reembolso y anula la orden | No se retienen abonos. `Approved` autoriza y un estado nuevo, `Refunded`, cierra al confirmar el dinero; guardar quien y cuando lo entrego. `POST /orders/{id}/voids` solo sin abonos |
-| Flujo 6 | "Notificar a Admin", sin decir como | Contador en la app, sin push; la API entrega los dos conteos (US-17) |
-| Flujo 3 | La diferencia a favor en un cambio se reembolsa sin aprobacion | La aprueba el Admin y se confirma la entrega del dinero; `void_requests` solo sirve para anular, asi que debe cubrir tambien este caso |
-| Flujo 3 | El plazo de cambio se calcula con el valor actual de `exchange_window_days`, desde la venta | La orden guarda su fecha limite de cambio al entregarse la prenda; el cambio se valida contra esa fecha |
 
 ### Impacto del seguimiento por prenda
 | Documento | Cambio pendiente |
 |---|---|
-| Flujos 1, 2, 3, 4 y 7 | Se escanea o genera cada prenda, no una cantidad por variante |
 | Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
-| Flujos 2 y 3 | Una prenda separada se puede marcar como danada, reemplazar por otra igual o pasar a baja; la orden conserva el rastro de la prenda reemplazada (US-24) |
