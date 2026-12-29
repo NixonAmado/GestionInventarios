@@ -2,12 +2,9 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
-**Proxima sesion:** poner al dia los diagramas de comportamiento. El ERD ([01-erd.drawio](01-erd.drawio)), las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)), los endpoints ([05-endpoints.md](05-endpoints.md)) y los estandares ya coinciden; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
-1. ~~Estados~~ (hecho 2026-12-28).
-2. ~~Flujos~~ (hecho 2026-12-28).
-3. Secuencia 1 ([04-secuencias.drawio](04-secuencias.drawio)): prenda e identificador de intento.
-4. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
-5. Wireframes.
+**Proxima sesion:** wireframes. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
+1. Responder P-08, P-09 y P-10 ("Preguntas abiertas" en [06-historias-usuario.md](06-historias-usuario.md)).
+2. Wireframes Flutter, empezando por las pantallas del sprint 1.
 
 ## Entregables
 | Archivo | Estado |
@@ -17,7 +14,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos/entrega, cambio de talla y revision, ingreso y su anulacion, anulacion, devolucion de dinero, venta a revendedora; al dia con el backlog |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Prenda, 3. Void request; al dia con el backlog |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
-| [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
+| [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
@@ -28,7 +25,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Saldo por cobrar calculado (`agreed_total - SUM(payments.amount)`), sin columna.
 - Reembolsos = payment con monto negativo.
 - Devolucion de orden Completed: `void_requests` (vendedora solicita, Admin aprueba).
-- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; ya en el ERD, estados y flujos; falta la secuencia 1 (ver "Impacto del seguimiento por prenda" en 06-historias-usuario.md).
+- Seguimiento por prenda (Must del MVP, 2026-12-22): cada prenda fisica tiene su propio QR y estado. Reemplaza el QR por variante y los contadores de stock como modelo base; ya en todos los diagramas.
 - Listas parametrizables (2026-12-23): tallas, colores y categorias en una tabla por concepto (`sizes`, `colors`, `categories`), con FK desde producto o variante; el Admin agrega valores como filas. Se descarta una tabla unica de referencias porque la FK no garantizaria el tipo (una talla podria apuntar a un color). (En ERD.)
 - Ingreso errado (2026-12-23): se anula completo con movimientos contrarios, solo si todas sus prendas siguen disponibles; el kardex nunca se edita ni se borra.
 - Etiquetas (2026-12-23): PDF en hojas adhesivas; dos partes con el mismo QR (una fija, una desprendible); el QR lleva solo el codigo y no se imprime precio. Termica: evolucion futura.
@@ -56,7 +53,8 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Errores de codigo: logging estructurado (Serilog) a destino separado de la BD, con correlation id; no tabla de errores en BD.
 - `integration_logs` (auditoria de llamadas a APIs externas): solo cuando exista la primera integracion (YAGNI). Generico (`provider`, `external_reference`, `http_status smallint`), payload enmascarado/truncado, retencion definida.
 - Stock (2026-12-28): conteo de prendas por estado, sin contadores guardados: un contador puede descuadrarse del conteo real. `inventory_movements` guarda un movimiento por prenda con estado anterior y nuevo, en la misma transaccion que cambia `product_units.status`. Indice por variante y estado para que el conteo sea rapido.
-- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia) en `product_units` y `orders` (en ERD). Conflicto → releer y revalidar, o 409.
+- Concurrencia: optimista con `xmin` de PostgreSQL como token (sin columna propia) en `product_units` y `orders` (en ERD). Conflicto → 409 con la situacion actual de la prenda, sin reintento automatico: si cambio, casi siempre ya se vendio (2026-12-28).
+- Idempotencia (2026-12-28): se busca la clave antes de guardar y, ademas, un indice unico cubre dos toques simultaneos. Antes de responder un 409 se busca otra vez, para devolver la orden del primer toque y no un error.
 - Entrega = completar (2026-12-28): `completed_at` y `completed_by_user_id` guardan fecha y usuario de la entrega; dos fechas para el mismo hecho podrian contradecirse.
 - Prenda reemplazada (2026-12-28): la fila original de `order_items` apunta a la nueva (`replaced_by_order_item_id`), igual para cambio de talla y para dano.
 - Cierre de la orden (2026-12-28): se calcula, no se guarda; un abono corregido despues la reabriria y una columna quedaria vieja.
@@ -81,7 +79,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 
 ## Pendientes por decidir
-Ver "Preguntas abiertas" (tabla P-xx) y "Diagramas por alinear" en [06-historias-usuario.md](06-historias-usuario.md).
+Ver "Preguntas abiertas" (tabla P-xx) en [06-historias-usuario.md](06-historias-usuario.md).
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).

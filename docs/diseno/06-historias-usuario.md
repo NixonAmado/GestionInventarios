@@ -1,6 +1,6 @@
 # Product backlog: historias de usuario
 
-Estado: **32 historias aceptadas** (2026-12-27); quedan preguntas abiertas y diagramas por alinear.
+Estado: **32 historias aceptadas** (2026-12-27); diagramas al dia (2026-12-28); quedan preguntas abiertas.
 
 ## Como leerlo
 - **Historia** = Como `<rol>` quiero `<accion>` para `<beneficio>`. Describe la necesidad; el como vive en los demas documentos de diseno.
@@ -492,14 +492,3 @@ Por responder; ninguna bloquea los wireframes.
 | P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
-
-## Diagramas por alinear
-Las historias y 05-endpoints siguen la decision del README; solo la secuencia 1 aun muestra otra regla:
-| Diagrama | Dice | Decision vigente |
-|---|---|---|
-| Secuencia 1 | `orders` sin identificador de intento | Guardar el identificador que envia la app, con indice unico |
-
-### Impacto del seguimiento por prenda
-| Documento | Cambio pendiente |
-|---|---|
-| Secuencia 1 | La concurrencia se controla sobre la prenda, no sobre el contador |
