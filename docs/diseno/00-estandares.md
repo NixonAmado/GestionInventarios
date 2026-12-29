@@ -18,9 +18,9 @@
 | Enums | `smallint` + enum C# | `status` |
 | Constraint PK | `pk_<tabla>` | `pk_orders` |
 | Constraint FK | `fk_<tabla>_<tabla_ref>` | `fk_orders_users` |
-| Unique | `uq_<tabla>_<columnas>` | `uq_users_email` |
+| Unique (tambien parcial) | `uq_<tabla>_<columnas>` | `uq_users_email` |
 | Indice | `ix_<tabla>_<columnas>` | `ix_inventory_movements_created_at` |
-| Check | `ck_<tabla>_<regla>` | `ck_product_variants_stock_non_negative` |
+| Check | `ck_<tabla>_<regla>` | `ck_product_units_unit_cost_positive` |
 
 Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a minusculas.
 
@@ -38,7 +38,11 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 |---|---|
 | Usuario | User |
 | Producto (diseno/estilo) | Product |
-| Variante (prenda fisica) | ProductVariant |
+| Variante (producto + talla + color) | ProductVariant |
+| Prenda (unidad fisica con QR) | ProductUnit |
+| Talla | Size |
+| Color / estampado | Color |
+| Categoria | Category |
 | Orden | Order |
 | Detalle de orden | OrderItem |
 | Pago / abono | Payment |
@@ -47,7 +51,10 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Contraentrega | CashOnDelivery |
 | Venta directa | DirectSale |
 | Anulada | Voided |
-| Stock disponible / separado / en revision | stock_available / stock_reserved / stock_in_review |
+| Situacion de la prenda (disponible, separada, en revision...) | ProductUnitStatus |
+| Stock disponible (conteo de prendas disponibles, no se guarda) | stock_available |
+| Ingreso de mercancia | StockIn |
+| Reimpresion de etiqueta | LabelReprint |
 | Cambio de talla | Exchange |
 | Merma / dano | DamageLoss |
 | Canal de venta | sales_channel |
@@ -55,9 +62,14 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Vendedora de planta | Seller |
 | Vendedora externa / revendedora | Reseller |
 | Precio mayorista | wholesale_price |
-| Precio para el negocio | business_unit_price |
-| Ganancia de la vendedora | seller_markup |
-| Solicitud de anulacion | VoidRequest |
+| Precio de lista al vender | list_unit_price |
+| Precio cobrado | unit_price |
+| Vendedora a cargo | assigned_user_id |
+| Reasignacion de orden | OrderReassignment |
+| Comprobante de pago | receipt |
+| Solicitud de anulacion o devolucion de dinero | VoidRequest |
+| Diferencia a favor en un cambio | ExchangeDifference |
+| Cambio de un parametro | AppSettingChange |
 | Devolucion de cliente | CustomerReturn |
 
 ## Enums
@@ -65,14 +77,20 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `OrderType`: DirectSale=1, LayawayOrCod=2, Exchange=3, ResellerSale=4
 - `OrderStatus`: InProgress=1, Completed=2, Voided=3
 - `PaymentMethod`: Cash=1, Nequi=2, Daviplata=3, BankTransfer=4
-- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4
+- `PaymentType`: Charge=1, Refund=2, Correction=3
+- `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4, Refunded=5
+- `VoidRequestType`: Void=1, ExchangeDifference=2
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
-- `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9
+- `SizeGroup`: Adult=1, Kids=2
+- `ProductGender`: Women=1, Men=2, Girls=3, Boys=4
+- `MovementType`: StockIn=1, Sale=2, Layaway=3, LayawayRelease=4, ExchangeReturn=5, ReviewApproval=6, ManualAdjustment=7, DamageLoss=8, CustomerReturn=9, StockInVoid=10, InitialStock=11
+- `ProductUnitStatus`: Available=1, Reserved=2, InReview=3, Sold=4, WrittenOff=5, Lost=6, StockInVoided=7
 
 ## Parametros (app_settings)
 | setting_key | Ejemplo | Uso |
 |---|---|---|
-| `exchange_window_days` | 8 | Dias desde la venta para aceptar un cambio de talla |
+| `exchange_window_days` | 8 | Dias para un cambio de talla, desde que la clienta se lleva la prenda; la orden guarda su fecha limite |
+| `receipt_retention_months` | 24 | Meses que se guarda la foto de un comprobante tras cerrar la orden |
 
 ## Visibilidad por rol
 | Dato | Admin | Seller | Reseller |
@@ -82,7 +100,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | base_sale_price | Si | Si | No |
 | wholesale_price | Si | Si | Si |
 | Disponibilidad (stock_available) | Si | Si | Si |
-| seller_markup | Si | Solo el propio | No |
-| Ordenes y saldo | Todas | Solo las propias (user_id) | Solo las propias (buyer_user_id) |
+| Extra sobre el precio de lista | Si | Solo el propio | No |
+| Ordenes y saldo | Todas | Solo las que tiene a cargo (assigned_user_id) | Solo las propias (buyer_user_id) |
 
-Regla de reportes: ingreso del negocio = SUM(business_unit_price * quantity); `seller_markup` nunca suma a ingresos.
+Regla de reportes: ingreso del negocio = SUM(unit_price), todo lo cobrado; la diferencia con `list_unit_price` es informativa.
