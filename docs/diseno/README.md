@@ -3,10 +3,10 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** poner al dia los diagramas de comportamiento. El ERD ([01-erd.drawio](01-erd.drawio)), las 32 historias ([06-historias-usuario.md](06-historias-usuario.md)), los endpoints ([05-endpoints.md](05-endpoints.md)) y los estandares ya coinciden; las reglas viejas que quedan estan en la tabla "Diagramas por alinear" del backlog.
-1. Estados ([03-estados.drawio](03-estados.drawio)): orden, prenda (reemplaza el stock de variante) y solicitud.
+1. ~~Estados~~ (hecho 2026-12-28).
 2. Flujos ([02-flujos.drawio](02-flujos.drawio)), sin regenerarlos.
 3. Secuencia 1 ([04-secuencias.drawio](04-secuencias.drawio)): prenda e identificador de intento.
-4. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
+4. Responder P-11 antes del flujo 3; P-08, P-09 y P-10 no bloquean nada de lo anterior.
 5. Wireframes.
 
 ## Entregables
@@ -15,7 +15,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
 | [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (18 tablas) + nota de decisiones 1-29; al dia con el backlog |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos, cambio de talla, ingreso, anulacion, devolucion con aprobacion, venta a revendedora |
-| [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Stock de variante, 3. Void request |
+| [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Prenda, 3. Void request; al dia con el backlog |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
