@@ -26,9 +26,9 @@ Base: `/api`. API unica, sin gateway.
 | Metodo | Ruta | A | S | R | Nota |
 |---|---|---|---|---|---|
 | GET | /users | Si | - | - | Filtro `?role=` |
-| POST | /users | Si | - | - | Crea Seller o Reseller |
-| PATCH | /users/{id} | Si | - | - | Datos, rol, `is_active` |
-| POST | /users/{id}/password-resets | Si | - | - | Genera clave temporal aleatoria (se devuelve una sola vez), marca cambio obligatorio y revoca sesiones |
+| POST | /users | Si | - | - | Crea Seller o Reseller; Admin solo si lo crea el root (403) |
+| PATCH | /users/{id} | Si | - | - | Datos, rol, `is_active`. Dar rol Admin o modificar a un Admin: solo el root (403) |
+| POST | /users/{id}/password-resets | Si | - | - | Genera clave temporal aleatoria (se devuelve una sola vez), marca cambio obligatorio y revoca sesiones. La de un Admin, solo el root; la del root no se restablece por la API |
 
 ## Catalogo
 | Metodo | Ruta | A | S | R | Nota |

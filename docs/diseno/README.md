@@ -3,8 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 
 **Proxima sesion:** wireframes. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-1. Responder P-08, P-09 y P-10 ("Preguntas abiertas" en [06-historias-usuario.md](06-historias-usuario.md)).
-2. Wireframes Flutter, empezando por las pantallas del sprint 1.
+Empezar por las pantallas del sprint 1.
 
 ## Entregables
 | Archivo | Estado |
@@ -67,7 +66,9 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
 - Desactivar usuario: efecto inmediato. La API valida `is_active` en cada peticion autenticada (no espera a que venza el access token) y al desactivar se revocan sus refresh tokens. Costo: una lectura por PK por peticion.
 - Clave temporal: aleatoria, generada con un generador criptografico, visible una sola vez y guardada solo como hash. Al crear un usuario o cuando el Admin restablece su clave, queda `users.is_password_change_required = true`; la API bloquea lo demas hasta que la cambie (no basta el panel en la app).
-- Admin root: `users.is_root`, creado con datos semilla; no se puede desactivar ni cambiar de rol. Es una marca, no un rol nuevo: tiene los mismos permisos que Admin.
+- Admin root: `users.is_root`, creado con datos semilla; no se puede desactivar ni cambiar de rol. Es una marca, no un rol nuevo: tiene los permisos de Admin y, ademas, es el unico que gestiona cuentas Admin (2026-12-28).
+- Recuperar la clave del root (2026-12-28): comando de mantenimiento en el servidor, no un endpoint: quien lo ejecuta ya demostro acceso al servidor. Genera el hash con el mismo codigo del login; editar la tabla a mano es propenso a errores y deja las sesiones abiertas.
+- Cambio sobre cambio (2026-12-28): la orden Exchange guarda su propia fecha limite al completarse, asi que el plazo empieza de nuevo sin regla especial.
 - ReviewApproval (in_review → available): Admin y Seller. Una prenda con un detalle pequeno se aprueba con una nota visible al escanearla; no hay estado "con detalle" (2026-12-26).
 - Entrega de separado/contraentrega: comando explicito (`POST /orders/{id}/deliveries`); pagado y entregado son hechos distintos. Se verifica cada prenda por su codigo, se puede cobrar el saldo en la misma transaccion y la orden se entrega completa; entregas parciales fuera de v1 (YAGNI) (2026-12-26).
 - Recurso ajeno → 404 (no 403) para no revelar que existe.
@@ -79,13 +80,13 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
 
 ## Pendientes por decidir
-Ver "Preguntas abiertas" (tabla P-xx) en [06-historias-usuario.md](06-historias-usuario.md).
+Ninguno por ahora.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).
 2. ~~Secuencias: venta y login + refresh~~ (hecho).
 3. ~~Mapa de endpoints por rol~~ (hecho; API unica, sin gateway).
-4. ~~Historias de usuario~~ (hecho; quedan preguntas abiertas).
+4. ~~Historias de usuario~~ (hecho; sin preguntas abiertas).
 5. Wireframes Flutter, a partir de las pantallas del backlog.
 6. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
 7. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).

@@ -1,6 +1,6 @@
 # Product backlog: historias de usuario
 
-Estado: **32 historias aceptadas** (2026-12-27); diagramas al dia (2026-12-28); quedan preguntas abiertas.
+Estado: **32 historias aceptadas** (2026-12-27); diagramas al dia (2026-12-28), sin preguntas abiertas.
 
 ## Como leerlo
 - **Historia** = Como `<rol>` quiero `<accion>` para `<beneficio>`. Describe la necesidad; el como vive en los demas documentos de diseno.
@@ -80,7 +80,8 @@ Traza: `POST /auth/logout`.
 
 ### US-03 Gestionar usuarios
 Como Admin quiero crear, editar y desactivar vendedoras y revendedoras para controlar quien accede.
-- Cuando crea un usuario, entonces indica nombre, correo y rol (vendedora o revendedora).
+- Cuando crea un usuario, entonces indica nombre, correo y rol (vendedora o revendedora; Admin solo si quien lo crea es el root).
+- Solo el root gestiona cuentas Admin: crearlas, dar o quitar el rol, desactivarlas y restablecer su clave; otro Admin recibe 403.
 - El usuario creado queda con una clave temporal aleatoria, que se muestra una sola vez al Admin, y obligado a cambiarla (US-29).
 - Cuando marca el cambio de clave de un usuario, entonces se genera una nueva clave temporal, se cierran sus sesiones y debe cambiarla al entrar.
 - Dado un correo ya registrado, entonces se rechaza el alta.
@@ -96,6 +97,7 @@ Como usuario quiero definir mi propia clave al entrar con una temporal para que 
 - Dado un usuario nuevo o con cambio marcado por el Admin, cuando entra, entonces ve un panel que no deja avanzar hasta cambiar la clave.
 - Mientras el cambio este pendiente, la API rechaza (403) cualquier otra operacion, salvo consultar su perfil y cerrar sesion.
 - La clave nueva no puede ser igual a la temporal.
+- La clave del root no se restablece desde la app: se recupera con un comando en el servidor, que genera una clave temporal, cierra sus sesiones y lo obliga a cambiarla al entrar.
 - Cuando la cambia, entonces continua a la app y el panel no vuelve a aparecer, salvo que el Admin lo marque otra vez.
 
 Traza: `PUT /users/me/password`.
@@ -344,6 +346,7 @@ Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta s
 - Escanea la prenda devuelta, que debe estar vendida, y la prenda nueva, que debe estar disponible.
 - Dada una prenda dentro del plazo, con etiqueta y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
 - El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28); la orden guarda su fecha limite en ese momento y un cambio posterior del plazo no la altera.
+- Una prenda recibida en un cambio se puede volver a cambiar: su plazo empieza de nuevo el dia en que la clienta se la lleva, con las mismas condiciones de etiqueta y sin uso.
 - Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva queda vendida.
 - Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
 - Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.
@@ -485,10 +488,4 @@ Traza: `GET /app-settings`, `PUT /app-settings/{key}`.
 - Diseno actualizado si cambio una decision.
 
 ## Preguntas abiertas
-Por responder; ninguna bloquea los wireframes.
-
-| ID | Pregunta | Afecta |
-|---|---|---|
-| P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
-| P-08 | ¿Como recupera su clave el Admin root? | US-29 |
-| P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
+Ninguna por ahora.
