@@ -324,6 +324,7 @@ Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego par
 - Dada una devolucion pendiente, entonces aparece en la bandeja con los dias que lleva esperando.
 - Dada una confirmacion que se reintenta, entonces no se registra otra devolucion.
 - Cuando rechaza, entonces indica el motivo y la orden no cambia.
+- La devolucion por un cambio con diferencia a favor (US-19) no se puede rechazar, solo aprobar: la clienta ya entrego su prenda.
 - Una solicitud ya resuelta no se puede resolver de nuevo.
 - Dada una orden sin nada pagado (compra a credito sin abonos), entonces no hay dinero por confirmar: al aprobar solo falta recibir las prendas.
 
@@ -333,7 +334,7 @@ Traza: flujo 6; `GET /void-requests`, `POST /void-requests/{id}/approve`, `POST 
 Como vendedora quiero retirar una solicitud que ya no aplica para no hacer perder tiempo al Admin.
 - La retira quien tiene la orden a cargo y solo si esta Pending; el Admin no la retira, la rechaza (US-17).
 - Cuando la retira, entonces la orden vuelve a aceptar abonos y entrega, y se puede crear otra solicitud.
-- Dada una solicitud ya aprobada, entonces no se puede retirar.
+- Dada una solicitud ya aprobada, o una devolucion por cambio (US-19), entonces no se puede retirar.
 - Dados un retiro y una aprobacion al mismo tiempo, entonces solo vale el primero y la otra persona recibe el aviso con el estado actual.
 
 Traza: `POST /void-requests/{id}/cancel`.
@@ -347,6 +348,7 @@ Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta s
 - Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
 - Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.
 - Si cuesta menos, la clienta se lleva la prenda de una vez y la diferencia queda como devolucion pendiente: la aprueba el Admin y se cierra al confirmar que el dinero se entrego (US-17).
+- Antes de confirmar un cambio con diferencia a favor, ve el monto que se le devolvera a la clienta; despues, esa devolucion no se rechaza ni se retira.
 - Registra el cambio quien tiene la orden a cargo o el Admin.
 
 Traza: flujo 3; `POST /orders/{id}/exchanges`.
@@ -488,7 +490,6 @@ Por responder; ninguna bloquea los wireframes.
 | ID | Pregunta | Afecta |
 |---|---|---|
 | P-10 | Si una prenda ya cambiada se quiere cambiar otra vez, ¿el plazo empieza de nuevo? Recomendado: no, conserva la fecha limite de la compra original. | US-19 |
-| P-11 | En un cambio con diferencia a favor, ¿el Admin puede rechazar esa devolucion o la vendedora retirarla? La clienta ya se llevo la prenda. Recomendado: no; solo se aprueba, y un precio mal digitado se corrige antes. | US-17, US-18, US-19 |
 | P-08 | ¿Como recupera su clave el Admin root? | US-29 |
 | P-09 | ¿Quien puede crear otros Admin y restablecer la clave del root? Recomendado: solo el root crea Admin y nadie mas restablece su clave. | US-03 |
 

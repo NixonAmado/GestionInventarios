@@ -6,7 +6,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 1. ~~Estados~~ (hecho 2026-12-28).
 2. Flujos ([02-flujos.drawio](02-flujos.drawio)), sin regenerarlos.
 3. Secuencia 1 ([04-secuencias.drawio](04-secuencias.drawio)): prenda e identificador de intento.
-4. Responder P-11 antes del flujo 3; P-08, P-09 y P-10 no bloquean nada de lo anterior.
+4. Responder P-08, P-09 y P-10; no bloquean nada de lo anterior.
 5. Wireframes.
 
 ## Entregables
@@ -61,6 +61,7 @@ Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
 - Prenda reemplazada (2026-12-28): la fila original de `order_items` apunta a la nueva (`replaced_by_order_item_id`), igual para cambio de talla y para dano.
 - Cierre de la orden (2026-12-28): se calcula, no se guarda; un abono corregido despues la reabriria y una columna quedaria vieja.
 - Devoluciones de dinero (2026-12-28): `void_requests` lleva un tipo (`Void` o `ExchangeDifference`) para usar una sola bandeja y una sola aprobacion. El pago negativo apunta a la solicitud y dice quien, cuando y como se entrego; no se repite en la solicitud.
+- Diferencia a favor en un cambio (2026-12-28): la solicitud solo se aprueba; no se rechaza ni se retira, porque la clienta ya entrego su prenda y se quedaria sin su dinero.
 - Una solicitud abierta por orden (2026-12-28): indice unico parcial sobre Pending y Approved, para que tampoco se cree otra mientras falta entregar el dinero.
 - Historial de parametros (2026-12-28): `app_setting_changes`; el ultimo cambio se lee de ahi y no se copia en `app_settings`.
 - Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.

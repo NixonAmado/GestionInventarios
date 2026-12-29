@@ -90,8 +90,8 @@ Base: `/api`. API unica, sin gateway.
 | POST | /void-requests/{id}/approve | Si | - | - | Autoriza; libera la prenda separada. No registra el dinero |
 | POST | /void-requests/{id}/refunds | Si | Propias | - | Confirma el dinero entregado (metodo y fecha): registra el pago negativo |
 | POST | /void-requests/{id}/item-returns | Si | Propias | - | Confirma la prenda recibida: CustomerReturn, pasa a revision |
-| POST | /void-requests/{id}/reject | Si | - | - | Motivo |
-| POST | /void-requests/{id}/cancel | - | Propias | - | Solo Pending; el Admin no la retira, la rechaza |
+| POST | /void-requests/{id}/reject | Si | - | - | Motivo. 409 si es una diferencia por cambio: solo se aprueba |
+| POST | /void-requests/{id}/cancel | - | Propias | - | Solo Pending; el Admin no la retira, la rechaza. 409 si es una diferencia por cambio |
 
 ## Revendedoras
 | Metodo | Ruta | A | S | R | Nota |
