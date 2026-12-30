@@ -88,6 +88,7 @@ Como Admin quiero crear, editar y desactivar vendedoras y revendedoras para cont
 - Dado un correo ya registrado, entonces se rechaza el alta.
 - Cuando desactiva un usuario, entonces este ya no puede entrar y sus ordenes se conservan.
 - La desactivacion corta de inmediato todas sus sesiones abiertas (US-01).
+- Los perfiles Admin y Admin root llevan una insignia con texto e icono propios, en el perfil y en la lista de usuarios; el root ademas lleva un borde de color.
 - El Admin root no se puede desactivar ni perder el rol, ni por si mismo ni por otro Admin.
 - Dado un usuario sin rol Admin, cuando intenta gestionar usuarios, entonces recibe 403.
 
@@ -140,11 +141,14 @@ Traza: `GET /products`, `GET /products/{id}`.
 ### US-33 Compartir catalogo con lo disponible
 Como vendedora quiero enviar en una sola imagen los estilos que hay disponibles para que la clienta elija sin pedir foto por foto.
 - Parte de los filtros del catalogo (US-05): dados nino y talla 6, entonces la imagen trae solo los estilos con prendas disponibles en talla 6.
+- Las fotos son lo principal: la imagen es vertical, del tamano de la pantalla del celular (9:16), en dos columnas, y cuantos menos estilos trae, mas grande sale cada foto.
+- La foto se recorta al centro sin deformarse; numero, nombre, codigo y precio van sobre ella en una franja angosta.
+- Antes de compartir se puede abrir en grande, tal como la recibe el cliente.
 - La imagen se arma en el momento con el stock actual; no se guarda en el sistema ni se actualiza despues de enviada.
 - Cada estilo lleva numero, foto, nombre, codigo de estilo y precio; el numero solo vale para esa imagen y el codigo permite encontrar la prenda.
 - La imagen muestra la marca del negocio, los filtros usados, la fecha y "sujeto a disponibilidad".
 - Dado un estilo con un solo color disponible en esa talla, entonces no se usa la foto de un color agotado.
-- Dado un estilo sin foto que sirva, entonces sale con su nombre y un cuadro vacio, y la app avisa antes de compartir.
+- Dado un estilo sin foto que sirva, entonces sale de ultimo, con su nombre y un cuadro vacio, y la app avisa antes de compartir.
 - Maximo 6 estilos por imagen; dados 14, entonces salen 3 imagenes y la numeracion continua.
 - El precio se muestra por defecto y se puede ocultar; puede elegir precio base o mayorista, nunca los dos en la misma imagen.
 - Se comparte con las aplicaciones del celular (WhatsApp y otras); la app no envia el mensaje por su cuenta.

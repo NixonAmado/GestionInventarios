@@ -19,7 +19,7 @@ Base: `/api`. API unica, sin gateway.
 | POST | /auth/login | anon | anon | anon | 401 generico |
 | POST | /auth/refresh | anon | anon | anon | Rotacion (secuencia 2) |
 | POST | /auth/logout | Si | Si | Si | Revoca el refresh token actual |
-| GET | /users/me | Si | Si | Si | Perfil, rol y si debe cambiar la clave |
+| GET | /users/me | Si | Si | Si | Perfil, rol, `is_root` y si debe cambiar la clave |
 | PUT | /users/me/password | Si | Si | Si | Cambia la clave propia y quita la marca de cambio pendiente |
 
 ## Usuarios
