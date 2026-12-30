@@ -111,6 +111,9 @@ Como Admin quiero registrar un estilo con sus tallas y colores para poder ingres
 - El producto lleva codigo de estilo unico, nombre, genero (dama, caballero, nina, nino), categoria, precio base y precio mayorista.
 - Puede tener varias fotos, todas opcionales; el Admin las ordena y la primera es la principal.
 - Cada foto puede indicar su color, elegido entre los colores del producto; sin color, sirve para cualquiera.
+- Al agregar una foto, la app muestra como debe ser, con un ejemplo correcto y tres por evitar: vertical 3:4, prenda completa y centrada, buena luz y fondo liso.
+- Tome la foto o la elija de la galeria, la ajusta a 3:4 con un marco que indica donde debe quedar la prenda; toda foto se guarda en esa proporcion.
+- Dada una foto de menos de 900 px de ancho, entonces la app avisa que puede verse borrosa y deja guardarla.
 - La app reduce la foto antes de enviarla, igual que un comprobante (US-32).
 - El Admin puede quitar una foto; el producto y su historial no cambian.
 - Dado un codigo de estilo existente, entonces no se duplica y se ofrece agregarle variantes.
@@ -141,8 +144,8 @@ Traza: `GET /products`, `GET /products/{id}`.
 ### US-33 Compartir catalogo con lo disponible
 Como vendedora quiero enviar en una sola imagen los estilos que hay disponibles para que la clienta elija sin pedir foto por foto.
 - Parte de los filtros del catalogo (US-05): dados nino y talla 6, entonces la imagen trae solo los estilos con prendas disponibles en talla 6.
-- Las fotos son lo principal: la imagen es vertical, del tamano de la pantalla del celular (9:16), en dos columnas, y cuantos menos estilos trae, mas grande sale cada foto.
-- La foto se recorta al centro sin deformarse; numero, nombre, codigo y precio van sobre ella en una franja angosta.
+- Las fotos son lo principal: la imagen es vertical y con hasta dos columnas; cuantos menos estilos trae, mas grande sale cada foto. Con 1, 4, 5 o 6 estilos ocupa la pantalla del celular (9:16); con 2 van una debajo de otra y con 3, una grande arriba y dos abajo.
+- La foto se recorta al centro sin deformarse y sin entrar en el marco de la prenda (US-04); numero, nombre, codigo y precio van sobre ella en una franja angosta.
 - Antes de compartir se puede abrir en grande, tal como la recibe el cliente.
 - La imagen se arma en el momento con el stock actual; no se guarda en el sistema ni se actualiza despues de enviada.
 - Cada estilo lleva numero, foto, nombre, codigo de estilo y precio; el numero solo vale para esa imagen y el codigo permite encontrar la prenda.

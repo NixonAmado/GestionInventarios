@@ -15,7 +15,7 @@ Las pantallas del sprint 1 ya estan completas en el lienzo; falta que el usuario
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -64,6 +64,7 @@ Las pantallas del sprint 1 ya estan completas en el lienzo; falta que el usuario
 - Historial de parametros (2026-12-28): `app_setting_changes`; el ultimo cambio se lee de ahi y no se copia en `app_settings`.
 - Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.
 - Fotos de producto (2026-12-29): un producto tiene varias, en `product_photos`, con orden y color opcional; la primera es la principal. Reemplaza `products.photo_key`. Se guarda la clave del archivo, no una URL, igual que los comprobantes. (En ERD.)
+- Proporcion de las fotos (2026-12-29): 3:4 vertical, la que ya usan casi todas las camaras de celular. La prenda va dentro de un marco central del 80%; el borde es margen para recortar sin danar la prenda.
 - Fotos de productos agotados (2026-12-29): se conservan, porque la prenda puede volver a ingresar o ser devuelta. No hay borrado automatico: reducidas pesan poco y un proceso de limpieza costaria mas que el espacio. El Admin quita las que no necesite.
 - Compartir catalogo (2026-12-29): la app une en una imagen los estilos disponibles segun los filtros (US-33). Se arma en el celular con el stock del momento y no se guarda. Reemplaza la idea de una foto de grupo con estilos marcados a mano, que envejece con cada venta y pedia una relacion muchos a muchos.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
