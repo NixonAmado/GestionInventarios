@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-29.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Las pantallas del sprint 1 ya estan completas en el lienzo; falta que el usuario apruebe desde producto en adelante. Siguen las del sprint 2 (separados, abonos y entrega) y probar el desenfoque en un celular economico.
+Las pantallas del sprint 1 estan completas en el lienzo, y las principales de separados, abonos y entrega estan en la pagina "Separados y entregas"; falta que el usuario las revise. Faltan de ese grupo: dividir en varios pagos, correccion de un abono (Admin), despacho a domicilio y filtros de ordenes. Tambien falta probar el desenfoque en un celular economico.
 
 ## Entregables
 | Archivo | Estado |
@@ -15,7 +15,7 @@ Las pantallas del sprint 1 ya estan completas en el lienzo; falta que el usuario
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, entregar y sus avisos: en revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
