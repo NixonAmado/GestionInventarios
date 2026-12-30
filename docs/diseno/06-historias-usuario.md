@@ -248,7 +248,7 @@ Como vendedora quiero reservar prendas para una clienta para que nadie mas las v
 - Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
 - Exige el nombre de la clienta; el telefono es opcional. La direccion es opcional en un separado y obligatoria en contraentrega.
 - Dada una orden sin telefono, entonces el detalle no muestra el boton de llamar.
-- El abono inicial es opcional, no supera el total y es 0 en contraentrega.
+- El abono inicial es opcional: puede separar sin abono desde la misma pantalla de datos, sin pasar por el cobro. Si abona, no supera el total; en contraentrega es 0.
 - Dado un registro que se reintenta, entonces no se crea otra orden: se muestra la ya registrada.
 - Un separado no vence solo: se anula a mano (US-15) y la lista de ordenes avisa los que llevan mas tiempo sin abonos (US-14).
 
