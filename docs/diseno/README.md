@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-29.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Las pantallas del sprint 1 estan completas en el lienzo, y las principales de separados, abonos y entrega estan en la pagina "Separados y entregas"; falta que el usuario las revise. Faltan de ese grupo: dividir en varios pagos, correccion de un abono (Admin), despacho a domicilio y filtros de ordenes. Tambien falta probar el desenfoque en un celular economico.
+Las pantallas del sprint 1 estan completas en el lienzo, y las principales de separados, abonos y entrega estan en la pagina "Separados y entregas"; falta que el usuario las revise. Faltan de ese grupo: correccion de un abono (Admin), despacho a domicilio y filtros de ordenes. Tambien falta probar el desenfoque en un celular economico.
 
 ## Entregables
 | Archivo | Estado |
@@ -31,7 +31,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las principales de se
 - Etiquetas (2026-12-23): PDF en hojas adhesivas; dos partes con el mismo QR (una fija, una desprendible); el QR lleva solo el codigo y no se imprime precio. Termica: evolucion futura.
 - Inventario inicial (2026-12-23): lo que ya existe se carga por la pantalla de ingreso con movimiento `InitialStock`, separado de las compras, con costo aproximado (nunca 0, inflaria el margen).
 - Prenda de orden ajena al escanear (2026-12-23): la vendedora ve situacion y nombre de la otra vendedora, nada mas (minimo privilegio, filtrado en la API).
-- Cobro (2026-12-23): el pago se puede dividir entre metodos y su suma iguala el total; el reintento es idempotente (identificador unico generado por la app, con indice unico en BD).
+- Cobro (2026-12-23): en una venta directa el pago se puede dividir entre metodos y su suma iguala el total; un abono no se divide, cada metodo es un abono aparte (2026-12-29); el reintento es idempotente (identificador unico generado por la app, con indice unico en BD).
 - Abono mal digitado (2026-12-26): solo el Admin lo corrige, con un pago contrario enlazado al original y marcado como correccion, no como reembolso. Quien recibe el dinero no puede anular su propio registro (segregacion de funciones).
 - Comprobante de pago (2026-12-26): foto opcional en almacenamiento de objetos privado; la BD guarda solo la clave y la API entrega enlaces temporales tras validar permisos. La foto se depura 24 meses despues de cerrada la orden (`app_settings.receipt_retention_months`); el pago nunca se borra. Verificar con el contador el plazo legal de los soportes.
 - Subida de fotos (2026-12-27): por la API, que valida permiso, tipo y tamano. Subir directo al almacen ahorra trafico a la API, pero deja fotos sueltas si falla el ultimo paso; se reconsidera con archivos grandes o mucho volumen.

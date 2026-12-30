@@ -247,7 +247,7 @@ Como vendedora quiero reservar prendas para una clienta para que nadie mas las v
 - Cuando confirma, entonces las prendas pasan de disponible a separada y la orden queda InProgress.
 - Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
 - Exige nombre y telefono de la clienta; la direccion es opcional en un separado y obligatoria en contraentrega.
-- El abono inicial es opcional, no supera el total y es 0 en contraentrega; se puede dividir entre metodos de pago.
+- El abono inicial es opcional, no supera el total y es 0 en contraentrega.
 - Dado un registro que se reintenta, entonces no se crea otra orden: se muestra la ya registrada.
 - Un separado no vence solo: se anula a mano (US-15) y la lista de ordenes avisa los que llevan mas tiempo sin abonos (US-14).
 
@@ -256,6 +256,7 @@ Traza: flujo 2; `POST /orders` (LayawayOrCod).
 ### US-12 Registrar abono
 Como vendedora quiero registrar pagos parciales para que el saldo este siempre al dia.
 - Dado un monto mayor que 0 y hasta el saldo, entonces se registra con metodo, fecha y quien cobro.
+- Cada abono, incluido el inicial, tiene un solo metodo de pago; si la clienta paga con dos, se registran dos abonos.
 - Dado un monto mayor que el saldo, o menor o igual a 0, entonces se rechaza.
 - Cuando el saldo llega a 0, entonces la orden queda pagada, pero sigue InProgress hasta la entrega.
 - Una vendedora no puede abonar a ordenes ajenas (404); el Admin si.
