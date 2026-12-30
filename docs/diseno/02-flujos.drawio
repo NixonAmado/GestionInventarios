@@ -96,7 +96,7 @@
         <mxCell id="n1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Indicar cual no y su situacion" vertex="1">
           <mxGeometry height="60" width="200" x="410" y="205" as="geometry" />
         </mxCell>
-        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Cliente: nombre + telefono o contacto (perfil FB / IG) + sales_channel" vertex="1">
+        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Clienta: nombre + telefono (opcional) + direccion (obligatoria en contraentrega) + sales_channel" vertex="1">
           <mxGeometry height="60" width="220" x="80" y="345" as="geometry" />
         </mxCell>
         <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Total acordado + abono inicial (0 si contraentrega)" vertex="1">

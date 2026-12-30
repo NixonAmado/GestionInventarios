@@ -246,7 +246,8 @@ Como vendedora quiero reservar prendas para una clienta para que nadie mas las v
 - Agrega prendas igual que en US-10; se reserva la prenda exacta que se escanea, no una unidad cualquiera de la variante.
 - Cuando confirma, entonces las prendas pasan de disponible a separada y la orden queda InProgress.
 - Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
-- Exige nombre y telefono de la clienta; la direccion es opcional en un separado y obligatoria en contraentrega.
+- Exige el nombre de la clienta; el telefono es opcional. La direccion es opcional en un separado y obligatoria en contraentrega.
+- Dada una orden sin telefono, entonces el detalle no muestra el boton de llamar.
 - El abono inicial es opcional, no supera el total y es 0 en contraentrega.
 - Dado un registro que se reintenta, entonces no se crea otra orden: se muestra la ya registrada.
 - Un separado no vence solo: se anula a mano (US-15) y la lista de ordenes avisa los que llevan mas tiempo sin abonos (US-14).
