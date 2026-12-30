@@ -174,7 +174,7 @@ Como Admin quiero registrar cantidades y costo por variante para tener stock ven
 - Dado un ingreso con alguna prenda que ya no esta disponible, entonces no se puede anular y se indica cual; las cantidades se corrigen con ajustes (US-23).
 - Puede marcar el ingreso como "Inventario inicial" para las prendas que ya existian antes del sistema; queda con un tipo de movimiento propio, distinto de una compra, y tambien ofrece sus etiquetas (US-08).
 - El costo es obligatorio y mayor que 0; en inventario inicial puede ser aproximado.
-- Antes de registrar una prenda suelta sin etiqueta, ve cuantas hay disponibles de esa variante y confirma que no es una de ellas; si lo es, se reimprime su etiqueta (US-09).
+- Antes de registrar una prenda suelta sin etiqueta, ve cuantas hay disponibles de esa variante y confirma que no es una de ellas; si lo es, se reimprime su etiqueta (US-09). La app lo pregunta al ingresar como "Inventario inicial" una variante que ya tiene disponibles.
 
 Fuera de v1: corregir el costo de un ingreso que ya no se puede anular.
 
