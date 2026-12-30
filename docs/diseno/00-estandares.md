@@ -59,7 +59,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Cambio de talla | Exchange |
 | Merma / dano | DamageLoss |
 | Canal de venta | sales_channel |
-| Contacto de la clienta | customer_contact |
+| Direccion de la clienta | customer_address |
 | Vendedora de planta | Seller |
 | Vendedora externa / revendedora | Reseller |
 | Precio mayorista | wholesale_price |

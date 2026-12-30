@@ -246,7 +246,7 @@ Como vendedora quiero reservar prendas para una clienta para que nadie mas las v
 - Agrega prendas igual que en US-10; se reserva la prenda exacta que se escanea, no una unidad cualquiera de la variante.
 - Cuando confirma, entonces las prendas pasan de disponible a separada y la orden queda InProgress.
 - Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
-- Exige nombre y al menos un medio de contacto (telefono o perfil).
+- Exige nombre y telefono de la clienta; la direccion es opcional en un separado y obligatoria en contraentrega.
 - El abono inicial es opcional, no supera el total y es 0 en contraentrega; se puede dividir entre metodos de pago.
 - Dado un registro que se reintenta, entonces no se crea otra orden: se muestra la ya registrada.
 - Un separado no vence solo: se anula a mano (US-15) y la lista de ordenes avisa los que llevan mas tiempo sin abonos (US-14).
@@ -296,7 +296,7 @@ Traza: flujo 2; `POST /orders/{id}/deliveries`, `POST /orders/{id}/dispatches`.
 
 ### US-14 Consultar ordenes y saldos
 Como usuario quiero ver mis ordenes y lo que falta por cobrar para hacer seguimiento.
-- Filtra por estado, tipo y fechas; Admin y vendedora buscan por numero corto o por nombre, telefono o perfil de la clienta, siempre dentro de las ordenes que pueden ver.
+- Filtra por estado, tipo y fechas; Admin y vendedora buscan por numero corto o por nombre o telefono de la clienta, siempre dentro de las ordenes que pueden ver.
 - Tiene dos filtros rapidos: "Con saldo" (cualquier estado menos Voided) y "Listas para entregar" (InProgress con saldo 0).
 - La lista muestra cuantas ordenes hay y la suma de sus saldos segun los filtros, calculadas por la API.
 - Se carga por paginas, con las mas recientes primero.
