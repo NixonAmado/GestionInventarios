@@ -1,6 +1,6 @@
 # Product backlog: historias de usuario
 
-Estado: **32 historias aceptadas** (2026-12-27); diagramas al dia (2026-12-28), sin preguntas abiertas.
+Estado: **33 historias aceptadas** (2026-12-29); diagramas al dia (2026-12-28), sin preguntas abiertas.
 
 ## Como leerlo
 - **Historia** = Como `<rol>` quiero `<accion>` para `<beneficio>`. Describe la necesidad; el como vive en los demas documentos de diseno.
@@ -18,6 +18,7 @@ Estado: **32 historias aceptadas** (2026-12-27); diagramas al dia (2026-12-28), 
 | US-29 | Cambiar clave temporal | Todos | Must | 4 | Cambio de clave obligatorio | Aceptada |
 | US-04 | Crear producto y variantes | Admin | Must | 1 | Formulario de producto | Aceptada |
 | US-05 | Consultar catalogo y disponibilidad | Todos | Must | 1 | Catalogo, Detalle de producto | Aceptada |
+| US-33 | Compartir catalogo con lo disponible | Admin, Vendedora | Should | 4 | Catalogo, Compartir catalogo | Aceptada |
 | US-06 | Editar o desactivar producto | Admin | Should | 4 | Formulario de producto | Aceptada |
 | US-07 | Ingresar mercancia | Admin | Must | 1 | Ingreso de mercancia | Aceptada |
 | US-08 | Imprimir etiquetas QR | Admin, Vendedora | Must | 1 | Etiquetas | Aceptada |
@@ -106,7 +107,11 @@ Traza: `PUT /users/me/password`.
 
 ### US-04 Crear producto y variantes
 Como Admin quiero registrar un estilo con sus tallas y colores para poder ingresarlo y venderlo.
-- El producto lleva codigo de estilo unico, nombre, genero (dama, caballero, nina, nino), categoria, foto, precio base y precio mayorista.
+- El producto lleva codigo de estilo unico, nombre, genero (dama, caballero, nina, nino), categoria, precio base y precio mayorista.
+- Puede tener varias fotos, todas opcionales; el Admin las ordena y la primera es la principal.
+- Cada foto puede indicar su color, elegido entre los colores del producto; sin color, sirve para cualquiera.
+- La app reduce la foto antes de enviarla, igual que un comprobante (US-32).
+- El Admin puede quitar una foto; el producto y su historial no cambian.
 - Dado un codigo de estilo existente, entonces no se duplica y se ofrece agregarle variantes.
 - Cuando crea una variante, entonces nace sin prendas; el QR es de cada prenda, no de la variante.
 - Dada una talla y color que ya existen en el producto, entonces no se crea otra variante: se avisa y se ofrece ingresar mercancia a la existente.
@@ -118,7 +123,7 @@ Como Admin quiero registrar un estilo con sus tallas y colores para poder ingres
 
 Valores iniciales: tallas de adulto S, M, L, XL, XXL; de nino 2, 4, 6, 8, 10, 12, 16.
 
-Traza: flujo 4; `POST /products`, `POST /products/{id}/variants`, `PUT /products/{id}/photo`, `GET/POST /sizes`, `/colors`, `/categories`.
+Traza: flujo 4; `POST /products`, `POST /products/{id}/variants`, `POST /products/{id}/photos`, `PATCH/DELETE /product-photos/{id}`, `GET/POST /sizes`, `/colors`, `/categories`.
 
 ### US-05 Consultar catalogo y disponibilidad
 Como usuario quiero buscar prendas y ver tallas disponibles para responder rapido a una clienta.
@@ -132,11 +137,27 @@ Como usuario quiero buscar prendas y ver tallas disponibles para responder rapid
 
 Traza: `GET /products`, `GET /products/{id}`.
 
+### US-33 Compartir catalogo con lo disponible
+Como vendedora quiero enviar en una sola imagen los estilos que hay disponibles para que la clienta elija sin pedir foto por foto.
+- Parte de los filtros del catalogo (US-05): dados nino y talla 6, entonces la imagen trae solo los estilos con prendas disponibles en talla 6.
+- La imagen se arma en el momento con el stock actual; no se guarda en el sistema ni se actualiza despues de enviada.
+- Cada estilo lleva numero, foto, nombre, codigo de estilo y precio; el numero solo vale para esa imagen y el codigo permite encontrar la prenda.
+- La imagen muestra la marca del negocio, los filtros usados, la fecha y "sujeto a disponibilidad".
+- Dado un estilo con un solo color disponible en esa talla, entonces no se usa la foto de un color agotado.
+- Dado un estilo sin foto que sirva, entonces sale con su nombre y un cuadro vacio, y la app avisa antes de compartir.
+- Maximo 6 estilos por imagen; dados 14, entonces salen 3 imagenes y la numeracion continua.
+- El precio se muestra por defecto y se puede ocultar; puede elegir precio base o mayorista, nunca los dos en la misma imagen.
+- Se comparte con las aplicaciones del celular (WhatsApp y otras); la app no envia el mensaje por su cuenta.
+- Dado un filtro sin resultados, entonces no se puede compartir y la app lo indica.
+
+Traza: `GET /products`; la imagen se arma en la app.
+
 ### US-06 Editar o desactivar producto
 Como Admin quiero corregir datos y precios para mantener el catalogo al dia.
 - Cuando cambia un precio, entonces las ordenes anteriores conservan el suyo.
 - El stock no se puede editar desde esta pantalla.
 - Un producto desactivado no se ofrece para nuevas ventas y conserva su historial.
+- Un producto agotado o desactivado conserva sus fotos: puede volver a ingresar o llegar una devolucion. No se borran solas; el Admin quita las que no necesite.
 - Los separados existentes de un producto desactivado siguen su curso: se pueden abonar, entregar o anular.
 
 Traza: `PATCH /products/{id}`, `PATCH /product-variants/{id}`.

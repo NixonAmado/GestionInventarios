@@ -1,21 +1,21 @@
 # Diseno - Gestion de Inventarios (vestidos de bano)
 
-Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-28.
+Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-29.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Producto, ingreso y etiquetas ya estan en el lienzo, en revision. Del sprint 1 faltan perfil (cerrar sesion), los filtros del catalogo y los avisos: codigo repetido, cantidad en cero y prenda suelta sin etiqueta.
+Producto, ingreso, etiquetas y compartir catalogo ya estan en el lienzo, en revision. Del sprint 1 faltan perfil (cerrar sesion), el panel para elegir filtros y los avisos: codigo repetido, cantidad en cero y prenda suelta sin etiqueta.
 
 ## Entregables
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (18 tablas) + nota de decisiones 1-29; al dia con el backlog |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (19 tablas) + nota de decisiones 1-30; al dia con el backlog |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos/entrega, cambio de talla y revision, ingreso y su anulacion, anulacion, devolucion de dinero, venta a revendedora; al dia con el backlog |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Prenda, 3. Void request; al dia con el backlog |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
-| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 32 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, ingreso y etiquetas: en revision |
+| [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, ingreso, etiquetas y compartir catalogo: en revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -63,7 +63,9 @@ Producto, ingreso y etiquetas ya estan en el lienzo, en revision. Del sprint 1 f
 - Una solicitud abierta por orden (2026-12-28): indice unico parcial sobre Pending y Approved, para que tampoco se cree otra mientras falta entregar el dinero.
 - Historial de parametros (2026-12-28): `app_setting_changes`; el ultimo cambio se lee de ahi y no se copia en `app_settings`.
 - Ingreso anulado (2026-12-28): sus prendas quedan en un estado propio, `StockInVoided`, y no como baja, para no contar como perdida un error de digitacion.
-- Foto de producto (2026-12-28): `photo_key` guarda la clave del archivo, no una URL, igual que los comprobantes; es opcional porque la foto se sube despues de crear el producto.
+- Fotos de producto (2026-12-29): un producto tiene varias, en `product_photos`, con orden y color opcional; la primera es la principal. Reemplaza `products.photo_key`. Se guarda la clave del archivo, no una URL, igual que los comprobantes. (En ERD.)
+- Fotos de productos agotados (2026-12-29): se conservan, porque la prenda puede volver a ingresar o ser devuelta. No hay borrado automatico: reducidas pesan poco y un proceso de limpieza costaria mas que el espacio. El Admin quita las que no necesite.
+- Compartir catalogo (2026-12-29): la app une en una imagen los estilos disponibles segun los filtros (US-33). Se arma en el celular con el stock del momento y no se guarda. Reemplaza la idea de una foto de grupo con estilos marcados a mano, que envejece con cada venta y pedia una relacion muchos a muchos.
 - Auth: access JWT 15 min + refresh 30 dias con rotacion; en BD solo `token_hash`; reuso de token revocado revoca todos los del usuario; mismo 401 para email inexistente y clave mala.
 - Desactivar usuario: efecto inmediato. La API valida `is_active` en cada peticion autenticada (no espera a que venza el access token) y al desactivar se revocan sus refresh tokens. Costo: una lectura por PK por peticion.
 - Clave temporal: aleatoria, generada con un generador criptografico, visible una sola vez y guardada solo como hash. Al crear un usuario o cuando el Admin restablece su clave, queda `users.is_password_change_required = true`; la API bloquea lo demas hasta que la cambie (no basta el panel en la app).

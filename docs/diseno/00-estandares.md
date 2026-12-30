@@ -43,6 +43,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Talla | Size |
 | Color / estampado | Color |
 | Categoria | Category |
+| Foto de producto | ProductPhoto |
 | Orden | Order |
 | Detalle de orden | OrderItem |
 | Pago / abono | Payment |

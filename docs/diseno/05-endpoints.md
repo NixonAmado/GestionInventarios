@@ -33,11 +33,13 @@ Base: `/api`. API unica, sin gateway.
 ## Catalogo
 | Metodo | Ruta | A | S | R | Nota |
 |---|---|---|---|---|---|
-| GET | /products | Si | Si | Si | DTO por rol: R sin `base_sale_price`. Filtros `?search=&gender=&category=&size=&color=&inStock=` |
-| GET | /products/{id} | Si | Si | Si | Incluye variantes y `stock_available` |
+| GET | /products | Si | Si | Si | DTO por rol: R sin `base_sale_price`. Filtros `?search=&gender=&category=&size=&color=&inStock=`. La foto de cada producto es la primera que sirve para un color que cumple los filtros |
+| GET | /products/{id} | Si | Si | Si | Incluye variantes, `stock_available` y fotos en su orden |
 | POST | /products | Si | - | - | |
 | PATCH | /products/{id} | Si | - | - | Datos, precios base y mayorista, `is_active` |
-| PUT | /products/{id}/photo | Si | - | - | Sube o reemplaza la foto |
+| POST | /products/{id}/photos | Si | - | - | Sube una foto, con color opcional. 400 si el color no es de una variante del producto |
+| PATCH | /product-photos/{id} | Si | - | - | Color y orden |
+| DELETE | /product-photos/{id} | Si | - | - | Quita la foto y su archivo |
 | POST | /products/{id}/variants | Si | - | - | Talla/color |
 | PATCH | /product-variants/{id} | Si | - | - | Datos de la variante; nunca el stock |
 | GET | /sizes, /colors, /categories | Si | Si | Si | Valores activos, para formularios y filtros; tallas con grupo y orden |
