@@ -243,6 +243,7 @@ Traza: variante del flujo 1; `POST /orders`, una peticion por orden.
 
 ### US-11 Crear separado o contraentrega
 Como vendedora quiero reservar prendas para una clienta para que nadie mas las venda mientras paga.
+- La opcion de separar esta a la vista al escanear, en el carrito y en el cobro ("Paga solo una parte"), sin volver a agregar las prendas.
 - Agrega prendas igual que en US-10; se reserva la prenda exacta que se escanea, no una unidad cualquiera de la variante.
 - Cuando confirma, entonces las prendas pasan de disponible a separada y la orden queda InProgress.
 - Dada una prenda que ya no esta disponible, entonces no se crea la orden y se indica cual.
