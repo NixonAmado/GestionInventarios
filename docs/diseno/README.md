@@ -9,7 +9,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | Archivo | Estado |
 |---|---|
 | [00-estandares.md](00-estandares.md) | Nomenclatura, glosario, enums, parametros, visibilidad por rol |
-| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (19 tablas) + nota de decisiones 1-30; al dia con el backlog |
+| [01-erd.drawio](01-erd.drawio) | ERD en formato clase UML (21 tablas) + nota de decisiones 1-31; al dia con el backlog |
 | [02-flujos.drawio](02-flujos.drawio) | 7 flujos: venta directa, separado/abonos/entrega, cambio de talla y revision, ingreso y su anulacion, anulacion, devolucion de dinero, venta a revendedora; al dia con el backlog |
 | [03-estados.drawio](03-estados.drawio) | Diagramas de estado: 1. Orden, 2. Prenda, 3. Void request; al dia con el backlog |
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
@@ -50,6 +50,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - Entrada al cambio (2026-12-30): al escanear una prenda ya vendida, la venta rapida ofrece cambiarla o ver su orden; la clienta llega con la prenda, no con el numero de orden.
 - Cambio sin bolsa (2026-12-30): se permite buscando la orden y eligiendo la prenda; mucha gente bota la bolsa. La orden prueba la compra y el plazo; que sea la misma prenda lo confirma la vendedora a la vista. Al terminar se reimprime la etiqueta, para que ninguna prenda entre a revision sin QR. Igual al recibir una devolucion.
 - Venta a revendedora (2026-12-30): se elige arriba del escaner, antes de escanear, porque cambia el precio de todas las prendas; por defecto es clienta con precio normal.
+- Ventas apartadas en el servidor (2026-12-30): `set_aside_sales` y `set_aside_sale_items`. Es dinero ya cobrado: en el celular se perderia con el y el Admin no lo veria. No es una orden con otro estado porque reservaria una prenda que ya tiene otra persona y ensuciaria reportes y saldos. (En ERD.)
 - Cerrar una venta apartada (2026-12-30): se permite con motivo y queda quien la cerro. Sin esa salida, una venta que nunca se podra registrar quedaria en Pendientes para siempre.
 - Foto del comprobante (2026-12-30): se ofrece despues de guardar el pago y no dentro del formulario; asi una foto que no sube nunca bloquea un cobro.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
@@ -103,7 +104,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | Cristal | blanco al 8-15% | blanco al 50-90% |
 
 ## Pendientes por decidir
-- Ventas apartadas (US-30): falta decidir donde se guardan. No hay tabla ni ruta para ellas en el ERD ni en los endpoints. Propuesta: en el servidor, porque si solo viven en el celular se pierden con el y nadie mas ve quien las cerro.
+Ninguno por ahora.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).

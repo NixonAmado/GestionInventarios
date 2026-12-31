@@ -241,8 +241,11 @@ Como vendedora quiero escanear juntas las etiquetas de lo ya vendido para no fre
 - Dada una prenda que ya no esta disponible, entonces se aparta y las demas ventas se registran.
 - La venta apartada queda en una lista de pendientes con prenda, precio, metodo de pago y motivo ("Separada por Ana"); no se pierde al cerrar la app y se puede reintentar cuando se resuelva.
 - Dada una venta apartada que ya no se va a registrar (se devolvio el dinero, se llevo otra prenda, se escaneo por error), entonces se puede cerrar con motivo obligatorio: no cuenta como venta, sale de la lista y queda quien la cerro, cuando y por que.
+- La vendedora ve sus ventas apartadas; el Admin ve las de todas y tambien las cerradas, con su motivo.
+- Cuando se registra, entonces cuenta en la fecha en que se registra y para quien hizo la venta, aunque la registre el Admin.
+- Dado que se cierra y se registra al mismo tiempo, entonces solo vale lo primero.
 
-Traza: variante del flujo 1; `POST /orders`, una peticion por orden.
+Traza: variante del flujo 1; `POST /orders`, una peticion por orden; `/set-aside-sales` para las apartadas.
 
 ### US-11 Crear separado o contraentrega
 Como vendedora quiero reservar prendas para una clienta para que nadie mas las venda mientras paga.

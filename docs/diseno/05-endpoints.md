@@ -70,7 +70,7 @@ Base: `/api`. API unica, sin gateway.
 | GET | /orders | Todas | Propias | Propias | Filtros `?status=&type=&from=&to=&search=&hasBalance=&readyToDeliver=&sellerId=&sort=` (`sellerId` solo A). Devuelve cantidad y suma de saldos |
 | GET | /orders/{id} | Todas | Propias | Propias | Incluye saldo calculado |
 | GET | /orders/by-number/{orderNumber} | Si | Propias | - | Busqueda por #1045 |
-| POST | /orders | Si | Si | - | `type`: DirectSale, LayawayOrCod, ResellerSale (`buyerUserId`). Secuencia 1. Las ventas en lote usan esta ruta, una peticion por orden: si una falla, las demas quedan |
+| POST | /orders | Si | Si | - | `type`: DirectSale, LayawayOrCod, ResellerSale (`buyerUserId`). Secuencia 1. Las ventas en lote usan esta ruta, una peticion por orden: si una falla, las demas quedan y la app guarda esa como venta apartada |
 | POST | /orders/reassignments | Si | - | - | Una o varias ordenes a otra vendedora activa o Admin |
 | POST | /orders/{id}/exchanges | Si | Propias | - | Crea orden Exchange. La prenda devuelta llega por codigo o, si vino sin bolsa, por su renglon de la orden; valida la fecha limite de cambio guardada en la orden. Si hay diferencia a favor de la clienta, crea la solicitud para el Admin |
 | POST | /orders/{id}/payments | Si | Propias | - | Abono; `collected_by_user_id` = usuario actual |
@@ -82,6 +82,16 @@ Base: `/api`. API unica, sin gateway.
 | POST | /orders/{id}/deliveries | Si | Propias | - | Recibe los codigos verificados y, opcional, el cobro del saldo. Exige saldo 0 al terminar; la orden queda Completed |
 | POST | /orders/{id}/item-replacements | Si | - | - | Cambia una prenda marcada como danada por otra igual disponible |
 | POST | /orders/{id}/voids | Si | Propias | - | Anulacion directa, solo sin abonos (motivo) |
+
+## Ventas apartadas
+Ventas de un lote ya cobradas que no se pudieron registrar porque la prenda no estaba disponible. **Propias** = las que registro cada vendedora (`user_id`).
+
+| Metodo | Ruta | A | S | R | Nota |
+|---|---|---|---|---|---|
+| POST | /set-aside-sales | Si | Si | - | Prendas, precios y metodo de pago. Recibe `Idempotency-Key`; la app reintenta hasta que quede guardada |
+| GET | /set-aside-sales | Todas | Propias | - | `?status=`; primero las mas antiguas. Incluye la situacion actual de cada prenda y quien la separo o vendio |
+| POST | /set-aside-sales/{id}/register | Si | Propias | - | Crea la venta directa y la marca Registered en la misma transaccion. La orden queda a cargo de quien hizo la venta. 409 si la prenda sigue ocupada o si ya no esta Pending |
+| POST | /set-aside-sales/{id}/close | Si | Propias | - | Motivo obligatorio; queda quien y cuando. No crea orden ni pago. 409 si ya no esta Pending |
 
 ## Solicitudes de anulacion
 | Metodo | Ruta | A | S | R | Nota |

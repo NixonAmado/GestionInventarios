@@ -72,6 +72,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 | Diferencia a favor en un cambio | ExchangeDifference |
 | Cambio de un parametro | AppSettingChange |
 | Devolucion de cliente | CustomerReturn |
+| Venta apartada del lote | SetAsideSale |
 
 ## Enums
 - `UserRole`: Admin=1, Seller=2, Reseller=3
@@ -81,6 +82,7 @@ Sin mayusculas ni comillas: PostgreSQL pliega identificadores sin comillas a min
 - `PaymentType`: Charge=1, Refund=2, Correction=3
 - `VoidRequestStatus`: Pending=1, Approved=2, Rejected=3, Cancelled=4, Refunded=5
 - `VoidRequestType`: Void=1, ExchangeDifference=2
+- `SetAsideSaleStatus`: Pending=1, Registered=2, Closed=3
 - `SalesChannel`: FacebookMarketplace=1, WhatsApp=2, Instagram=3, InPerson=4, Other=5
 - `SizeGroup`: Adult=1, Kids=2
 - `ProductGender`: Women=1, Men=2, Girls=3, Boys=4
