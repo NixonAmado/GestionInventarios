@@ -195,7 +195,8 @@ Como Admin quiero imprimir una etiqueta por cada prenda recibida para identifica
 - La vendedora solo puede reimprimir etiquetas de prendas existentes; las de mercancia nueva las imprime el Admin.
 - Cada reimpresion registra quien la hizo y cuando.
 - Se genera un PDF para hojas adhesivas, imprimible en una impresora normal.
-- La etiqueta tiene dos partes con el mismo QR y codigo corto: una queda en la prenda (cambios y devoluciones) y otra se desprende al vender (US-30).
+- Toda prenda lleva su etiqueta QR pegada en la bolsa; es obligatoria.
+- Al imprimir puede agregar una segunda parte desprendible, con el mismo QR y codigo corto, para las ventas en lote (US-30). Es opcional y viene apagada.
 - El QR contiene solo el codigo de la prenda; la etiqueta no muestra precio.
 - El codigo corto no usa caracteres que se confunden (0/O, 1/I/L).
 
@@ -234,6 +235,7 @@ Traza: flujo 1, secuencia 1; `POST /orders` (DirectSale) con identificador unico
 
 ### US-30 Registrar ventas en lote
 Como vendedora quiero escanear juntas las etiquetas de lo ya vendido para no frenar la atencion en horas pico.
+- Dada una prenda sin parte desprendible, entonces no entra al lote: se vende con venta rapida, escaneando su bolsa (US-10).
 - Escanea varias etiquetas desprendidas e indica metodo de pago y descuento de cada una; puede agrupar las de una misma clienta en una orden.
 - Ve el total por metodo de pago antes de confirmar, para compararlo con la caja.
 - Dada una prenda que ya no esta disponible, entonces se aparta y las demas ventas se registran.
@@ -375,9 +377,9 @@ Traza: `POST /void-requests/{id}/cancel`.
 ### US-19 Registrar cambio de talla
 Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta sin anular la venta.
 - Escanea la prenda devuelta, que debe estar vendida, y la prenda nueva, que debe estar disponible.
-- Dada una prenda dentro del plazo, con etiqueta y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
+- Dada una prenda dentro del plazo, en su bolsa con el QR y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
 - El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28); la orden guarda su fecha limite en ese momento y un cambio posterior del plazo no la altera.
-- Una prenda recibida en un cambio se puede volver a cambiar: su plazo empieza de nuevo el dia en que la clienta se la lleva, con las mismas condiciones de etiqueta y sin uso.
+- Una prenda recibida en un cambio se puede volver a cambiar: su plazo empieza de nuevo el dia en que la clienta se la lleva, con las mismas condiciones de bolsa y sin uso.
 - Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva queda vendida.
 - Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
 - Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.
@@ -392,7 +394,8 @@ Como vendedora o Admin quiero revisar las prendas devueltas para volver a vender
 - Ve la lista de prendas en revision, con la orden de la que vienen y los dias que llevan.
 - Escanea la prenda y la aprueba; entonces pasa a disponible con un movimiento ReviewApproval.
 - Al aprobar puede escribir una nota con un detalle pequeno ("hilo suelto en la tira"); la ve quien escanee la prenda antes de venderla.
-- Al aprobar se ofrece reimprimir la etiqueta, con el mismo codigo, porque la parte desprendible ya se uso.
+- Antes de aprobar confirma que la prenda esta en su propia bolsa: el QR identifica la bolsa, y una prenda guardada en la bolsa de otra dejaria mal el inventario.
+- Al aprobar puede reimprimir la etiqueta, con el mismo codigo, si se dano o si quiere otra vez la parte desprendible; no es obligatorio.
 - Dada una prenda danada, entonces no se aprueba: sigue en revision hasta que el Admin la de de baja (US-24).
 
 Traza: flujo 3; `POST /inventory/review-approvals`, `GET /product-units`.

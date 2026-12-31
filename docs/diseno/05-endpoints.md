@@ -51,8 +51,8 @@ Base: `/api`. API unica, sin gateway.
 |---|---|---|---|---|---|
 | GET | /product-units | Si | Si | - | `?variantId=&status=`. Prendas en revision (orden de origen y dias), conteo y busqueda sin etiqueta. S sin costo |
 | GET | /product-units/{code} | Si | Si | - | Por QR o codigo corto: prenda, situacion y orden. En orden ajena S recibe solo la situacion y el nombre de la vendedora |
-| GET | /inventory/stock-ins/{id}/labels | Si | - | - | PDF con las etiquetas de todo el ingreso |
-| POST | /product-units/{id}/label-reprints | Si | Si | - | PDF de una etiqueta con el mismo codigo; registra quien y cuando |
+| GET | /inventory/stock-ins/{id}/labels | Si | - | - | PDF con las etiquetas de todo el ingreso. `?includeTearOff=` agrega la parte desprendible (por defecto no) |
+| POST | /product-units/{id}/label-reprints | Si | Si | - | PDF de una etiqueta con el mismo codigo, con `includeTearOff` opcional; registra quien y cuando |
 
 ## Inventario (cada comando = un movimiento en el ledger)
 | Metodo | Ruta | A | S | R | Movimiento |
