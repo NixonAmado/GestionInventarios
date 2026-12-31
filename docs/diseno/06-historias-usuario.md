@@ -356,6 +356,7 @@ Como Admin quiero autorizar cada devolucion y saber que el dinero se entrego par
 - Quien entrega el dinero (la vendedora a cargo o el Admin) lo confirma con metodo y fecha; entonces se registra el pago negativo.
 - La orden queda Voided solo cuando la devolucion del dinero esta confirmada y, si la clienta ya tenia las prendas, tambien su recibo.
 - La prenda que estaba separada vuelve a disponible al aprobar, aunque el dinero siga pendiente; la despachada o entregada pasa a revision cuando se recibe.
+- Dada una prenda que se recibe sin su bolsa, entonces se elige de la orden y se reimprime su etiqueta, igual que en un cambio (US-19).
 - Dada una devolucion pendiente, entonces aparece en la bandeja con los dias que lleva esperando.
 - Dada una confirmacion que se reintenta, entonces no se registra otra devolucion.
 - Cuando rechaza, entonces indica el motivo y la orden no cambia.
@@ -377,9 +378,11 @@ Traza: `POST /void-requests/{id}/cancel`.
 ### US-19 Registrar cambio de talla
 Como vendedora quiero cambiar una prenda por otra para resolverle a la clienta sin anular la venta.
 - Escanea la prenda devuelta, que debe estar vendida, y la prenda nueva, que debe estar disponible.
-- Dada una prenda dentro del plazo, en su bolsa con el QR y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
+- Dada una prenda dentro del plazo y sin uso, entonces se permite el cambio; si no, se rechaza con el motivo.
 - El plazo cuenta desde el dia en que la clienta se llevo la prenda (venta directa o entrega) y el Admin lo configura (US-28); la orden guarda su fecha limite en ese momento y un cambio posterior del plazo no la altera.
-- Una prenda recibida en un cambio se puede volver a cambiar: su plazo empieza de nuevo el dia en que la clienta se la lleva, con las mismas condiciones de bolsa y sin uso.
+- Una prenda recibida en un cambio se puede volver a cambiar: su plazo empieza de nuevo el dia en que la clienta se la lleva, con la misma condicion de estar sin uso.
+- Dada una prenda que vuelve sin su bolsa, entonces se busca la orden por numero, nombre o telefono, se elige la prenda entre las de esa orden y se confirma a la vista que es la misma; al terminar se reimprime su etiqueta, con el mismo codigo, para una bolsa nueva.
+- Sin bolsa y sin encontrar la orden, entonces no hay cambio: no se puede comprobar la compra ni el plazo.
 - Cuando confirma, entonces se crea una orden Exchange ligada a la original, la devuelta entra a revision y la nueva queda vendida.
 - Si es el mismo producto en otra talla o color, entonces conserva el precio que pago y no hay diferencia.
 - Si es otro producto, se compara lo que pago con el precio del nuevo: si cuesta mas, se cobra la diferencia al confirmar.

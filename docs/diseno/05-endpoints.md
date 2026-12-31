@@ -72,7 +72,7 @@ Base: `/api`. API unica, sin gateway.
 | GET | /orders/by-number/{orderNumber} | Si | Propias | - | Busqueda por #1045 |
 | POST | /orders | Si | Si | - | `type`: DirectSale, LayawayOrCod, ResellerSale (`buyerUserId`). Secuencia 1. Las ventas en lote usan esta ruta, una peticion por orden: si una falla, las demas quedan |
 | POST | /orders/reassignments | Si | - | - | Una o varias ordenes a otra vendedora activa o Admin |
-| POST | /orders/{id}/exchanges | Si | Propias | - | Crea orden Exchange; valida la fecha limite de cambio guardada en la orden. Si hay diferencia a favor de la clienta, crea la solicitud para el Admin |
+| POST | /orders/{id}/exchanges | Si | Propias | - | Crea orden Exchange. La prenda devuelta llega por codigo o, si vino sin bolsa, por su renglon de la orden; valida la fecha limite de cambio guardada en la orden. Si hay diferencia a favor de la clienta, crea la solicitud para el Admin |
 | POST | /orders/{id}/payments | Si | Propias | - | Abono; `collected_by_user_id` = usuario actual |
 | POST | /payments/{id}/corrections | Si | - | - | Pago contrario enlazado al original, con motivo, y el pago correcto si aplica |
 | POST | /payments/{id}/receipt | Si | Propias | - | Adjunta la foto del comprobante. 409 si ya tiene una |
@@ -91,7 +91,7 @@ Base: `/api`. API unica, sin gateway.
 | GET | /void-requests/summary | Todas | Propias | - | Conteos para el contador: por aprobar y con dinero por entregar |
 | POST | /void-requests/{id}/approve | Si | - | - | Autoriza; libera la prenda separada. No registra el dinero |
 | POST | /void-requests/{id}/refunds | Si | Propias | - | Confirma el dinero entregado (metodo y fecha): registra el pago negativo |
-| POST | /void-requests/{id}/item-returns | Si | Propias | - | Confirma la prenda recibida: CustomerReturn, pasa a revision |
+| POST | /void-requests/{id}/item-returns | Si | Propias | - | Confirma la prenda recibida, por codigo o por su renglon de la orden: CustomerReturn, pasa a revision |
 | POST | /void-requests/{id}/reject | Si | - | - | Motivo. 409 si es una diferencia por cambio: solo se aprueba |
 | POST | /void-requests/{id}/cancel | - | Propias | - | Solo Pending; el Admin no la retira, la rechaza. 409 si es una diferencia por cambio |
 

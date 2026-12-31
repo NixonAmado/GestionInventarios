@@ -48,6 +48,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - Aviso de solicitudes (2026-12-27): contador en la app, sin push en v1. La push exige un servicio externo y manejar dispositivos y permisos, y no reemplaza al contador; se agrega si las solicitudes se demoran.
 - Pendientes (2026-12-30): una sola bandeja, con contador en Ordenes, para lo que espera a alguien. El Admin ve por aprobar, dinero por entregar y prendas en revision; la vendedora, sus solicitudes y las prendas en revision. Una pantalla por cada lista obligaria a recordar revisar tres sitios. Las acciones siguen validandose por rol en la API.
 - Entrada al cambio (2026-12-30): al escanear una prenda ya vendida, la venta rapida ofrece cambiarla o ver su orden; la clienta llega con la prenda, no con el numero de orden.
+- Cambio sin bolsa (2026-12-30): se permite buscando la orden y eligiendo la prenda; mucha gente bota la bolsa. La orden prueba la compra y el plazo; que sea la misma prenda lo confirma la vendedora a la vista. Al terminar se reimprime la etiqueta, para que ninguna prenda entre a revision sin QR. Igual al recibir una devolucion.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.
 - Contraentrega = InProgress con stock reservado hasta el pago.
