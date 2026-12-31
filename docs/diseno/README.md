@@ -50,6 +50,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - Entrada al cambio (2026-12-30): al escanear una prenda ya vendida, la venta rapida ofrece cambiarla o ver su orden; la clienta llega con la prenda, no con el numero de orden.
 - Cambio sin bolsa (2026-12-30): se permite buscando la orden y eligiendo la prenda; mucha gente bota la bolsa. La orden prueba la compra y el plazo; que sea la misma prenda lo confirma la vendedora a la vista. Al terminar se reimprime la etiqueta, para que ninguna prenda entre a revision sin QR. Igual al recibir una devolucion.
 - Venta a revendedora (2026-12-30): se elige arriba del escaner, antes de escanear, porque cambia el precio de todas las prendas; por defecto es clienta con precio normal.
+- Cerrar una venta apartada (2026-12-30): se permite con motivo y queda quien la cerro. Sin esa salida, una venta que nunca se podra registrar quedaria en Pendientes para siempre.
 - Foto del comprobante (2026-12-30): se ofrece despues de guardar el pago y no dentro del formulario; asi una foto que no sube nunca bloquea un cobro.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.
@@ -102,7 +103,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | Cristal | blanco al 8-15% | blanco al 50-90% |
 
 ## Pendientes por decidir
-- Ventas apartadas (US-30): hoy solo salen de la lista al registrarse. Falta decidir como se cierra una que nunca se podra registrar, por ejemplo si se le devolvio el dinero a la clienta.
+- Ventas apartadas (US-30): falta decidir donde se guardan. No hay tabla ni ruta para ellas en el ERD ni en los endpoints. Propuesta: en el servidor, porque si solo viven en el celular se pierden con el y nadie mas ve quien las cerro.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).

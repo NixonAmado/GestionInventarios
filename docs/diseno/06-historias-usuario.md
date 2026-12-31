@@ -240,6 +240,7 @@ Como vendedora quiero escanear juntas las etiquetas de lo ya vendido para no fre
 - Ve el total por metodo de pago antes de confirmar, para compararlo con la caja.
 - Dada una prenda que ya no esta disponible, entonces se aparta y las demas ventas se registran.
 - La venta apartada queda en una lista de pendientes con prenda, precio, metodo de pago y motivo ("Separada por Ana"); no se pierde al cerrar la app y se puede reintentar cuando se resuelva.
+- Dada una venta apartada que ya no se va a registrar (se devolvio el dinero, se llevo otra prenda, se escaneo por error), entonces se puede cerrar con motivo obligatorio: no cuenta como venta, sale de la lista y queda quien la cerro, cuando y por que.
 
 Traza: variante del flujo 1; `POST /orders`, una peticion por orden.
 
