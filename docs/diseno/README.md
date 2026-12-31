@@ -2,8 +2,8 @@
 
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-30.
 
-**Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (separados, abonos, entrega, correccion de abono, despacho y filtros) estan en la pagina "Separados y entregas"; las del sprint 3 (anulaciones, devoluciones, cambio de talla y prendas en revision) estan en la pagina "Cambios y devoluciones"; las del sprint 4 (usuarios, reasignar ordenes, editar producto, comprobantes, revendedoras, conteo y bajas) estan en la pagina "Equipo e inventario". las del sprint 5 (ventas en lote, retirar solicitud, movimientos, ventas y margen, mis ventas y ajustes) estan en la pagina "Lotes, reportes y ajustes". Con esto quedan dibujadas las 33 historias. Aprobados expresamente: sprints 3 y 4 (2026-12-30); falta que el usuario apruebe los sprints 1, 2 y 5. Despues: exportar las imagenes aprobadas al repo y empezar codigo (ver "Siguientes entregables"). Tambien falta probar el desenfoque en un celular economico.
+**Proxima sesion:** empezar codigo, siguiendo "Siguientes entregables". El diseno esta completo.
+Las 33 historias tienen pantalla y el usuario aprobo los cinco sprints (2026-12-30). Hay copia en [pantallas/](pantallas/README.md). Falta probar el desenfoque en un celular economico antes de programarlo.
 
 ## Entregables
 | Archivo | Estado |
@@ -15,7 +15,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, corregir abono, despachar, entregar, filtros de ordenes y sus avisos: en revision. Anular, cambiar prenda, pedir y aprobar devoluciones, recibir, entregar dinero y revisar prendas: aprobadas. Usuarios, clave temporal, reasignar, editar producto, comprobantes, venta a revendedora, mis compras, conteo y dar de baja: aprobadas. Ventas en lote, retirar solicitud, movimientos, reportes y ajustes: en revision |
+| [Pantallas](pantallas/README.md) | 140 pantallas aprobadas, en modo noche y modo dia, agrupadas por flujo. La version editable vive en [Claude Design](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY), acceso privado |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -90,7 +90,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - Reasignacion de ordenes (2026-12-26): a criterio del Admin. Quien registro (`user_id`) y quien atiende (`assigned_user_id`) son datos distintos; la venta cuenta para quien la tiene a cargo al completarse (`sold_by_user_id`). (En ERD.)
 - `void_requests`: estado `Cancelled` (la retira quien tiene la orden a cargo, `cancelled_at`); tras Rejected/Cancelled se permite nueva solicitud; Admin que solicita se auto-aprueba con traza.
 - Cobro cruzado (MVP): solo la vendedora duena de la orden o el Admin registran abonos; `collected_by_user_id` se mantiene (el Admin cobra ordenes ajenas). Evolucion futura: visibilidad por punto de venta (`store_id`) en vez de por vendedora.
-- Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial.
+- Pantallas en Claude Design (2026-12-28), en vez de wireframes en drawio: se revisa sobre pantallas casi reales. El diseno vive fuera del repo; al aprobar cada pantalla se exporta una imagen al repo para conservar el historial. Se guarda una lamina por flujo y no una imagen por pantalla, para que el repo no crezca de mas.
 - App reutilizable (2026-12-28): la marca es configuracion, no codigo. Se configuran nombre, logo, color principal, color de acento, letra de titulos y esquinas. Son iguales para todas las marcas los colores de aviso (listo, atencion, error), el lugar de los botones y los tamanos minimos (letra base 16 px, boton 44 px). El texto sobre el color de marca pasa a blanco o negro segun contraste. En Flutter, ninguna pantalla escribe un color o nombre de marca directo: lo toma del tema.
 - Un negocio, una app (P-12, 2026-12-28): cada negocio tiene su propia instalacion y su base de datos; ninguna tabla separa por negocio y el ERD no cambia. La marca se define en un archivo de configuracion por negocio, al generar su app (el nombre y el icono del celular se fijan en ese momento), no en `app_settings`. Se descarta una sola instalacion compartida: cada consulta tendria que filtrar por negocio y un olvido mostraria datos ajenos.
 - Estilo visual (2026-12-28): cristal esmerilado sobre aurora. Tarjetas translucidas con desenfoque de 16 a 24 px, borde de 1 px y esquinas de 16 a 20 px; iconos sobre cuadros de color solido. Sin texturas de fondo ni dibujos de prendas. Contraste minimo 4.5:1 en texto normal. En Flutter el desenfoque real va solo en barras y paneles fijos; las filas de listas usan color translucido, por rendimiento. Falta probarlo en un celular economico.
@@ -112,7 +112,7 @@ Ninguno por ahora.
 2. ~~Secuencias: venta y login + refresh~~ (hecho).
 3. ~~Mapa de endpoints por rol~~ (hecho; API unica, sin gateway).
 4. ~~Historias de usuario~~ (hecho; sin preguntas abiertas).
-5. Pantallas en Claude Design, a partir de las pantallas del backlog (en curso).
+5. ~~Pantallas en Claude Design~~ (hecho; aprobadas el 2026-12-30).
 6. Al iniciar codigo: configurar Serilog + correlation id (middleware) desde el primer endpoint.
 7. Al iniciar codigo + CI: hook `commit-msg` con commitlint para forzar la convencion de [.github/commit-message-instructions.md](../../.github/commit-message-instructions.md).
 8. Luego codigo: renombrar entidades/DbContext/RegistrarOrdenAsync al estandar y migracion nueva desde cero.
