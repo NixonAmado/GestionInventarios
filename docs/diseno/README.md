@@ -3,7 +3,7 @@
 Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-30.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (separados, abonos, entrega, correccion de abono, despacho y filtros) estan en la pagina "Separados y entregas"; las del sprint 3 (anulaciones, devoluciones, cambio de talla y prendas en revision) estan en la pagina "Cambios y devoluciones"; las del sprint 4 (usuarios, reasignar ordenes, editar producto, comprobantes, revendedoras, conteo y bajas) estan en la pagina "Equipo e inventario". Aprobado expresamente: sprint 3 (2026-12-30); falta que el usuario apruebe los sprints 1, 2 y 4. Siguen las del sprint 5: US-18, US-30, US-25, US-26, US-27 y US-28. Tambien falta probar el desenfoque en un celular economico.
+Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (separados, abonos, entrega, correccion de abono, despacho y filtros) estan en la pagina "Separados y entregas"; las del sprint 3 (anulaciones, devoluciones, cambio de talla y prendas en revision) estan en la pagina "Cambios y devoluciones"; las del sprint 4 (usuarios, reasignar ordenes, editar producto, comprobantes, revendedoras, conteo y bajas) estan en la pagina "Equipo e inventario". las del sprint 5 (ventas en lote, retirar solicitud, movimientos, ventas y margen, mis ventas y ajustes) estan en la pagina "Lotes, reportes y ajustes". Con esto quedan dibujadas las 33 historias. Aprobados expresamente: sprints 3 y 4 (2026-12-30); falta que el usuario apruebe los sprints 1, 2 y 5. Despues: exportar las imagenes aprobadas al repo y empezar codigo (ver "Siguientes entregables"). Tambien falta probar el desenfoque en un celular economico.
 
 ## Entregables
 | Archivo | Estado |
@@ -15,7 +15,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, corregir abono, despachar, entregar, filtros de ordenes y sus avisos: en revision. Anular, cambiar prenda, pedir y aprobar devoluciones, recibir, entregar dinero y revisar prendas: aprobadas. Usuarios, clave temporal, reasignar, editar producto, comprobantes, venta a revendedora, mis compras, conteo y dar de baja: en revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, corregir abono, despachar, entregar, filtros de ordenes y sus avisos: en revision. Anular, cambiar prenda, pedir y aprobar devoluciones, recibir, entregar dinero y revisar prendas: aprobadas. Usuarios, clave temporal, reasignar, editar producto, comprobantes, venta a revendedora, mis compras, conteo y dar de baja: aprobadas. Ventas en lote, retirar solicitud, movimientos, reportes y ajustes: en revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -49,8 +49,8 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - Pendientes (2026-12-30): una sola bandeja, con contador en Ordenes, para lo que espera a alguien. El Admin ve por aprobar, dinero por entregar y prendas en revision; la vendedora, sus solicitudes y las prendas en revision. Una pantalla por cada lista obligaria a recordar revisar tres sitios. Las acciones siguen validandose por rol en la API.
 - Entrada al cambio (2026-12-30): al escanear una prenda ya vendida, la venta rapida ofrece cambiarla o ver su orden; la clienta llega con la prenda, no con el numero de orden.
 - Cambio sin bolsa (2026-12-30): se permite buscando la orden y eligiendo la prenda; mucha gente bota la bolsa. La orden prueba la compra y el plazo; que sea la misma prenda lo confirma la vendedora a la vista. Al terminar se reimprime la etiqueta, para que ninguna prenda entre a revision sin QR. Igual al recibir una devolucion.
-- Venta a revendedora (2026-12-30, propuesta en pantallas): se elige arriba del escaner, antes de escanear, porque cambia el precio de todas las prendas; por defecto es clienta con precio normal.
-- Foto del comprobante (2026-12-30, propuesta en pantallas): se ofrece despues de guardar el pago y no dentro del formulario; asi una foto que no sube nunca bloquea un cobro.
+- Venta a revendedora (2026-12-30): se elige arriba del escaner, antes de escanear, porque cambia el precio de todas las prendas; por defecto es clienta con precio normal.
+- Foto del comprobante (2026-12-30): se ofrece despues de guardar el pago y no dentro del formulario; asi una foto que no sube nunca bloquea un cobro.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.
 - Contraentrega = InProgress con stock reservado hasta el pago.
@@ -102,7 +102,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | Cristal | blanco al 8-15% | blanco al 50-90% |
 
 ## Pendientes por decidir
-Ninguno por ahora.
+- Ventas apartadas (US-30): hoy solo salen de la lista al registrarse. Falta decidir como se cierra una que nunca se podra registrar, por ejemplo si se le devolvio el dinero a la clienta.
 
 ## Siguientes entregables
 1. ~~Diagramas de estado~~ (hecho).
