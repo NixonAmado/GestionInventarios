@@ -88,6 +88,7 @@ Como Admin quiero crear, editar y desactivar vendedoras y revendedoras para cont
 - Dado un correo ya registrado, entonces se rechaza el alta.
 - Cuando desactiva un usuario, entonces este ya no puede entrar y sus ordenes se conservan.
 - La desactivacion corta de inmediato todas sus sesiones abiertas (US-01).
+- En la ficha de una vendedora puede permitir o quitar que vea sus ventas (US-27); rige de inmediato, sin cerrar su sesion.
 - Los perfiles Admin y Admin root llevan una insignia con texto e icono propios, en el perfil y en la lista de usuarios; el root ademas lleva un borde de color.
 - El Admin root no se puede desactivar ni perder el rol, ni por si mismo ni por otro Admin.
 - Dado un usuario sin rol Admin, cuando intenta gestionar usuarios, entonces recibe 403.
@@ -492,6 +493,9 @@ Como vendedora quiero ver cuanto he vendido en un periodo para conocer mi aporte
 - Dada una venta suya devuelta, entonces resta en sus ventas en la fecha de la devolucion, aunque la atienda otra persona.
 - Filtra por fechas y al entrar muestra el mes actual; puede abrir el total y ver las ordenes que lo componen.
 - No ve costos, margen ni ventas de otras vendedoras.
+- El Admin decide, vendedora por vendedora, quien puede ver esta pantalla (US-03); viene permitido.
+- Dada una vendedora sin ese permiso, entonces la opcion no aparece en su perfil y la API responde 403; sigue viendo las ordenes que tiene a cargo.
+- No aplica a la revendedora: ella compra y consulta lo suyo en US-22, siempre visible.
 
 Traza: `GET /reports/my-sales`.
 

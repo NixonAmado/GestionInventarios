@@ -19,7 +19,7 @@ Base: `/api`. API unica, sin gateway.
 | POST | /auth/login | anon | anon | anon | 401 generico |
 | POST | /auth/refresh | anon | anon | anon | Rotacion (secuencia 2) |
 | POST | /auth/logout | Si | Si | Si | Revoca el refresh token actual |
-| GET | /users/me | Si | Si | Si | Perfil, rol, `is_root` y si debe cambiar la clave |
+| GET | /users/me | Si | Si | Si | Perfil, rol, `is_root`, si debe cambiar la clave y si puede ver sus ventas |
 | PUT | /users/me/password | Si | Si | Si | Cambia la clave propia y quita la marca de cambio pendiente |
 
 ## Usuarios
@@ -27,7 +27,7 @@ Base: `/api`. API unica, sin gateway.
 |---|---|---|---|---|---|
 | GET | /users | Si | - | - | Filtro `?role=` |
 | POST | /users | Si | - | - | Crea Seller o Reseller; Admin solo si lo crea el root (403) |
-| PATCH | /users/{id} | Si | - | - | Datos, rol, `is_active`. Dar rol Admin o modificar a un Admin: solo el root (403) |
+| PATCH | /users/{id} | Si | - | - | Datos, rol, `is_active`, `has_own_sales_access` (solo Seller). Dar rol Admin o modificar a un Admin: solo el root (403) |
 | POST | /users/{id}/password-resets | Si | - | - | Genera clave temporal aleatoria (se devuelve una sola vez), marca cambio obligatorio y revoca sesiones. La de un Admin, solo el root; la del root no se restablece por la API |
 
 ## Catalogo
@@ -114,6 +114,6 @@ Ventas de un lote ya cobradas que no se pudieron registrar porque la prenda no e
 | Metodo | Ruta | A | S | R | Nota |
 |---|---|---|---|---|---|
 | GET | /reports/sales | Si | - | - | `?from=&to=&sellerId=&categoryId=&type=`. Ingreso, costo real, margen, ventas por vendedora, y bajas y perdidas aparte |
-| GET | /reports/my-sales | - | Si | - | `?from=&to=`. Mismo calculo que el anterior, solo lo suyo y sin costos; incluye las ordenes que lo componen |
+| GET | /reports/my-sales | - | Con permiso | - | `?from=&to=`. 403 si el Admin le quito `has_own_sales_access`; se lee de la BD en cada consulta, no del token. Mismo calculo que el anterior, solo lo suyo y sin costos; incluye las ordenes que lo componen |
 | GET | /app-settings | Si | - | - | Valor y ultimo cambio (quien y cuando) |
 | PUT | /app-settings/{key} | Si | - | - | Guarda valor anterior y nuevo |
