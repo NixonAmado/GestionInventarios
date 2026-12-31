@@ -1,9 +1,9 @@
 # Diseno - Gestion de Inventarios (vestidos de bano)
 
-Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-29.
+Fase actual: **diseno antes de codificar**. Ultima sesion: 2026-12-30.
 
 **Proxima sesion:** pantallas en Claude Design. Historias, endpoints, estandares y los cuatro diagramas ya coinciden.
-Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (separados, abonos, entrega, correccion de abono, despacho y filtros) estan en la pagina "Separados y entregas"; falta que el usuario apruebe ambas. Siguen las del sprint 3: anulaciones, devoluciones, cambio de talla y prendas en revision. Tambien falta probar el desenfoque en un celular economico.
+Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (separados, abonos, entrega, correccion de abono, despacho y filtros) estan en la pagina "Separados y entregas"; las del sprint 3 (anulaciones, devoluciones, cambio de talla y prendas en revision) estan en la pagina "Cambios y devoluciones"; falta que el usuario apruebe los tres sprints. Siguen las del sprint 4: usuarios, revendedoras, ajustes de inventario y comprobantes. Tambien falta probar el desenfoque en un celular economico.
 
 ## Entregables
 | Archivo | Estado |
@@ -15,7 +15,7 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 | [05-endpoints.md](05-endpoints.md) | Mapa de endpoints por rol |
 | [04-secuencias.drawio](04-secuencias.drawio) | Secuencias: 1. Venta directa con concurrencia optimista e idempotencia, 2. Login + refresh token con rotacion |
 | [06-historias-usuario.md](06-historias-usuario.md) | Product backlog: 33 historias aceptadas, con criterios de aceptacion, prioridad y sprint |
-| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, corregir abono, despachar, entregar, filtros de ordenes y sus avisos: en revision |
+| [Pantallas](https://claude.ai/artifact/TsQ3b3GfyHBaupyePXy6yY) | Claude Design, acceso privado. Venta rapida: escanear, carrito, cobro, venta registrada y prenda no disponible, mas entrada y catalogo; en modo noche y modo dia. Estilo aprobado. Producto, fotos, ingreso, etiquetas, compartir catalogo, perfil, filtros y avisos: en revision. Separar, abono inicial, ordenes, detalle de orden, abonar, corregir abono, despachar, entregar, filtros de ordenes y sus avisos: en revision. Anular, cambiar prenda, pedir y aprobar devoluciones, recibir, entregar dinero y revisar prendas: en revision |
 | [scripts/gen_flujos.py](scripts/gen_flujos.py) | Obsoleto: genero la version inicial. 02-flujos.drawio ya se edita a mano; NO regenerar (sobrescribe cambios) |
 
 ## Decisiones tomadas
@@ -46,6 +46,8 @@ Las pantallas del sprint 1 estan completas en el lienzo, y las del sprint 2 (sep
 - `orders.order_number`: numero corto para clientas (#1045), generado por SEQUENCE de BD, `uq_orders_order_number`; se aceptan huecos. (En ERD.)
 - Anulacion de separado (2026-12-26): el negocio no se queda con abonos de ventas que no se concretan. Sin abonos = directa; con abonos = `void_requests` con aprobacion del Admin, y la orden se cierra solo al confirmar que el dinero se devolvio. La prenda separada se libera al aprobar, para no bloquearla si la clienta no responde. Autorizar y pagar son hechos distintos. Reemplaza la opcion de retener el abono.
 - Aviso de solicitudes (2026-12-27): contador en la app, sin push en v1. La push exige un servicio externo y manejar dispositivos y permisos, y no reemplaza al contador; se agrega si las solicitudes se demoran.
+- Pendientes (2026-12-30): una sola bandeja, con contador en Ordenes, para lo que espera a alguien. El Admin ve por aprobar, dinero por entregar y prendas en revision; la vendedora, sus solicitudes y las prendas en revision. Una pantalla por cada lista obligaria a recordar revisar tres sitios. Las acciones siguen validandose por rol en la API.
+- Entrada al cambio (2026-12-30): al escanear una prenda ya vendida, la venta rapida ofrece cambiarla o ver su orden; la clienta llega con la prenda, no con el numero de orden.
 - Reseller v1 = solo consulta; pedidos los registra vendedora/Admin. Evolucion futura: estado `Pending` si se habilita que cree pedidos.
 - Estado vs saldo: `status` describe la mercancia, el saldo describe el dinero. ResellerSale a credito nace Completed (stock sale de una vez) con saldo > 0.
 - Contraentrega = InProgress con stock reservado hasta el pago.
